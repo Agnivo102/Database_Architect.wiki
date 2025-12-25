@@ -14,15 +14,6 @@
 ## MS is management system which can manage the database. 
 
 
-find /home/agnivo/ -type f -rname f01
-
-
-find /home/agnivo/ -type d -rname f01
-
-If don't know the location. 
-find / -type f -rname f01
-
-find / -type f -rname f01 2>null 
 
 
 
