@@ -6,7 +6,7 @@
 **Create table emp1**
 **(**
 **empno number // if written like this then it will only allow value upto 13 digit number. As we don't need as many we will use number(3)**
- **ename char(10), **
+ **ename char(10),**
 **Salary number (6) // or salary(6, 2) 6 is the number of digits allowed. 2 is the allowed decimal places.**
 **);**
 
