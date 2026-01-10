@@ -4,6 +4,8 @@
 
 
 **Create table emp1**
+***
+
 **(**
 **empno number // if written like this then it will only allow value upto 13 digit number. As we don't need as many we will use number(3)**
  **ename char(10),**
