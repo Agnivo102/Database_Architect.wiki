@@ -43,7 +43,16 @@
 
 <img width="1078" height="177" alt="image" src="https://github.com/user-attachments/assets/adc43b80-1ad3-4c80-bd4f-0b5ae32b3478" />
 
+**See can't insert into this as the foreign key constraint got violented. The value 10 is not in the depts table. Without it that value can't be entered into deptno column.**
 
+<img width="1502" height="350" alt="image" src="https://github.com/user-attachments/assets/e433f797-4ff0-4554-84c0-1e8f2ba1d5de" />
+
+**Only after inserting the value did the data can be inserted into deptno column**
+
+<img width="1099" height="365" alt="image" src="https://github.com/user-attachments/assets/b4952c70-7624-493a-b2e5-bcd8f10e5d64" />
+
+
+Primary ke
 # View:
 
 ## A view is like a table but that table doesn't exist physically in the storage. Its a logical table. When the view is used it takes the data from the physical table. A view can have data from multiple tables via joins. So by using a view someone doesn't havee to write big join sqls. 
