@@ -43,6 +43,10 @@
 
 <img width="1078" height="177" alt="image" src="https://github.com/user-attachments/assets/adc43b80-1ad3-4c80-bd4f-0b5ae32b3478" />
 
+<img width="912" height="275" alt="image" src="https://github.com/user-attachments/assets/210f2d6c-22a7-44bc-a408-4799cc74edd4" />
+
+<img width="1448" height="347" alt="image" src="https://github.com/user-attachments/assets/d9f9068d-8578-4392-916f-22b0371866da" />
+
 **See can't insert into this as the foreign key constraint got violented. The value 10 is not in the depts table. Without it that value can't be entered into deptno column.**
 
 <img width="1502" height="350" alt="image" src="https://github.com/user-attachments/assets/e433f797-4ff0-4554-84c0-1e8f2ba1d5de" />
