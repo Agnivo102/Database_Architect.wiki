@@ -1,12 +1,12 @@
 # Foriegn Key Constarint:
 
-**Now for example in case of separately tabkes for department and employee. The employee table will have a field department_id. We need to restrict that field in such a way that it will only take values which are already in the department table. Because if there is not such a constraint then an employee will be assigned a department which doesn't exist in the company. **
+**Now for example in case of separately tabkes for department and employee. The employee table will have a field department_id. We need to restrict that field in such a way that it will only take values which are already in the department table. Because if there is not such a constraint then an employee will be assigned a department which doesn't exist in the company.**
 
-**For that porpose we need to use a constraint. A foreign key constraints. That foreign key constraint will create a relation between 2 tables. **
+**For that porpose we need to use a constraint. A foreign key constraints. That foreign key constraint will create a relation between 2 tables.**
 
 **Add a new field in the emp1 table.**
 
-**A primary key should be use in a foriegn key constraint. **
+**A primary key should be use in a foriegn key constraint.**
 
 ## Creating relationship using foriegn key:
 
@@ -43,7 +43,6 @@
 
 <img width="1078" height="177" alt="image" src="https://github.com/user-attachments/assets/adc43b80-1ad3-4c80-bd4f-0b5ae32b3478" />
 
-<img width="912" height="275" alt="image" src="https://github.com/user-attachments/assets/210f2d6c-22a7-44bc-a408-4799cc74edd4" />
 
 <img width="1448" height="347" alt="image" src="https://github.com/user-attachments/assets/d9f9068d-8578-4392-916f-22b0371866da" />
 
