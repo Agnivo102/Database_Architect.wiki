@@ -37,6 +37,7 @@
 <img width="1045" height="812" alt="image" src="https://github.com/user-attachments/assets/552d2ac6-7438-49cf-a443-a72c48a7910b" />
 
 <img width="659" height="363" alt="image" src="https://github.com/user-attachments/assets/5f5abda5-3886-4e19-b000-8050b1d20d2d" />
+
 **We entered the value without a department number which will be null, we can do that.**
 
 <img width="1346" height="412" alt="image" src="https://github.com/user-attachments/assets/d86be44a-5173-40d2-bf3c-8a37ef1bd5f8" />
