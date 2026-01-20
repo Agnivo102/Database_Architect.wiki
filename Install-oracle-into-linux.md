@@ -179,6 +179,19 @@
 
 <img width="826" height="626" alt="image" src="https://github.com/user-attachments/assets/340c737a-f9c2-4c41-8d73-4ae15028465d" />
 
-
+<img width="814" height="633" alt="image" src="https://github.com/user-attachments/assets/33e242da-6e2c-4d70-857d-4c3f15884274" />
 
 ### The database is created. We can run sql statements in them.
+
+### Step 3: Login into sql prompt using sys user. Command is sqlplus sys/(sys password) as sysdba. This sys user is like the root user in linux (super user) of database.
+
+<img width="722" height="593" alt="image" src="https://github.com/user-attachments/assets/97ac2efa-9f1d-4e34-8c37-0e8ed72d5bf8" />
+
+### Step 4: Now when we added the sample schema that is added as locked.The first step after loogging in as sys will be to unlock that. So type alter user hr identified oracle account unlock;
+
+<img width="675" height="246" alt="image" src="https://github.com/user-attachments/assets/527523fb-8708-41d1-9038-fb8ae797073e" />
+
+**To change the user. The password for sample schema user is oracle by default.**
+
+<img width="596" height="264" alt="image" src="https://github.com/user-attachments/assets/bdffd13a-1185-4172-a3c8-955e9047fcf7" />
+
