@@ -36,7 +36,16 @@
 
 <img width="566" height="183" alt="image" src="https://github.com/user-attachments/assets/d2b92bca-22bf-4343-b5b9-1c6b8b0d47f9" />
 
+### All the pre-requisites are done setting up. Now lets install oracle inside the system.
 
-unzip filepath
+### Step 1: Create the folder path where the software will be installed. This is the folder structure used as a standard with oracle.
+
+<img width="899" height="157" alt="image" src="https://github.com/user-attachments/assets/a27e3b61-a0b9-4c10-9461-7d53b30fe655" />
+
+### Step 2: Download the oracle dbms software from here
+
+### Step 3: Go into the location and unzip the file. Type unzip filepath to unzip it.
+
+
 
 vi /etc/selinux/config
