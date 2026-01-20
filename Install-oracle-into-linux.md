@@ -149,3 +149,36 @@
 
 <img width="815" height="629" alt="image" src="https://github.com/user-attachments/assets/741aa7b3-afd1-4165-93d3-079e4288da3d" />
 
+<img width="808" height="622" alt="image" src="https://github.com/user-attachments/assets/ca607fd1-358c-4080-94c9-94931f830e59" />
+
+<img width="818" height="626" alt="image" src="https://github.com/user-attachments/assets/1b86906c-1958-4dde-b2a0-49680ea3b9c1" />
+
+**Click on the option sample schema. Then check thee option add sample schema.**
+
+<img width="833" height="627" alt="image" src="https://github.com/user-attachments/assets/e471bb38-e928-4273-a037-4af5908fc548" />
+
+**This adds the hr sample schema (we used to run sql queries as hr user and the tables they were sample schema. This will add them to our database.**
+
+<img width="817" height="631" alt="image" src="https://github.com/user-attachments/assets/db0f9c52-6301-424b-81d4-dadcb897da31" />
+
+<img width="813" height="624" alt="image" src="https://github.com/user-attachments/assets/e9c99875-e12d-4fa8-b4b9-3d79b084b804" />
+
+**Click on yes**
+
+<img width="825" height="624" alt="image" src="https://github.com/user-attachments/assets/ce5c6fbe-8801-431c-88db-8becf3987efa" />
+
+**Set the password as yu wish for these users. The database can have multiple users but it will always have this sys user. Click on yes if another box appears.**
+
+<img width="827" height="637" alt="image" src="https://github.com/user-attachments/assets/04ec381b-0f66-4d84-927d-550d349d8f48" />
+
+<img width="816" height="624" alt="image" src="https://github.com/user-attachments/assets/6833c924-1dfe-49fd-91fe-759c4604e536" />
+
+<img width="807" height="613" alt="image" src="https://github.com/user-attachments/assets/998dc969-f1bd-4d40-bec6-b6c23b3fc928" />
+
+<img width="819" height="630" alt="image" src="https://github.com/user-attachments/assets/5be9b1a4-abb7-4e88-b03e-17a030a5b564" />
+
+<img width="826" height="626" alt="image" src="https://github.com/user-attachments/assets/340c737a-f9c2-4c41-8d73-4ae15028465d" />
+
+
+
+### The database is created. We can run sql statements in them.
