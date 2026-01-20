@@ -54,7 +54,7 @@
 
 <img width="842" height="870" alt="image" src="https://github.com/user-attachments/assets/0dcf792b-4a27-4bbb-a1b9-6d32c5d42494" />
 
-### Step 5: Now edit a file. Change the enforcing to permisive.
+### Step 5: Now edit a file. vi /etc/selinux/config. Change the enforcing to permisive.
 
 <img width="938" height="618" alt="image" src="https://github.com/user-attachments/assets/22601e5f-e973-4526-889a-875e30c96cf2" />
 
@@ -62,6 +62,8 @@
 
 **This change that so that other user can connect to the database. with enforcing others user cannot connect to the database. with permissive they can**
 
-### Step 5: Now logout as root and login as oracle user. 
+### Step 5: Now logout as root and login as oracle user. Go to the location where the file is unziped.
 
-vi /etc/selinux/config
+### Step 6: Run the command ./runInstaller
+
+<img width="728" height="409" alt="image" src="https://github.com/user-attachments/assets/9c5063fb-84b4-4598-b5d4-f37f01016d9d" />
