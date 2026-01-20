@@ -106,5 +106,46 @@
 
 <img width="1375" height="801" alt="image" src="https://github.com/user-attachments/assets/0c2f14dc-1f43-432e-b49c-65f3ad066eb0" />
 
+**Press enter when the option to select bin comes.**
 
+<img width="1563" height="886" alt="image" src="https://github.com/user-attachments/assets/ccaa3af4-b262-4e04-9e21-fbd2017596c0" />
+
+### Step 10: After that exit the extra terminal and click on ok on the setup wizard. Close the wizard.
+
+<img width="1001" height="673" alt="image" src="https://github.com/user-attachments/assets/eea8cb46-a82a-494f-aef7-695088340667" />
+
+<img width="807" height="611" alt="image" src="https://github.com/user-attachments/assets/9d9324a0-ea70-44ca-957b-afa05816f7b4" />
+
+### The oracle application has been installed. Now lets create the database.
+
+**2 ways to create them. One is from wizard and other is manually. The wizard is called database configureation assistant(bdca)**
+
+
+### Step 1: Run the command ./dbca on the bin location where the unzipped files are there.
+
+<img width="580" height="305" alt="image" src="https://github.com/user-attachments/assets/6469343f-665f-4da8-85a6-a6d51aa297d8" />
+
+<img width="1384" height="658" alt="image" src="https://github.com/user-attachments/assets/bf43027a-c80e-43fa-814f-32a2acbc66c0" />
+
+### Step 2: Follow the process in the wizard according to the images. Click on next.
+
+<img width="814" height="626" alt="image" src="https://github.com/user-attachments/assets/44bb3914-44c3-44f2-a87f-d004f1100bbc" />
+
+**Click on advanced configuration and then next**
+
+<img width="808" height="625" alt="image" src="https://github.com/user-attachments/assets/59a4575b-8436-45dc-8e28-b071f0fc8886" />
+
+<img width="813" height="618" alt="image" src="https://github.com/user-attachments/assets/5b5b657e-0cdd-4bf7-8609-cab052704031" />
+
+**Change the database name(database global name) to prod. SID is system identification. In any system we can multiple databases. Multiple Databases can have same global name but their SID should be different. If there are multiple databases with same global name make sure to change their SID.**
+
+<img width="812" height="623" alt="image" src="https://github.com/user-attachments/assets/941b8584-44c8-4bba-8179-6063a2f5f09a" />
+
+**Uncheck the container database and click on next**
+
+<img width="811" height="621" alt="image" src="https://github.com/user-attachments/assets/abc45a39-14fc-498a-af94-d273ccd8a9b1" />
+
+<img width="811" height="620" alt="image" src="https://github.com/user-attachments/assets/a23db58e-221c-4178-9e07-91eca0af932e" />
+
+<img width="815" height="629" alt="image" src="https://github.com/user-attachments/assets/741aa7b3-afd1-4165-93d3-079e4288da3d" />
 
