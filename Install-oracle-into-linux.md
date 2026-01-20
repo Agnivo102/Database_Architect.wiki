@@ -195,3 +195,16 @@
 
 <img width="596" height="264" alt="image" src="https://github.com/user-attachments/assets/bdffd13a-1185-4172-a3c8-955e9047fcf7" />
 
+# Privileges of sys user: 
+
+### Starting the database:
+
+<img width="536" height="350" alt="image" src="https://github.com/user-attachments/assets/e0028ab2-dd0a-4201-bfdb-ab00b75b1492" />
+
+### Shutting down the database:
+
+<img width="698" height="364" alt="image" src="https://github.com/user-attachments/assets/825c004a-f4e1-48a4-bf20-d0413753eccc" />
+
+<img width="842" height="817" alt="image" src="https://github.com/user-attachments/assets/b0e70365-207d-4ae4-ac3e-bdf5ef535355" />
+ 
+<img width="681" height="201" alt="image" src="https://github.com/user-attachments/assets/42e150b3-a644-40fa-8aa4-9418eea8193e" />
