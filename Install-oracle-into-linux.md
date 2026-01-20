@@ -67,3 +67,44 @@
 ### Step 6: Run the command ./runInstaller
 
 <img width="728" height="409" alt="image" src="https://github.com/user-attachments/assets/9c5063fb-84b4-4598-b5d4-f37f01016d9d" />
+
+### Step 7: Follow the process in the wizard according to the images. Click on next.
+
+<img width="812" height="625" alt="image" src="https://github.com/user-attachments/assets/b8e2b893-f944-40cb-863a-c452bdd4edbc" />
+
+<img width="814" height="626" alt="image" src="https://github.com/user-attachments/assets/dcc469a1-b81f-41c1-b4fe-db858ec9e886" />
+
+<img width="818" height="624" alt="image" src="https://github.com/user-attachments/assets/3be02d15-dcd8-4655-8e28-ebb2cf508063" />
+
+<img width="812" height="619" alt="image" src="https://github.com/user-attachments/assets/88b67c9f-d1ba-414b-a43a-a7b8559e0e26" />
+
+<img width="814" height="624" alt="image" src="https://github.com/user-attachments/assets/c0024c82-b192-41ec-80b1-ae7c7540d583" />
+
+**Also this is the path where the logs will be stored.**
+
+<img width="811" height="621" alt="image" src="https://github.com/user-attachments/assets/c4319ea7-5567-4560-b10d-84cfe571787a" />
+
+<img width="813" height="619" alt="image" src="https://github.com/user-attachments/assets/0d37c28d-3618-4ed3-b9ee-29a0cf8b4e53" />
+
+<img width="816" height="619" alt="image" src="https://github.com/user-attachments/assets/27f282ef-833a-4a6a-8539-ad7ca26abaa9" />
+
+**Here a pre-requisite check will be done. If the pre-requisites are not set then cannot proceed.**
+
+<img width="809" height="619" alt="image" src="https://github.com/user-attachments/assets/2a702e70-b325-4c67-81de-035f62883384" />
+
+**Click on install.**
+
+<img width="819" height="622" alt="image" src="https://github.com/user-attachments/assets/f7ee1b37-2494-4a8d-bbb4-958a339556c6" />
+
+**The installation has started. It will take some time.**
+
+### Step 8: Login as root in another terminal.
+
+<img width="413" height="245" alt="image" src="https://github.com/user-attachments/assets/4400223e-430d-40e2-88de-0b2a99884d90" />
+
+### Step 9: Run the scripts shown in the wizard.
+
+<img width="1375" height="801" alt="image" src="https://github.com/user-attachments/assets/0c2f14dc-1f43-432e-b49c-65f3ad066eb0" />
+
+
+
