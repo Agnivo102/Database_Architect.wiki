@@ -42,10 +42,26 @@
 
 <img width="899" height="157" alt="image" src="https://github.com/user-attachments/assets/a27e3b61-a0b9-4c10-9461-7d53b30fe655" />
 
-### Step 2: Download the oracle dbms software from here
+### Step 2: Download the oracle dbms software from here https://drive.google.com/file/d/1FochsJ7O82yRyDuE1sAz043ostSbkCqy/view. Then put the file in the shared folder.
 
 ### Step 3: Go into the location and unzip the file. Type unzip filepath to unzip it.
 
+<img width="818" height="36" alt="image" src="https://github.com/user-attachments/assets/e1909a68-7c2b-4c5c-8eb8-de6e0d784408" />
 
+<img width="851" height="613" alt="image" src="https://github.com/user-attachments/assets/802fc783-62d8-4b5b-995d-5dfa36eb333d" />
+
+### Step 4: No change the permission for every sub directories under u01 to give everyone at least read and execute permission. Also change their owner to oracle from root.
+
+<img width="842" height="870" alt="image" src="https://github.com/user-attachments/assets/0dcf792b-4a27-4bbb-a1b9-6d32c5d42494" />
+
+### Step 5: Now edit a file. Change the enforcing to permisive.
+
+<img width="938" height="618" alt="image" src="https://github.com/user-attachments/assets/22601e5f-e973-4526-889a-875e30c96cf2" />
+
+<img width="955" height="502" alt="image" src="https://github.com/user-attachments/assets/10662617-34aa-4c64-9aa1-ef10cb9b6822" />
+
+**This change that so that other user can connect to the database. with enforcing others user cannot connect to the database. with permissive they can**
+
+### Step 5: Now logout as root and login as oracle user. 
 
 vi /etc/selinux/config
