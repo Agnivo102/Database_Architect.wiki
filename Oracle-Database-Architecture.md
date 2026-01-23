@@ -1,6 +1,6 @@
 # Database Architecture:
 
-<img width="1920" height="786" alt="image" src="https://github.com/user-attachments/assets/ac6c7496-967d-4101-a1e3-0f32c277322c" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ac6c7496-967d-4101-a1e3-0f32c277322c" />
 
 ## It is divided into 3 parts:
 
