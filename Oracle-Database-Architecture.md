@@ -41,6 +41,8 @@
 
 ## Optimizer: Generates multiple plan for the query execution. Like when we plan our travel accordingly to the resource available at the moment and our priority we create multiple plans and choose the optimal plan. Like that optimizer creates multiple execution plans and the server process chooses the one which will use the lowest resources and will also take lowest time for execution. 
 
+**From these plans server chooses the optimum execution plan**
+
 ***
 ## Background Process: When we start our database this processes get started. These processes manage the entire database. They are:
 
