@@ -7,3 +7,6 @@
 **Linux**<br>
 **SQL Basics**<br>
 **Creation of Virtual machine with Linux OS in Local Machine.**<br>
+
+
+alt="Screenshot" style="max-width:100%; height: auto;"
