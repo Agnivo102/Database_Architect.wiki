@@ -4,23 +4,28 @@
 
 ## Oracle base is used for storing the binary files of the database. We can have multiple Oracle base location in one server. But the standard practice of oracle is to keep one oracle
 
+### ORACLE BASE:
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3f878934-9f58-4905-9461-4bb2ae25ecc7" />
+
+
 **One oracle base location can have multiple Oracle home location.** 
 
 
-echo "$ORACLE_HOME";
-echo "$ORACLE_SID";
+**echo "$ORACLE_HOME";**<br>
+**echo "$ORACLE_SID";**
 
-If we have pfile not spfile.
+### If we have pfile not spfile.
 
-  Do a mv spfileprod.ora spdileprod.ora_2026-01-24
+### Do a mv spfileprod.ora spdileprod.ora_2026-01-24
 
-After that if we write show spfile in SQL prompt we can see that as the database has already started with spfile. 
+### After that if we write show spfile in SQL prompt we can see that as the database has already started with spfile. 
 
-We can't create it as the database has already started with spfile. 
+### We can't create it as the database has already started with spfile. 
 
-Now of shutdown the database and start it again the we will see null as the spfile. It means my database has started with pfile not spfile. 
+### Now of shutdown the database and start it again the we will see null as the spfile. It means my database has started with pfile not spfile. 
 
-The database would need at least either spfile or pfile to run. 
+### The database would need at least either spfile or pfile to run. 
 
 Create spfile from pfile;
 
