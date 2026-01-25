@@ -27,20 +27,20 @@
 
 ### The database would need at least either spfile or pfile to run. 
 
-Create spfile from pfile;
+### Create spfile from pfile;
 
-If both spfile and pfile got deleted then we can create them from the memory as they exist in the database memory when it got started. 
+### If both spfile and pfile got deleted then we can create them from the memory as they exist in the database memory when it got started. 
 
-Create spfile from memory;
+### Create spfile from memory;
 
-Process of starting up database:-
+## Process of starting up database:-
 
-1. Startup no mount:- In this state server reads the parameter file (by default it reads spfile, if it's not present then it will read pfile) and create the blank structure of System global area in memory. Parameter file has all the sizes of different parts of system global area. From there it creates them in memory.  It starts all the background processes. 
+### 1. Startup no mount:- In this state server reads the parameter file (by default it reads spfile, if it's not present then it will read pfile) and create the blank structure of System global area in memory. Parameter file has all the sizes of different parts of system global area. From there it creates them in memory.  It starts all the background processes. 
 
-2. Startup mount: alter database mount: reads control file. Parameter has their path. From there it will read the control files. If the multiple control files has different contents then the database will also not start. From there the server learns that what data files are present in database as the control files has the metadata of the data files. 
+### 2. Startup mount: alter database mount: reads control file. Parameter has their path. From there it will read the control files. If the multiple control files has different contents then the database will also not start. From there the server learns that what data files are present in database as the control files has the metadata of the data files. 
 
 
-3. Open state:- In open state server reads the data files. If any data file is missing physically which are written in control file then it will also not start. 
+### 3. Open state:- In open state server reads the data files. If any data file is missing physically which are written in control file then it will also not start. 
 Shutdown immediate
 PS -ef | grep prod
 
