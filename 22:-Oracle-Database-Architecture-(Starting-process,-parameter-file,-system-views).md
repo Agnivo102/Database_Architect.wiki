@@ -46,7 +46,7 @@ PS -ef | grep prod
 
 No output. 
 
-Startup no mount 
+Startup nomount 
 
 PS -ef | grep prod
 
