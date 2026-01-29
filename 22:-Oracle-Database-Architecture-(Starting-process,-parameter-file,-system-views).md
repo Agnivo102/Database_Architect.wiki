@@ -65,7 +65,7 @@ PS -ef | grep prod
 
 ### Alter database mount;
 
-<img alt="Screenshot" style="max-width:100%; height: auto;"src="https://github.com/user-attachments/assets/f8216284-c312-4298-9224-642313a0c21f" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f8216284-c312-4298-9224-642313a0c21f" />
 
 
 **Mount state server read control file..**
