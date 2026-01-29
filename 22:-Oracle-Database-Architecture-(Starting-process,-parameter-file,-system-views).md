@@ -44,21 +44,35 @@
 Shutdown immediate
 PS -ef | grep prod
 
-No output. 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3c03126d-1815-4da8-bffa-b18ae85d3b6b" />
+
+
+**No output. Only the process of the grep command.**
 
 Startup nomount 
 
 PS -ef | grep prod
 
-Many output. 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/25418c4d-c3e1-4360-bf8e-0638d762892e" />
 
-Dbwn there can be multiple the number states which number they are. 
 
-Alter database mount;
+**Many output. Many processes of prod database.**
 
-Mount state server read control file..
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/fae55322-46bd-4b63-9382-ea6f160c0001" />
+ 
+
+**All the background processes like log writer, checkpoint and database writer. DBWn there can be multiple the number states which number they are.**
+
+### Alter database mount;
+
+<img width="290" height="127" alt="image" src="https://github.com/user-attachments/assets/f8216284-c312-4298-9224-642313a0c21f" />
+
+
+**Mount state server read control file..**
 
 Alter database open;
+
+<img width="368" height="116" alt="image" src="https://github.com/user-attachments/assets/2b03818d-df67-47e1-b7a6-f8a7c04023cb" />
 
 Open state
 
@@ -67,8 +81,10 @@ Startup command has these 3 process run together.
 
 Show parameter control_files;
 
+<img width="733" height="182" alt="image" src="https://github.com/user-attachments/assets/7d1846dd-e948-4136-904e-33d2882d23b3" />
 
-2 types of vew;
+
+2 types of view;
 
 Dynamic view :- Taking data from control file. So the database even in mount state can show the data. Any view starting with v$ is a dynamic view. 
 
@@ -76,15 +92,47 @@ Static view: Taking data from data file. So can only show the data when the data
 
 desc v$datafile
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/140b8044-5e33-4333-82cc-e27daf5cf983" />
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/97e8d0c8-bcb3-4718-becd-f2e84d9e5dd4" />
+
 desc dba_data_file
 
-Select name, open_mode from v$database;
-Startup mount;
-Alter database open;
+<img width="780" height="387" alt="image" src="https://github.com/user-attachments/assets/4d3c5c5f-ee76-4b94-acb7-1bb9844a770b" />
+
+
+**Select name, open_mode from v$database;**
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cdd343b4-e7d1-420d-9d72-3636f9972781" />
+
+<img width="501" height="168" alt="image" src="https://github.com/user-attachments/assets/31d3ab86-59cc-495a-88f0-6d054f597f7d" />
+
+**Can't see any data because in nomount state the database hasn't read the control files yet. And dynamic views read data from control files. So in nomount state nothing is shown here.**
+
+### alter database mount;
+
+<img width="466" height="225" alt="image" src="https://github.com/user-attachments/assets/f19199d5-cf36-47fc-8483-f0a45b898d1f" />
+
+<img width="712" height="189" alt="image" src="https://github.com/user-attachments/assets/0a0b0c40-340d-4df4-b048-8f492f1ef3b0" />
+
+**Can't see any data from static view as they data from data files and in mount state only the control files are read to know the metadata of data files from control files t know which data files are available. But the data files itself are not read yet. So no data is displayed for static views.**
+
+### Alter database open;
+
+<img width="738" height="403" alt="image" src="https://github.com/user-attachments/assets/edc73f1a-818d-4ddd-b461-a027a8c691b2" />
+
+**We can see the data files name and their location from the static view dba_data_files**
 
 Select table_name from dict;
 
-Select table_name from dict where table_name like 'v$%';
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/54ae54b1-2890-4144-bc37-b841200d03c3" />
+
+
+Select table_name from dict where lower(table_name) like 'v$%';
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/4cdcf9dc-11b0-4ab3-b839-c4f31b486c36" />
+
+**Can see all the dynamic views through this command.**
 
 Log files:
 
