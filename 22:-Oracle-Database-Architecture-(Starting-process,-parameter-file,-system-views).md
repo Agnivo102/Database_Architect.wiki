@@ -123,57 +123,82 @@ desc dba_data_file
 
 **We can see the data files name and their location from the static view dba_data_files**
 
-Select table_name from dict;
+### Select table_name from dict;
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/54ae54b1-2890-4144-bc37-b841200d03c3" />
 
 
-Select table_name from dict where lower(table_name) like 'v$%';
+### Select table_name from dict where lower(table_name) like 'v$%';
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/4cdcf9dc-11b0-4ab3-b839-c4f31b486c36" />
 
 **Can see all the dynamic views through this command.**
 
-Log files:
+# Log files:
 
-Select member from v$logfile;
+## Select member from v$logfile;
 
-User present in my database:
-
-Select username from dba_users:
-
-Desc v$parameter;  name, type, value (display these columns and see)
-
-Select name, type , value from v$parameter;
-
-Select name, type , value from v$parameter where lower(name) like 'process%'; show the process. 
-
-The value of processes is 300. It means 300 users can be connected at one time to the database. 
-
-Show parameter spfile;
-
-Alter system set processes=400 scope=spfile;
+<img width="448" height="190" alt="image" src="https://github.com/user-attachments/assets/740b31f3-b476-465e-8642-f64a872f564a" />
 
 
-Alter system set processes=400 scope=memory;
+## User present in my database:
 
-We always change the parameter at the demand of client. Some parameter change will not affect immediately. Some change required database restart. 
+### Select username from dba_users:
+
+<img width="399" height="446" alt="image" src="https://github.com/user-attachments/assets/c897dc6d-a038-4435-970c-f008c3e748af" />
 
 
+## Desc v$parameter;  name, type, value (display these columns and see)
+
+### Select name, type , value from v$parameter;
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/b5132823-930a-4ad0-b07c-af1c16917545" />
 
 
-Select name, type, value, ISSYS_MODIFIABLE from v$parameter where lower(name) like 'process%';
+### Select name, type , value from v$parameter where lower(name) like 'process%'; show the process. 
 
-There are 3 values for ISSYS_MODIFIABLE: 
+<imgalt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f94147f5-7385-47b2-a036-cb10152f9039" />
 
-False means the process needs restart of database to get the effect of changes. 
 
-Immediate means the changes will be done immediately. 
+**The value of processes is 300. It means 300 users can be connected at one time to the database.**
 
-Deferred means it will not require a database re-start just the session restart (log out and log in) to get in effect. 
 
-If someone comes to me and asks for a process change. Then first check the processbto find whether it needs a database restart to go in effect. If it needs a restart go to management and asks for their permission first for a downtime. (the server will be shutdown then). If the permission is granted then only restart the database. 
+### Show parameter spfile;
 
-Alter system set processes=400 scope=memory;
+### Alter system set processes=400 scope=spfile;
 
-This change will only get affected after database restart.
+**All the value written in dynamic view are taken from control files. And all the parameter values are written in parameter file. This command will change that value from 300 to 400. The scope spfile means that the change will be done in parameter spfile itself.**
+
+### Alter system set processes=400 scope=memory;
+
+**We can also do that. This will not change the parameter value in the spfile itself but in the database memory. This means that the change will be in effect until the database keeps running. If the database restarts then in the time of restart the database will read the old value of the parameter written in the control file. So the change will be temporary.**
+
+### Alter system set processes=400 scope=both;
+
+**We can also change them both at the same time.**
+
+**We always change the parameter at the demand of client. Some parameter change will not affect immediately. Some change required database restart.**
+
+
+**But in this case the scope memory will not work. This is why:**
+
+### Select name, type, value, ISSYS_MODIFIABLE from v$parameter where lower(name) like 'process%';
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/6ee1d905-b44d-4eec-81b4-479380e57c63" />
+
+
+**There are 3 values for ISSYS_MODIFIABLE:**
+
+### False means the process needs restart of database to get the effect of changes. 
+
+### Immediate means the changes will be done immediately. 
+
+### Deferred means it will not require a database re-start just the session restart (log out and log in) to get in effect. 
+
+### Important: If someone comes to me and asks for a process change. Then first check the processbto find whether it needs a database restart to go in effect. If it needs a restart go to management and asks for their permission first for a downtime. (the server will be shutdown then). If the permission is granted then only restart the database. 
+
+**Alter system set processes=400 scope=spfile;**
+
+**This change will only get affected after database restart.**
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/86760d4c-4d6c-4a18-b8c7-d1ec63e1a837" />
