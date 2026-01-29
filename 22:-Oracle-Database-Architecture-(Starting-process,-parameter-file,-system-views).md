@@ -113,7 +113,7 @@ desc dba_data_file
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f19199d5-cf36-47fc-8483-f0a45b898d1f" />
 
-<img alt="Screenshot" style="max-width:100%; height: auto;"src="https://github.com/user-attachments/assets/0a0b0c40-340d-4df4-b048-8f492f1ef3b0" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/0a0b0c40-340d-4df4-b048-8f492f1ef3b0" />
 
 **Can't see any data from static view as they data from data files and in mount state only the control files are read to know the metadata of data files from control files t know which data files are available. But the data files itself are not read yet. So no data is displayed for static views.**
 
