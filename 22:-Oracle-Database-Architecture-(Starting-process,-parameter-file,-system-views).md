@@ -65,14 +65,14 @@ PS -ef | grep prod
 
 ### Alter database mount;
 
-<img width="290" height="127" alt="image" src="https://github.com/user-attachments/assets/f8216284-c312-4298-9224-642313a0c21f" />
+<img alt="Screenshot" style="max-width:100%; height: auto;"src="https://github.com/user-attachments/assets/f8216284-c312-4298-9224-642313a0c21f" />
 
 
 **Mount state server read control file..**
 
 Alter database open;
 
-<img width="368" height="116" alt="image" src="https://github.com/user-attachments/assets/2b03818d-df67-47e1-b7a6-f8a7c04023cb" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/2b03818d-df67-47e1-b7a6-f8a7c04023cb" />
 
 Open state
 
@@ -81,7 +81,7 @@ Startup command has these 3 process run together.
 
 Show parameter control_files;
 
-<img width="733" height="182" alt="image" src="https://github.com/user-attachments/assets/7d1846dd-e948-4136-904e-33d2882d23b3" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/7d1846dd-e948-4136-904e-33d2882d23b3" />
 
 
 2 types of view;
@@ -98,28 +98,28 @@ desc v$datafile
 
 desc dba_data_file
 
-<img width="780" height="387" alt="image" src="https://github.com/user-attachments/assets/4d3c5c5f-ee76-4b94-acb7-1bb9844a770b" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/4d3c5c5f-ee76-4b94-acb7-1bb9844a770b" />
 
 
 **Select name, open_mode from v$database;**
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cdd343b4-e7d1-420d-9d72-3636f9972781" />
 
-<img width="501" height="168" alt="image" src="https://github.com/user-attachments/assets/31d3ab86-59cc-495a-88f0-6d054f597f7d" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/31d3ab86-59cc-495a-88f0-6d054f597f7d" />
 
 **Can't see any data because in nomount state the database hasn't read the control files yet. And dynamic views read data from control files. So in nomount state nothing is shown here.**
 
 ### alter database mount;
 
-<img width="466" height="225" alt="image" src="https://github.com/user-attachments/assets/f19199d5-cf36-47fc-8483-f0a45b898d1f" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f19199d5-cf36-47fc-8483-f0a45b898d1f" />
 
-<img width="712" height="189" alt="image" src="https://github.com/user-attachments/assets/0a0b0c40-340d-4df4-b048-8f492f1ef3b0" />
+<img alt="Screenshot" style="max-width:100%; height: auto;"src="https://github.com/user-attachments/assets/0a0b0c40-340d-4df4-b048-8f492f1ef3b0" />
 
 **Can't see any data from static view as they data from data files and in mount state only the control files are read to know the metadata of data files from control files t know which data files are available. But the data files itself are not read yet. So no data is displayed for static views.**
 
 ### Alter database open;
 
-<img width="738" height="403" alt="image" src="https://github.com/user-attachments/assets/edc73f1a-818d-4ddd-b461-a027a8c691b2" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/edc73f1a-818d-4ddd-b461-a027a8c691b2" />
 
 **We can see the data files name and their location from the static view dba_data_files**
 
@@ -138,14 +138,14 @@ desc dba_data_file
 
 ## Select member from v$logfile;
 
-<img width="448" height="190" alt="image" src="https://github.com/user-attachments/assets/740b31f3-b476-465e-8642-f64a872f564a" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/740b31f3-b476-465e-8642-f64a872f564a" />
 
 
 ## User present in my database:
 
 ### Select username from dba_users:
 
-<img width="399" height="446" alt="image" src="https://github.com/user-attachments/assets/c897dc6d-a038-4435-970c-f008c3e748af" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/c897dc6d-a038-4435-970c-f008c3e748af" />
 
 
 ## Desc v$parameter;  name, type, value (display these columns and see)
@@ -157,7 +157,7 @@ desc dba_data_file
 
 ### Select name, type , value from v$parameter where lower(name) like 'process%'; show the process. 
 
-<imgalt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f94147f5-7385-47b2-a036-cb10152f9039" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f94147f5-7385-47b2-a036-cb10152f9039" />
 
 
 **The value of processes is 300. It means 300 users can be connected at one time to the database.**
