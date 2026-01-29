@@ -202,3 +202,8 @@ desc dba_data_file
 **This change will only get affected after database restart.**
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/86760d4c-4d6c-4a18-b8c7-d1ec63e1a837" />
+
+**Because to change the value of parameter processes the database needs a restart anyway. So even if the change scope is in memory it will not take effect without restart. And a change in memory scope is temporary which is gone the moment the database restarts. So in this case the scope memory is useless. Scope memory will only work with those parameters whose issys_modifiable value is immediate**
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/faca5d74-9c44-4d7e-a904-08d3f358da02" />
+
