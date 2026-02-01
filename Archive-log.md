@@ -14,6 +14,7 @@
 ### After group 3 will become full the log writter will switch to group 1 again and over write the previous logs. Now whats the point of this if the previous logs gets deleted. So to make this work it happens like this: 
 
 There are 3 states of a group:
+Inactive
 Current: It is when a group is currently written by log writter.
 Active: When 
 
