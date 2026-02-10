@@ -83,6 +83,9 @@
 
 Create pfile from spfile;
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/7b20b385-e98f-4c64-b22b-75a6c9b773db" />
+
+
 Now stutdown the database and start it with pfile. 
 
 Now to start the database which starts with spfile by default (only start with pfile if the spfile is not found) we need to write like this. 
