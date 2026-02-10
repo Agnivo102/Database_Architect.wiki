@@ -81,15 +81,39 @@
 
 **Now create the pfile again as the spfile has updated. We have to make the both file same.**
 
-Create pfile from spfile;
+**Create pfile from spfile;**
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/7b20b385-e98f-4c64-b22b-75a6c9b773db" />
 
 
-Now stutdown the database and start it with pfile. 
+**Now stutdown the database and start it with pfile.**
 
-Now to start the database which starts with spfile by default (only start with pfile if the spfile is not found) we need to write like this. 
+**Now to start the database which starts with spfile by default (only start with pfile if the spfile is not found) we need to write like this.**
 
-Startup pfile='pfile location';
+**Startup pfile='pfile location';**
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/6491d803-d15c-4b1e-b4b9-ff16e357b89c" />
 
+Now in pfile we can't directly add a new control file in pfile using alter system. In case of pfile we have to directly add it manually.
+
+Go to the location of pfile. 
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/bfe1f101-be95-4439-8e12-e7890b666a62" />
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/2d05a8fa-8bde-4f16-be39-7a906910d451" />
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/70311249-dc38-4692-84bd-44d486c5b648" />
+
+**Save the change**
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/2ce3d563-b73c-494f-8cdc-c06d00025721" />
+ 
+**Next copy the file manually.**
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/afd03ed4-6784-4e83-9635-cac11531a28c" />
+
+**See the new control file got added.**
+
+<img alt="Screenshot" style="max-width:100%; height: auto;"src="https://github.com/user-attachments/assets/5b6002ae-d0b1-4bc5-adf8-c58e83c7373e" />
+
+Now the change is done in pfile. So if we restart the database by only startup command it will 
