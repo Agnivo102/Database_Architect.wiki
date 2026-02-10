@@ -73,6 +73,8 @@
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/232ea5db-1f43-42be-96ce-8da5f38f9ad2" />
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/919652a7-bac2-42a1-b83f-c0b28ea7a8cc" />
 
 **Now from next time onwards if the 3 control file is not found then the database will not start. Because the location of all the control files are already set in spfile.**
