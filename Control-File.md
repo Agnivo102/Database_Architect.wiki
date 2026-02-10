@@ -100,7 +100,11 @@ Go to the location of pfile.
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/bfe1f101-be95-4439-8e12-e7890b666a62" />
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/2d05a8fa-8bde-4f16-be39-7a906910d451" />
+
+***
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/70311249-dc38-4692-84bd-44d486c5b648" />
 
@@ -114,6 +118,6 @@ Go to the location of pfile.
 
 **See the new control file got added.**
 
-<img alt="Screenshot" style="max-width:100%; height: auto;"src="https://github.com/user-attachments/assets/5b6002ae-d0b1-4bc5-adf8-c58e83c7373e" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/5b6002ae-d0b1-4bc5-adf8-c58e83c7373e" />
 
 Now the change is done in pfile. So if we restart the database by only startup command it will 
