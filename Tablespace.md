@@ -17,11 +17,11 @@ select name, value,
 
 
 **Logical                            Physical**<br>
-**Database                                   **<br>
+**Database                                  .**<br>
 **Tablespace                        Data File**<br>
-**Segment                                    **<br>
-**Extends                                    **<br>
-**Oracle Data Block                          **<br>
+**Segment                                   .**<br>
+**Extends                                   .**<br>
+**Oracle Data Block                         .**<br>
 **                              OS Data Block**<br>
 
 
