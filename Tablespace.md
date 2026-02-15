@@ -8,15 +8,23 @@
 
 <img width="1413" height="402" alt="image" src="https://github.com/user-attachments/assets/e054849c-8626-4800-8f24-0db8f5e61660" />
 
-alter database drop logfile group 2;
+<img width="1431" height="390" alt="image" src="https://github.com/user-attachments/assets/c6566bbe-b39a-44cc-8dce-25e303d01a78" />
+
+
+**alter database drop logfile group 2;**
+
+<img width="1409" height="341" alt="image" src="https://github.com/user-attachments/assets/b0ace371-116d-4c73-ab38-9f12a4dba211" />
 
 
 # See the sequence of the archived log.
 
-select name, value, 
+select name, sequence# from v#archived_log;
+
+<img width="621" height="764" alt="image" src="https://github.com/user-attachments/assets/5de658c1-81a4-47e0-8e2f-38c3ad2ada9a" />
 
 
-**Logical                            Physical**<br>
+
+**Logical                           ![alt](url)Physical**<br>
 **Database                                  .**<br>
 **Tablespace                        Data File**<br>
 **Segment                                   .**<br>
