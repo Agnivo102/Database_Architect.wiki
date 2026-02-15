@@ -24,7 +24,7 @@ select name, sequence# from v#archived_log;
 
 
 
-**Logical                           ![alt](url)Physical**<br>
+**Logical                            Physical**<br>
 **Database                                  .**<br>
 **Tablespace                        Data File**<br>
 **Segment                                   .**<br>
@@ -34,6 +34,13 @@ select name, sequence# from v#archived_log;
 
 
 
-select file_id, file_name, tablespace_name, bytes/1024/1024 'MB", status from dba_data_files;
+**select file_id, file_name, tablespace_name, bytes/1024/1024 'MB", status, online_status from dba_data_files;**
 
-seze of database
+<img width="1051" height="294" alt="image" src="https://github.com/user-attachments/assets/e3a190bb-8036-43ae-b8c4-23c321a8de89" />
+
+
+# Size of the database:
+
+<img width="488" height="97" alt="image" src="https://github.com/user-attachments/assets/6ad3ddc9-304b-4b6e-9241-d17baddf1bbd" />
+
+
