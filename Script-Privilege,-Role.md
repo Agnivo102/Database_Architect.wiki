@@ -45,3 +45,5 @@ select 'grant select, insert on '||owner||'.'||'object_name'||' to rolename;' fr
 grant rolename to agnivo;
 
 We can assisgn one role to another role. 
+
+dba is also a role. we can assign that to an user.
