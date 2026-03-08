@@ -1,3 +1,13 @@
+# Change the password of an user:
+
+<img width="553" height="427" alt="image" src="https://github.com/user-attachments/assets/9559f2e5-c9ec-4baa-a667-1fc6ec276871" />
+
+
+# Unlock an user account:
+<img width="734" height="103" alt="image" src="https://github.com/user-attachments/assets/43267d4f-0158-466d-be97-059b8e733c94" />
+
+
+
 # Script for giving privilege to user:
 
 select owner, object_name, object_type from dba_objects where lower(owner) like 'hr' and lower(object_type) like 'table';
