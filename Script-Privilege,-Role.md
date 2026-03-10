@@ -1,21 +1,22 @@
 # Change the password of an user:
 
-<img width="553" height="427" alt="image" src="https://github.com/user-attachments/assets/9559f2e5-c9ec-4baa-a667-1fc6ec276871" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/9559f2e5-c9ec-4baa-a667-1fc6ec276871" />
 
 
 # Unlock an user account:
-<img width="734" height="103" alt="image" src="https://github.com/user-attachments/assets/43267d4f-0158-466d-be97-059b8e733c94" />
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/43267d4f-0158-466d-be97-059b8e733c94" />
 
 
 # Script for giving privilege to user:
 
-Hr user owns this tables. 
+**Hr user owns this tables.**
 
-select owner, object_name, object_type from dba_objects where lower(owner) like 'hr' and lower(object_type) like 'table';
+**select owner, object_name, object_type from dba_objects where lower(owner) like 'hr' and lower(object_type) like 'table';**
 
 There are 2 approaches for this. The semi automated and fully automated. 
 
-The seni automated approach. 
+### The seni automated approach. 
 
 
 **select 'grant select, insert on '||owner||'.'||'object_name'||' to agnivo;' from dba_objects where lower(owner) like 'hr' and object_type like 'TABLE';**
@@ -34,7 +35,7 @@ This will give 1 field with a value something like Name=Peter. The text gets con
 
 But this is still a semi automated approach as we are having to copy paste ourselves. For that there is an automated approach. 
 
-The automated approach. 
+### The automated approach. 
 
 There is a feature in oracle called spool. 
 
@@ -44,7 +45,7 @@ select 'grant select, insert on '||owner||'.'||'object_name'||' to agnivo;' from
 
 After the first line with spool whatever we write below it and its output all of it will be redirected to the file we gave (/home/oracle/nik_privs). 
 
-<img width="1517" height="220" alt="spool feature" src="https://github.com/user-attachments/assets/cd1bfc03-1933-4468-af33-080bfcb6ec8c" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cd1bfc03-1933-4468-af33-080bfcb6ec8c" />
 
 Then we can execute it and get the whole process done automated. We can put the select statement and spool in a .sql script and execute it to get the whole process automated and reusable. 
 
@@ -76,13 +77,13 @@ Then we can execute it and get the whole process done automated. We can put the 
 
 ### Grant scripts object privilege:
 
-<img width="1345" height="314" alt="grant script" src="https://github.com/user-attachments/assets/033a7685-227a-4916-a69c-bd770a82bf06" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/033a7685-227a-4916-a69c-bd770a82bf06" />
 
-<img width="1456" height="806" alt="grant script wr 1" src="https://github.com/user-attachments/assets/96e959c1-f910-4417-b646-0893cdde873c" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/96e959c1-f910-4417-b646-0893cdde873c" />
 
-<img width="1299" height="749" alt="grant script wr 2" src="https://github.com/user-attachments/assets/27ce5dd1-1bc5-417d-8816-937dffa705ff" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/27ce5dd1-1bc5-417d-8816-937dffa705ff" />
 
-<img width="1078" height="381" alt="grant script wr 3" src="https://github.com/user-attachments/assets/364da4cc-f0b4-4e79-aec8-76db8dc2809e" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/364da4cc-f0b4-4e79-aec8-76db8dc2809e" />
  
 
 ### Grant script system privilege:
@@ -97,7 +98,7 @@ Then we can execute it and get the whole process done automated. We can put the 
 **set heading on**<br>
 **set feedback on**<br>
                 `
-<img width="1073" height="814" alt="grant script system" src="https://github.com/user-attachments/assets/74156118-c931-4086-aae5-1e6341550eca" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/74156118-c931-4086-aae5-1e6341550eca" />
 
 ### Grant script for both system and object privilege together:
 
@@ -118,9 +119,9 @@ Since we can't write single grant statement for both system and object privilege
 **set heading on**<br>
 **set feedback on**
 
-<img width="1852" height="838" alt="image" src="https://github.com/user-attachments/assets/810a49cd-4afd-42c3-a6b2-1611966c6cdf" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/810a49cd-4afd-42c3-a6b2-1611966c6cdf" />
 
-<img width="1047" height="724" alt="image" src="https://github.com/user-attachments/assets/aa90af21-822a-455d-ace5-e111408cd6d9" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/aa90af21-822a-455d-ace5-e111408cd6d9" />
 
 
 
@@ -142,11 +143,11 @@ Since we can't write single grant statement for both system and object privilege
 **set heading on**<br>
 **set feedback on**<br>
 
-<img width="1023" height="727" alt="image" src="https://github.com/user-attachments/assets/ba41eea3-38f4-4485-a00a-7d99d177c3c5" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ba41eea3-38f4-4485-a00a-7d99d177c3c5" />
 
-<img width="1473" height="807" alt="image" src="https://github.com/user-attachments/assets/885f6147-2017-4ff5-917c-93670f3fa742" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/885f6147-2017-4ff5-917c-93670f3fa742" />
 
-<img width="1205" height="656" alt="image" src="https://github.com/user-attachments/assets/cf5ef616-7685-4d09-8b2a-c160b448acee" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cf5ef616-7685-4d09-8b2a-c160b448acee" />
 
 
 
@@ -162,13 +163,13 @@ Like for example sysdba is a role. We can create roles like we can create users
 
 **Create role newbie_hr;**
 
-<img width="303" height="79" alt="image" src="https://github.com/user-attachments/assets/4b569b9c-815c-42cd-bbc7-0ea804f1314e" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/4b569b9c-815c-42cd-bbc7-0ea804f1314e" />
 
 ### Granting the role privileges:
 
 We can then grant privileges both system and object to a role. 
 
-<img width="943" height="111" alt="image" src="https://github.com/user-attachments/assets/02759a36-9b46-443a-9c08-54d4b212def0" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/02759a36-9b46-443a-9c08-54d4b212def0" />
 
 The process to granting privileges is same for both users and roles.
 
@@ -179,7 +180,7 @@ The process to granting privileges is same for both users and roles.
 Lets give the role newbie hr just the select privileges to the hr tables as its a role for newbies. We can the run the grant_select.sql script which we created just for granting select privilege. 
 
 
-<img width="1455" height="520" alt="image" src="https://github.com/user-attachments/assets/603af8b1-8d22-4fff-8db3-15cca12b6fc2" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/603af8b1-8d22-4fff-8db3-15cca12b6fc2" />
 
 ### View for roles:
 
@@ -187,7 +188,7 @@ Lets give the role newbie hr just the select privileges to the hr tables as its 
 
 This view shows the details of each role. 
 
-<img width="1661" height="477" alt="image" src="https://github.com/user-attachments/assets/2a016e53-2ef8-499f-9adb-78885581659b" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/2a016e53-2ef8-499f-9adb-78885581659b" />
 
 
 The after that we can grant the role to an user which in turn will that user all the privileges associated with that role. 
@@ -197,9 +198,9 @@ The after that we can grant the role to an user which in turn will that user all
 Like at first user agnivo has no privileges not even for looging in. 
 After granting the role the user agnivo automatically get those privileges associated with that role. 
 
-<img width="1097" height="232" alt="image" src="https://github.com/user-attachments/assets/0c51dba4-0466-4bb6-a37c-27f738efa78e" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/0c51dba4-0466-4bb6-a37c-27f738efa78e" />
 
-<img width="1610" height="261" alt="image" src="https://github.com/user-attachments/assets/36f4cc77-1b0e-4c20-a099-be563c032bfd" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/36f4cc77-1b0e-4c20-a099-be563c032bfd" />
 
 
 **We can assisgn one role to another role.**
