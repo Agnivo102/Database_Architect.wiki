@@ -19,6 +19,11 @@ This is due to this:
 
 
 spool /home/oracle/nik_privs
+select 'grant select, insert on '||owner||'.'||'object_name'||' to agnivo;' from dba_objects where lower(owner) like 'hr' and object_type like 'TABLE';
+
+
+<img width="1517" height="220" alt="spool feature" src="https://github.com/user-attachments/assets/cd1bfc03-1933-4468-af33-080bfcb6ec8c" />
+
 
 ### privilege.sql
 
@@ -35,6 +40,31 @@ spool /home/oracle/nik_privs
 **set feedback on**
 **set echo on**
 **@/home/oracle/nik_privs.sql**
+
+Grant scripts object privilege:
+
+<img width="1345" height="314" alt="grant script" src="https://github.com/user-attachments/assets/033a7685-227a-4916-a69c-bd770a82bf06" />
+
+<img width="1456" height="806" alt="grant script wr 1" src="https://github.com/user-attachments/assets/96e959c1-f910-4417-b646-0893cdde873c" />
+
+<img width="1299" height="749" alt="grant script wr 2" src="https://github.com/user-attachments/assets/27ce5dd1-1bc5-417d-8816-937dffa705ff" />
+
+<img width="1078" height="381" alt="grant script wr 3" src="https://github.com/user-attachments/assets/364da4cc-f0b4-4e79-aec8-76db8dc2809e" />
+ 
+
+Grant script system privilege:
+
+set heading off
+set feedback off
+set echo off
+spool /home/oracle/grant_revoke_temp.sql
+select 'grant '||privilege||' to &user;' from dba_sys_privs where lower(grantee) like '&another_user';
+spool off
+@/home/oracle/grant_revoke_temp.sql
+set heading on
+set feedback on
+                `
+<img width="1073" height="814" alt="grant script system" src="https://github.com/user-attachments/assets/74156118-c931-4086-aae5-1e6341550eca" />
 
 
 ***
