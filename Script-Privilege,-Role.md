@@ -158,39 +158,53 @@ Now in an industry there are millions of users so of course we can't always run 
 
 Like for example sysdba is a role. We can create roles like we can create users
 
-Create role newbie_hr;**
+### Creating a role:
+
+**Create role newbie_hr;**
 
 <img width="303" height="79" alt="image" src="https://github.com/user-attachments/assets/4b569b9c-815c-42cd-bbc7-0ea804f1314e" />
 
-We can then grant privileges both system and 
+### Granting the role privileges:
+
+We can then grant privileges both system and object to a role. 
 
 <img width="943" height="111" alt="image" src="https://github.com/user-attachments/assets/02759a36-9b46-443a-9c08-54d4b212def0" />
 
+The process to granting privileges is same for both users and roles.
 
-grant select, insert on hr.employees to rolename;
+**grant select, insert on hr.employees to rolename;**
 
-grant create session to rolename;
+**grant create session to newbie_hr;**
+
+Lets give the role newbie hr just the select privileges to the hr tables as its a role for newbies. We can the run the grant_select.sql script which we created just for granting select privilege. 
 
 
 <img width="1455" height="520" alt="image" src="https://github.com/user-attachments/assets/603af8b1-8d22-4fff-8db3-15cca12b6fc2" />
 
+### View for roles:
 
-desc role_tab_privs
+**desc role_tab_privs**
+
+This view shows the details of each role. 
 
 <img width="1661" height="477" alt="image" src="https://github.com/user-attachments/assets/2a016e53-2ef8-499f-9adb-78885581659b" />
 
 
+The after that we can grant the role to an user which in turn will that user all the privileges associated with that role. 
 
+**grant rolename to agnivo;**
 
-grant rolename to agnivo;
-
+Like at first user agnivo has no privileges not even for looging in. 
+After granting the role the user agnivo automatically get those privileges associated with that role. 
 
 <img width="1097" height="232" alt="image" src="https://github.com/user-attachments/assets/0c51dba4-0466-4bb6-a37c-27f738efa78e" />
 
 <img width="1610" height="261" alt="image" src="https://github.com/user-attachments/assets/36f4cc77-1b0e-4c20-a099-be563c032bfd" />
 
 
-We can assisgn one role to another role. 
+**We can assisgn one role to another role.**
 
- we can assign that to an user.
+### Droping a role:
+
+**Drop role newbie_hr;**
 
