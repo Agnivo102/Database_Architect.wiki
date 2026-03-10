@@ -119,18 +119,29 @@ set feedback on
 
 # Role
 
-create role role_name;
+create role newbie_hr;
+
+<img width="303" height="79" alt="image" src="https://github.com/user-attachments/assets/4b569b9c-815c-42cd-bbc7-0ea804f1314e" />
+
 
 grant select, insert on hr.employees to rolename;
 
 grant create session to rolename;
 
+
+<img width="1455" height="520" alt="image" src="https://github.com/user-attachments/assets/603af8b1-8d22-4fff-8db3-15cca12b6fc2" />
+
+
 desc role_tab_privs
 
-select 'grant select, insert on '||owner||'.'||'object_name'||' to rolename;' from dba_objects where lower(owner) like 'hr' and object_type like 'TABLE';
+<img width="1661" height="477" alt="image" src="https://github.com/user-attachments/assets/2a016e53-2ef8-499f-9adb-78885581659b" />
+
+
 
 
 grant rolename to agnivo;
+
+
 
 We can assisgn one role to another role. 
 
