@@ -123,6 +123,8 @@ create role newbie_hr;
 
 <img width="303" height="79" alt="image" src="https://github.com/user-attachments/assets/4b569b9c-815c-42cd-bbc7-0ea804f1314e" />
 
+<img width="943" height="111" alt="image" src="https://github.com/user-attachments/assets/02759a36-9b46-443a-9c08-54d4b212def0" />
+
 
 grant select, insert on hr.employees to rolename;
 
@@ -142,7 +144,12 @@ desc role_tab_privs
 grant rolename to agnivo;
 
 
+<img width="1097" height="232" alt="image" src="https://github.com/user-attachments/assets/0c51dba4-0466-4bb6-a37c-27f738efa78e" />
+
+<img width="1610" height="261" alt="image" src="https://github.com/user-attachments/assets/36f4cc77-1b0e-4c20-a099-be563c032bfd" />
+
 
 We can assisgn one role to another role. 
 
 dba is also a role. we can assign that to an user.
+
