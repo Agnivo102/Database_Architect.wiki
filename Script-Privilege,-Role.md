@@ -7,41 +7,74 @@
 <img width="734" height="103" alt="image" src="https://github.com/user-attachments/assets/43267d4f-0158-466d-be97-059b8e733c94" />
 
 
-
 # Script for giving privilege to user:
+
+Hr user owns this tables. 
 
 select owner, object_name, object_type from dba_objects where lower(owner) like 'hr' and lower(object_type) like 'table';
 
+There are 2 approaches for this. The semi automated and fully automated. 
 
-select 'grant select, insert on '||owner||'.'||'object_name'||' to agnivo;' from dba_objects where lower(owner) like 'hr' and object_type like 'TABLE';
+The seni automated approach. 
 
-This is due to this:
 
+**select 'grant select, insert on '||owner||'.'||'object_name'||' to agnivo;' from dba_objects where lower(owner) like 'hr' and object_type like 'TABLE';**
+
+Then copy and paste all the output in a new sql prompt and they will get executed one by one and will give the privileges to the user.
+
+The above select statement's meaning is this. We can use select like this
+
+Select 'Name', first_name from hr.employees where employee_id = 102;
+
+This will give 2 fields, the first one is Name and the other as the first name of the record with id 102. Lets say Peter.  
+
+Select 'Name='||first_name from hr.employees where employee_id = 102;
+
+This will give 1 field with a value something like Name=Peter. The text gets concatinated with the value of first_name name of id 102 (Peter) due to the concatenation operator (||). This is how the above select statement will correct create all the grant statements by itself for execution. 
+
+But this is still a semi automated approach as we are having to copy paste ourselves. For that there is an automated approach. 
+
+The automated approach. 
+
+There is a feature in oracle called spool. 
 
 spool /home/oracle/nik_privs
 select 'grant select, insert on '||owner||'.'||'object_name'||' to agnivo;' from dba_objects where lower(owner) like 'hr' and object_type like 'TABLE';
 
 
+After the first line with spool whatever we write below it and its output all of it will be redirected to the file we gave (/home/oracle/nik_privs). 
+
 <img width="1517" height="220" alt="spool feature" src="https://github.com/user-attachments/assets/cd1bfc03-1933-4468-af33-080bfcb6ec8c" />
 
+Then we can execute it and get the whole process done automated. We can put the select statement and spool in a .sql script and execute it to get the whole process automated and reusable. 
 
-### privilege.sql
 
-**set heading off**<
-**set feedback off**
-**set pagesize 100**
-**set echo off**
-**spool /home/oracle/nik_privs.sql**
+### Sql Script for granting privileges:
 
-**select 'grant select, insert on '||owner||'.'||'object_name'||' to agnivo;' from dba_objects where lower(owner) like 'hr' and object_type like 'TABLE';**
+**set heading off**<br>
+// The heading is the heading of the output of a select statement the one with the field names. The 1st line turned that off since we only need the outputed grant statements to execute.<br>
+**set feedback off**<br>
+// Feedback is the line we get after the output telling us how many rows got selected. This line turned that off too.<br>
+**set pagesize 100**<br>
+**set echo off**<br>
+**spool /home/oracle/nik_privs.sql*<br>
+//The below line will get redirected to the file given in the spool.During execution of the sql script the select statement will get executed and the generated grant statements will redirected to the file. 
 
-**spool off**
-**set heading on**
-**set feedback on**
+**select 'grant select, insert on '||owner||'.'||'object_name'||' to agnivo;' from dba_objects where lower(owner) like 'hr' and object_type like 'TABLE';**<br>
+//The main select statement which will create the grant statements. 
+
+
+**spool off**<br>
+//This has turned of the spool so that below lines will go not go inside the file.
+**@/home/oracle/nik_privs.sql**<br>
+//Then we execute the file which will execute the grant statements inside the file. 
+**set heading on**<br>
+**set feedback on**<br>
+//We again turn on the heading and feedback which we turned off the purpose of the script execution. 
 **set echo on**
-**@/home/oracle/nik_privs.sql**
 
-Grant scripts object privilege:
+
+### Grant scripts object privilege:
 
 <img width="1345" height="314" alt="grant script" src="https://github.com/user-attachments/assets/033a7685-227a-4916-a69c-bd770a82bf06" />
 
@@ -52,36 +85,38 @@ Grant scripts object privilege:
 <img width="1078" height="381" alt="grant script wr 3" src="https://github.com/user-attachments/assets/364da4cc-f0b4-4e79-aec8-76db8dc2809e" />
  
 
-Grant script system privilege:
+### Grant script system privilege:
 
-set heading off
-set feedback off
-set echo off
-spool /home/oracle/grant_revoke_temp.sql
-select 'grant '||privilege||' to &user;' from dba_sys_privs where lower(grantee) like '&another_user';
-spool off
-@/home/oracle/grant_revoke_temp.sql
-set heading on
-set feedback on
+**set heading off**<br>
+**set feedback off**<br>
+**set echo off**<br>
+**spool /home/oracle/grant_revoke_temp.sql**<br>
+**select 'grant '||privilege||' to &user;' from dba_sys_privs where lower(grantee) like '&another_user';**
+**spool off**<br>
+**@/home/oracle/grant_revoke_temp.sql**<br>
+**set heading on**<br>
+**set feedback on**<br>
                 `
 <img width="1073" height="814" alt="grant script system" src="https://github.com/user-attachments/assets/74156118-c931-4086-aae5-1e6341550eca" />
 
-Grant script for both system and object privilege:
+### Grant script for both system and object privilege together:
 
-set heading off
-set feedback off
-set echo off
-spool /home/oracle/grant_revoke_temp.sql
-select 'grant '||privilege||' to &user;' from dba_sys_privs where lower(grantee) like '&another_user_for_system_privilege';
-spool off
-@/home/oracle/grant_revoke_temp.sql
+Since we can't write single grant statement for both system and object privilege we just have to write 2 grant statements in a single script for this. 
 
-spool /home/oracle/grant_revoke_temp.sql
-select 'grant insert, select, update, delete on '||owner||'.'||object_name||' to &user;' from dba_objects where lower(owner) like '&owner_for_object_privilege' and lower(object_type) like 'table';
-spool off
-@/home/oracle/grant_revoke_temp.sql
-set heading on
-set feedback on
+**set heading off**<br>
+**set feedback off**<br>
+**set echo off**<br>
+**spool /home/oracle/grant_revoke_temp.sql**
+**select 'grant '||privilege||' to &user;' from dba_sys_privs where lower(grantee) like '&another_user_for_system_privilege';**<br>
+**spool off**<br>
+**@/home/oracle/grant_revoke_temp.sql**<br>
+
+**spool /home/oracle/grant_revoke_temp.sql**<br>
+**select 'grant insert, select, update, delete on '||owner||'.'||object_name||' to &user;' from dba_objects where lower(owner) like '&owner_for_object_privilege' and lower(object_type) like 'table';**<br>
+**spool off**<br>
+**@/home/oracle/grant_revoke_temp.sql**<br>
+**set heading on**<br>
+**set feedback on**
 
 <img width="1852" height="838" alt="image" src="https://github.com/user-attachments/assets/810a49cd-4afd-42c3-a6b2-1611966c6cdf" />
 
@@ -90,22 +125,22 @@ set feedback on
 
 
                 `
-Revoke script for both system and object privilege:
+### Revoke script for both system and object privilege:
 
-set heading off
-set feedback off
-set echo off
-spool /home/oracle/grant_revoke_temp.sql
-select 'revoke '||privilege||' on '||owner||'.'||table_name||' from &user_revoke_object_privileges;' from dba_tab_privs where lower(grantee) like '&user';
-spool off
-@/home/oracle/grant_revoke_temp.sql
+**set heading off**<br>
+**set feedback off**<br>
+**set echo off**<br>
+**spool /home/oracle/grant_revoke_temp.sql**<br>
+**select 'revoke '||privilege||' on '||owner||'.'||table_name||' from &user_revoke_object_privileges;' from dba_tab_privs where lower(grantee) like '&user';**<br>
+**spool off**<br>
+**@/home/oracle/grant_revoke_temp.sql**<br>
 
-spool /home/oracle/grant_revoke_temp.sql
-select 'revoke '||privilege||' from &user;' from dba_sys_privs where lower(grantee) like '&user_revoke_system_privileges';
-spool off
-@/home/oracle/grant_revoke_temp.sql
-set heading on
-set feedback on
+**spool /home/oracle/grant_revoke_temp.sql**<br>
+**select 'revoke '||privilege||' from &user;' from dba_sys_privs where lower(grantee) like '&user_revoke_system_privileges';**<br>
+**spool off**<br>
+**@/home/oracle/grant_revoke_temp.sql**<br>
+**set heading on**<br>
+**set feedback on**<br>
 
 <img width="1023" height="727" alt="image" src="https://github.com/user-attachments/assets/ba41eea3-38f4-4485-a00a-7d99d177c3c5" />
 
@@ -119,9 +154,15 @@ set feedback on
 
 # Role
 
-create role newbie_hr;
+Now in an industry there are millions of users so of course we can't always run the grant statements or even the grant or revoke script everytime. For that there is a concept called role. 
+
+Like for example sysdba is a role. We can create roles like we can create users
+
+Create role newbie_hr;**
 
 <img width="303" height="79" alt="image" src="https://github.com/user-attachments/assets/4b569b9c-815c-42cd-bbc7-0ea804f1314e" />
+
+We can then grant privileges both system and 
 
 <img width="943" height="111" alt="image" src="https://github.com/user-attachments/assets/02759a36-9b46-443a-9c08-54d4b212def0" />
 
@@ -151,5 +192,5 @@ grant rolename to agnivo;
 
 We can assisgn one role to another role. 
 
-dba is also a role. we can assign that to an user.
+ we can assign that to an user.
 
