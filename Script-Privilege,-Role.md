@@ -66,6 +66,31 @@ set feedback on
                 `
 <img width="1073" height="814" alt="grant script system" src="https://github.com/user-attachments/assets/74156118-c931-4086-aae5-1e6341550eca" />
 
+Grant script for both system and object privilege:
+
+set heading off
+set feedback off
+set echo off
+spool /home/oracle/grant_revoke_temp.sql
+select 'grant '||privilege||' to &user;' from dba_sys_privs where lower(grantee) like '&another_user_for_system_privilege';
+spool off
+@/home/oracle/grant_revoke_temp.sql
+
+spool /home/oracle/grant_revoke_temp.sql
+select 'grant insert, select, update, delete on '||owner||'.'||object_name||' to &user;' from dba_objects where lower(owner) like '&owner_for_system_privilege' and lower(object_type) like 'table';
+spool off
+@/home/oracle/grant_revoke_temp.sql
+
+set echo off
+spool /home/oracle/grant_revoke_temp.sql
+select 'grant '||privilege||' to &user;' from dba_sys_privs where lower(grantee) like '&another_user';
+spool off
+@/home/oracle/grant_revoke_temp.sql
+set heading on
+set feedback on
+                `
+
+
 
 ***
 
