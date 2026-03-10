@@ -25,11 +25,11 @@ Then copy and paste all the output in a new sql prompt and they will get execute
 
 The above select statement's meaning is this. We can use select like this
 
-Select 'Name', first_name from hr.employees where employee_id = 102;
+**Select 'Name', first_name from hr.employees where employee_id = 102;**
 
 This will give 2 fields, the first one is Name and the other as the first name of the record with id 102. Lets say Peter.  
 
-Select 'Name='||first_name from hr.employees where employee_id = 102;
+**Select 'Name='||first_name from hr.employees where employee_id = 102;**
 
 This will give 1 field with a value something like Name=Peter. The text gets concatinated with the value of first_name name of id 102 (Peter) due to the concatenation operator (||). This is how the above select statement will correct create all the grant statements by itself for execution. 
 
@@ -39,8 +39,8 @@ But this is still a semi automated approach as we are having to copy paste ourse
 
 There is a feature in oracle called spool. 
 
-spool /home/oracle/nik_privs
-select 'grant select, insert on '||owner||'.'||'object_name'||' to agnivo;' from dba_objects where lower(owner) like 'hr' and object_type like 'TABLE';
+**spool /home/oracle/nik_privs**<br>
+**select 'grant select, insert on '||owner||'.'||'object_name'||' to agnivo;' from dba_objects where lower(owner) like 'hr' and object_type like 'TABLE';**
 
 
 After the first line with spool whatever we write below it and its output all of it will be redirected to the file we gave (/home/oracle/nik_privs). 
