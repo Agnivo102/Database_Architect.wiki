@@ -77,18 +77,41 @@ spool off
 @/home/oracle/grant_revoke_temp.sql
 
 spool /home/oracle/grant_revoke_temp.sql
-select 'grant insert, select, update, delete on '||owner||'.'||object_name||' to &user;' from dba_objects where lower(owner) like '&owner_for_system_privilege' and lower(object_type) like 'table';
-spool off
-@/home/oracle/grant_revoke_temp.sql
-
-set echo off
-spool /home/oracle/grant_revoke_temp.sql
-select 'grant '||privilege||' to &user;' from dba_sys_privs where lower(grantee) like '&another_user';
+select 'grant insert, select, update, delete on '||owner||'.'||object_name||' to &user;' from dba_objects where lower(owner) like '&owner_for_object_privilege' and lower(object_type) like 'table';
 spool off
 @/home/oracle/grant_revoke_temp.sql
 set heading on
 set feedback on
+
+<img width="1852" height="838" alt="image" src="https://github.com/user-attachments/assets/810a49cd-4afd-42c3-a6b2-1611966c6cdf" />
+
+<img width="1047" height="724" alt="image" src="https://github.com/user-attachments/assets/aa90af21-822a-455d-ace5-e111408cd6d9" />
+
+
+
                 `
+Revoke script for both system and object privilege:
+
+set heading off
+set feedback off
+set echo off
+spool /home/oracle/grant_revoke_temp.sql
+select 'revoke '||privilege||' on '||owner||'.'||table_name||' from &user_revoke_object_privileges;' from dba_tab_privs where lower(grantee) like '&user';
+spool off
+@/home/oracle/grant_revoke_temp.sql
+
+spool /home/oracle/grant_revoke_temp.sql
+select 'revoke '||privilege||' from &user;' from dba_sys_privs where lower(grantee) like '&user_revoke_system_privileges';
+spool off
+@/home/oracle/grant_revoke_temp.sql
+set heading on
+set feedback on
+
+<img width="1023" height="727" alt="image" src="https://github.com/user-attachments/assets/ba41eea3-38f4-4485-a00a-7d99d177c3c5" />
+
+<img width="1473" height="807" alt="image" src="https://github.com/user-attachments/assets/885f6147-2017-4ff5-917c-93670f3fa742" />
+
+<img width="1205" height="656" alt="image" src="https://github.com/user-attachments/assets/cf5ef616-7685-4d09-8b2a-c160b448acee" />
 
 
 
