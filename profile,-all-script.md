@@ -6,11 +6,11 @@ We can grant a role to another role. We can see from this view that what role ha
 
 **select grantee, granted_role from dba_role_privs where grantee like 'HR';**
 
-<img width="784" height="151" alt="roles for hr user" src="https://github.com/user-attachments/assets/b4a159ad-3978-4a21-8f1b-665a8cdb3b83" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/b4a159ad-3978-4a21-8f1b-665a8cdb3b83" />
 
 ### Script for granting role of one user to another user:
 
-<img width="1030" height="185" alt="script for granting role of another user" src="https://github.com/user-attachments/assets/d67e8ba7-f498-46d0-bace-9c6f54323b91" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/d67e8ba7-f498-46d0-bace-9c6f54323b91" />
 
 
 
@@ -25,7 +25,7 @@ dba_rofiles
 
 **select profile, resource_name, resource_type, limit from dba_profiles where profile like 'DEFAULT';**
 
-<img width="978" height="490" alt="roles for hr user and profiles" src="https://github.com/user-attachments/assets/1c691a49-28ba-4f57-af96-d45a756a37f8" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/1c691a49-28ba-4f57-af96-d45a756a37f8" />
 
 ### Joining users view with profile view:
 
@@ -34,7 +34,7 @@ select a.username, a.user_id, b.profile, b.resource_name, b.resource_type, b.lim
 Here we limit the output with using the tablespace name.
 
 
-<img width="1757" height="759" alt="joining profile and users" src="https://github.com/user-attachments/assets/e9856136-7d08-4fc8-93ed-cb89987d1048" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e9856136-7d08-4fc8-93ed-cb89987d1048" />
 
 
 
