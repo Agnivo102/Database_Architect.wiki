@@ -134,6 +134,10 @@ The parameters which we have not given any value has been set to default. We can
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/81920cba-0fb0-421f-a73f-63ab43cc6ef7" />
 
+Due to the password verification function verify_function_11G we can't create an user with a weak password. 
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/d5e2850e-6c2a-4ebe-8fbf-3cb8e25a443a" />
 
-<img width="660" height="367" alt="image" src="https://github.com/user-attachments/assets/bf9a24fc-ef4d-4726-a033-0077a40f6d36" />
+And due to the session per user limit set to 1 we can't create con current session at all. 
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/bf9a24fc-ef4d-4726-a033-0077a40f6d36" />
