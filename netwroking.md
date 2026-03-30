@@ -34,19 +34,26 @@ And change the network adapter from NAT to Bringed Adapter.
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8ed45dda-eb12-4222-a980-d324951bbdfe" />
 
 Click on wired settings.
+
 ***
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/9827cf64-baab-4c89-9e79-6fafac22afa4" />
+
 ***
+
 Click on the settings icon next to wired.
-***
-<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/1eecc536-14d7-41d9-91c3-ceeb47652e6a" />
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/1eecc536-14d7-41d9-91c3-ceeb47652e6a" />  
+
 ***
 In details click on connect automatically
 
 ***
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8eda92e4-ea92-4763-b50c-ee112b5175b8" />
 
+***
+
 Go to ipv4.
+
 ***
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/0aeb13f9-784f-4b12-a438-93056c87232c" />
 
