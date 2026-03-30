@@ -29,7 +29,7 @@ And change the network adapter from NAT to Bringed Adapter.
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/7eeafe43-1226-413e-af02-622df65db7c1" />
 
-### Step 2: Start both the machines and put them in side by side like this for convenience. Then go to Network settings. 
+### Step 2: Start both the machines and set the network settings in both of them. 
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8ed45dda-eb12-4222-a980-d324951bbdfe" />
 
@@ -48,41 +48,57 @@ Click on the settings icon next to wired.
 In details click on connect automatically
 
 ***
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/0aeb13f9-784f-4b12-a438-93056c87232c" />
+
+
+***
+
+Go to ipv4 and click on manual.
+
+***
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8eda92e4-ea92-4763-b50c-ee112b5175b8" />
 
 ***
-
-Go to ipv4.
-
-***
-<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/0aeb13f9-784f-4b12-a438-93056c87232c" />
-
+Now go to command prompt of windows and type ipconfig. Now find the Wireless land adapter and find the ipv4 address. Thats what we need.
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/b03db1eb-4bdc-4782-8d67-6e22831815ee" />
 
 
 ***
+No go to virtual machine and put the ip address. For example the ip address was 192.168.113.228. Put this address on the virtual machine. 192.168.113.101. Put the netmask 255.255.255.0
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/70340bd9-5d19-4ccb-8b1f-5623ab82d2aa" />
 
 
 ***
 
+Then go to terminal and type ping ip address. If any output come then its working.
+
+***
+
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/0a69bc7f-0663-4e35-b9cd-ef808cc4cb30" />
 
 ***
+
+Now go to the second virtual machine and do the same steps just put the ip address 192.168.113.102.
+
+***
+
 
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/2a69b5b4-10b5-43e8-9e0a-598ec88835f8" />
 
 
-
 ***
+
+Do the same test in the second machine too.
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f0718b5d-48a0-4a15-9ced-bfd5f73164e6" />
 
+### Note: If the Ip of windows changes by ipconfig then change the Ip in the virtual machine manually.
 
-***
+### Step 3: Now we can connect to each other machine. For example type ping the 1st machine ip in the second machine. We will get output. 
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ad360b5b-ce30-4d60-893a-72d20ac3a404" />
 
