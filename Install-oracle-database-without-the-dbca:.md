@@ -44,4 +44,12 @@ Now these (groupadd oinstall) are the just the standard linux command for creati
 
 <img width="635" height="52" alt="image" src="https://github.com/user-attachments/assets/451cc2bb-0bec-417a-be89-b9255ae7a734" />
 
-Now these is the standard command for 
+Now these is the standard command for creating an user in linux. Line option g is for denoting the primary user group and line option G is for denoting secondary user group or groups.
+
+<img width="628" height="145" alt="image" src="https://github.com/user-attachments/assets/44b822e1-a9da-46cb-810a-5fe6a340814a" />
+
+We set the password for the user oracle. We can also change of any user with this command. Only root user can change password. 
+
+### Step 3: Now edit a file sysctl.conf inside etc directory. 
+
+Add these lines in the last lines. 
