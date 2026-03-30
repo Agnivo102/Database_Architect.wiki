@@ -8,30 +8,23 @@ Steps to connect:
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/24298752-0684-4488-b5ae-a92c7c12c74c" />
 
-
-***
+Click on settings
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/22971fc7-0701-4cc7-b3dc-494fcfcdff8c" />
 
-
-***
-
+Go to netwerk.
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e8cf49b8-72d8-4e3c-98f9-c631d31010fc" />
 
-***
+And change the network adapter from NAT to Bringed Adapter.
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/7eeafe43-1226-413e-af02-622df65db7c1" />
 
-### Step 2:
-
-<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e58ef330-cd9c-4e1f-91a0-b796a5cabaad" />
-
-***
+### Step 2: Start both the machines and put them in side by side like this for convenience. Then go to Network settings. 
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8ed45dda-eb12-4222-a980-d324951bbdfe" />
 
-***
+Click on wired settings.
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/9827cf64-baab-4c89-9e79-6fafac22afa4" />
 
