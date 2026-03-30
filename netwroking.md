@@ -10,13 +10,22 @@ Steps to connect:
 
 Click on settings
 
+***
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/22971fc7-0701-4cc7-b3dc-494fcfcdff8c" />
+
+***
 
 Go to netwerk.
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e8cf49b8-72d8-4e3c-98f9-c631d31010fc" />
 
+***
+
 And change the network adapter from NAT to Bringed Adapter.
+
+***
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/7eeafe43-1226-413e-af02-622df65db7c1" />
 
@@ -25,26 +34,21 @@ And change the network adapter from NAT to Bringed Adapter.
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8ed45dda-eb12-4222-a980-d324951bbdfe" />
 
 Click on wired settings.
-
+***
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/9827cf64-baab-4c89-9e79-6fafac22afa4" />
-
 ***
-
+Click on the settings icon next to wired.
+***
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/1eecc536-14d7-41d9-91c3-ceeb47652e6a" />
+***
+In details click on connect automatically
 
 ***
-
-<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/0aeb13f9-784f-4b12-a438-93056c87232c" />
-
-
-
-
-***
-
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8eda92e4-ea92-4763-b50c-ee112b5175b8" />
 
-
+Go to ipv4.
 ***
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/0aeb13f9-784f-4b12-a438-93056c87232c" />
 
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/b03db1eb-4bdc-4782-8d67-6e22831815ee" />
@@ -139,3 +143,5 @@ scp oracle@10.172.140.101:/home/oracle/role.sql
 
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e28c0521-76be-4ab0-922b-a7e6cd50c20f" />
+
+***
