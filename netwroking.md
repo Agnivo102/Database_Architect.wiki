@@ -41,12 +41,14 @@ Steps to connect:
 
 ***
 
-<img width="949" height="1033" alt="image" src="https://github.com/user-attachments/assets/8eda92e4-ea92-4763-b50c-ee112b5175b8" />
+<img width="974" height="1018" alt="image" src="https://github.com/user-attachments/assets/0aeb13f9-784f-4b12-a438-93056c87232c" />
+
+
 
 
 ***
 
-<img width="974" height="1018" alt="image" src="https://github.com/user-attachments/assets/0aeb13f9-784f-4b12-a438-93056c87232c" />
+<img width="949" height="1033" alt="image" src="https://github.com/user-attachments/assets/8eda92e4-ea92-4763-b50c-ee112b5175b8" />
 
 
 ***
