@@ -4,7 +4,7 @@
 
 Steps to connect:
 
-### Step 1: Change the 
+### Step 1: Change the network adapter settings to both the virtual machines to Beringed adapter from NAT. Remember NAT adapter is required for connecting to internet.
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/24298752-0684-4488-b5ae-a92c7c12c74c" />
 
@@ -142,3 +142,7 @@ scp oracle@10.172.140.101:/home/oracle/role.sql
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/97cf4841-0190-4701-b461-3d4d9a672f6b" />
 
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/54cd24e1-e4ff-4dd3-826f-cc60f3ffa4b9" />
+
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e28c0521-76be-4ab0-922b-a7e6cd50c20f" />
