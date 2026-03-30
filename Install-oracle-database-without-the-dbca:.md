@@ -53,3 +53,41 @@ We set the password for the user oracle. We can also change of any user with thi
 ### Step 3: Now edit a file sysctl.conf inside etc directory. 
 
 Add these lines in the last lines. 
+
+oracle soft nofile 1024
+oracle hard nofile 65536
+oracle soft nproc 2047
+oracle hard nproc 16384
+
+applmgr soft nofile 1024
+applmgr hard nofile 65536
+
+<img width="781" height="461" alt="image" src="https://github.com/user-attachments/assets/46e6c4b4-d60b-4f00-bdd5-43cbc1d7b941" />
+
+***
+
+<img width="572" height="347" alt="image" src="https://github.com/user-attachments/assets/8dde1a4b-38d6-4fb4-b43f-dc9b73c7c99e" />
+
+
+### Step 4: Now edit the /etc/selinux/config file.
+
+ 
+<img width="815" height="443" alt="image" src="https://github.com/user-attachments/assets/fc615334-4080-49b1-831a-7ff3ccbe703c" />
+
+Now as before change this to 'permissive'.
+
+<img width="823" height="444" alt="image" src="https://github.com/user-attachments/assets/4606b835-4bb1-4c04-a034-25a9698664a7" />
+
+### Step 5: Now lets create the directory structure for u01 as before (/u01/app/oracle/product/19.0.0/dbhome_1).
+
+<img width="730" height="477" alt="image" src="https://github.com/user-attachments/assets/a4f9a522-b8a3-41cf-8098-b17d9da1d91d" />
+
+### Step 6: Now unzip the oracle database application file in the dbhome_1 sub directory from the shared folder.
+
+<img width="775" height="52" alt="image" src="https://github.com/user-attachments/assets/4474c996-4e6a-4bb1-a728-1f4f3449aae4" />
+
+### Step 7: Now change the owner of u01 directory and sub directories inside it to the oracle user.
+
+
+
+
