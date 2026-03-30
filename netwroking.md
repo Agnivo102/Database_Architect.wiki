@@ -110,6 +110,10 @@ Do the same test in the second machine too.
 
 ***
 
+Now both the machine can connect to each other.
+
+
+### Step 4: Now we can send files between both machines.
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/300517fc-3c7b-4105-a75e-5a837dbfbc85" />
 
