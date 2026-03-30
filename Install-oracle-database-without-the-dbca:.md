@@ -42,5 +42,6 @@ Now the pre-requisites are files that the application needs to run. Every applic
 
 Now these (groupadd oinstall) are the just the standard linux command for creating an user group. As for dba and open, an user can be in multiple groups. SO Oracle user belongs to multiple user group. 
 
+<img width="635" height="52" alt="image" src="https://github.com/user-attachments/assets/451cc2bb-0bec-417a-be89-b9255ae7a734" />
 
 Now these is the standard command for 
