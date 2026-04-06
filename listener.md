@@ -17,13 +17,33 @@ netmgr
 
 # Delete a Database:
 
+### Step 1: Open the dbca.
+
+<img width="653" height="329" alt="image" src="https://github.com/user-attachments/assets/00f78c4c-842c-490c-a247-d13c6f2f8940" />
+
+***
+
 <img width="815" height="624" alt="image" src="https://github.com/user-attachments/assets/de0db9c7-aac0-496f-8718-85d6df14b907" />
 
+### Step 2: Select the database you want to delete.
+
 <img width="818" height="619" alt="image" src="https://github.com/user-attachments/assets/b22cfb7e-3ae5-4d11-b8f1-950c9c4589d2" />
+
+### Step 3: Follow the steps.
 
 <img width="815" height="614" alt="image" src="https://github.com/user-attachments/assets/3a9c4121-d4e3-40f3-a1b7-627e79b3fedc" />
 
 <img width="814" height="615" alt="image" src="https://github.com/user-attachments/assets/9fd73334-4e0d-499e-9b16-24c5b0beec3e" />
 
+<img width="814" height="618" alt="image" src="https://github.com/user-attachments/assets/12d54002-ec1f-469e-8d7d-47eaebc7bdb7" />
 
+<img width="821" height="622" alt="image" src="https://github.com/user-attachments/assets/284cb7b1-0ece-432d-9c00-3ddb975e4620" />
+
+This following physical files will be deleted with the database deletion. Click on finish.
+
+<img width="824" height="619" alt="image" src="https://github.com/user-attachments/assets/5a334053-a148-4783-b009-de4af8f56568" />
+
+There its completed. The database has been deleted.
+
+<img width="817" height="627" alt="image" src="https://github.com/user-attachments/assets/3af07876-2ff1-4797-8205-87b05bf6b282" />
 
