@@ -14,6 +14,9 @@ netmgr
 
 <img width="1362" height="562" alt="image" src="https://github.com/user-attachments/assets/2b6fed20-9cf4-435f-a18f-c2d5a20f877a" />
 
+Now we will not use the default created one. We will delete this and create our own.
+
+
 
 # Delete a Database:
 
