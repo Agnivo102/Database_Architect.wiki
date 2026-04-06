@@ -12,3 +12,18 @@ Now a listener is there in our  by default. We can see it by using this command 
 
 netmgr
 
+<img width="1362" height="562" alt="image" src="https://github.com/user-attachments/assets/2b6fed20-9cf4-435f-a18f-c2d5a20f877a" />
+
+
+# Delete a Database:
+
+<img width="815" height="624" alt="image" src="https://github.com/user-attachments/assets/de0db9c7-aac0-496f-8718-85d6df14b907" />
+
+<img width="818" height="619" alt="image" src="https://github.com/user-attachments/assets/b22cfb7e-3ae5-4d11-b8f1-950c9c4589d2" />
+
+<img width="815" height="614" alt="image" src="https://github.com/user-attachments/assets/3a9c4121-d4e3-40f3-a1b7-627e79b3fedc" />
+
+<img width="814" height="615" alt="image" src="https://github.com/user-attachments/assets/9fd73334-4e0d-499e-9b16-24c5b0beec3e" />
+
+
+
