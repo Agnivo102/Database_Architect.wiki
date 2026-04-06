@@ -40,14 +40,14 @@ netmgr
 ***
 <img width="814" height="618" alt="image" src="https://github.com/user-attachments/assets/12d54002-ec1f-469e-8d7d-47eaebc7bdb7" />
 
-This following physical files will be deleted with the database deletion. Click on finish.
+### Step 5: This following physical files will be deleted with the database deletion. Click on finish.
 
 <img width="821" height="622" alt="image" src="https://github.com/user-attachments/assets/284cb7b1-0ece-432d-9c00-3ddb975e4620" />
 
 ***
 <img width="824" height="619" alt="image" src="https://github.com/user-attachments/assets/5a334053-a148-4783-b009-de4af8f56568" />
 
-There its completed. The database has been deleted.
+**There its completed. The database has been deleted.**
 
 <img width="817" height="627" alt="image" src="https://github.com/user-attachments/assets/3af07876-2ff1-4797-8205-87b05bf6b282" />
 
