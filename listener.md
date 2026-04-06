@@ -29,11 +29,12 @@ netmgr
 
 <img width="818" height="619" alt="image" src="https://github.com/user-attachments/assets/b22cfb7e-3ae5-4d11-b8f1-950c9c4589d2" />
 
-### Step 3: Follow the steps.
+### Step 3: Give the password of the sys user.
 
 <img width="815" height="614" alt="image" src="https://github.com/user-attachments/assets/3a9c4121-d4e3-40f3-a1b7-627e79b3fedc" />
 
-***
+### Step 4: Follow the steps.
+
 <img width="814" height="615" alt="image" src="https://github.com/user-attachments/assets/9fd73334-4e0d-499e-9b16-24c5b0beec3e" />
 
 ***
