@@ -16,6 +16,21 @@ netmgr
 
 Now we will not use the default created one. We will delete this and create our own.
 
+## Create a Listener:
+
+### Step 1: Do the network setting in the Linux virtual machine with the Ip address you are using.
+
+### Step 2: Go to netmgr and click on the listener option and click on the + sign.
+
+<img width="783" height="663" alt="image" src="https://github.com/user-attachments/assets/2d7698b9-39e6-4ece-84ff-0319f3af2641" />
+
+### Step 3: 
+<img width="782" height="656" alt="image" src="https://github.com/user-attachments/assets/37667819-8f6f-45b5-b89f-3f439953b09a" />
+
+<img width="793" height="659" alt="image" src="https://github.com/user-attachments/assets/4a6662c8-d379-465a-a459-960abf123e5c" />
+
+<img width="783" height="665" alt="image" src="https://github.com/user-attachments/assets/fbee5960-24ee-477b-9e19-aedf707f738c" />
+
 
 
 # Delete a Database:
