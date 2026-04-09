@@ -44,6 +44,17 @@ Now we will not use the default created one. We will delete this and create our 
 
 <img width="783" height="665" alt="image" src="https://github.com/user-attachments/assets/fbee5960-24ee-477b-9e19-aedf707f738c" />
 
+
+***
+
+<img width="769" height="660" alt="image" src="https://github.com/user-attachments/assets/758d2e92-ce96-4723-8e06-c101b06efe05" />
+
+***
+
+
+<img width="784" height="660" alt="image" src="https://github.com/user-attachments/assets/0b48b3eb-fb68-4995-b938-160b27321c62" />
+
+
 ### Step 4: Check this location.
 
 ORACLE_HOME is a Linux variable and by $ORACLE_HOME we are going into the location by shortcut.
