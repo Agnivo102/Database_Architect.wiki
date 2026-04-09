@@ -44,7 +44,8 @@ Now we will not use the default created one. We will delete this and create our 
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/fbee5960-24ee-477b-9e19-aedf707f738c" />
 
-Now in the port number it is given 1531. This port number is basically like a gateway for data packets. Like in a bank there are separate entrance for emplpyees, customers, vendors etc for security and other reasons. There are different port numbers in networking. 1531 is the port number for oracle data packets. 
+
+Now in the port number it is given 1521. This port number is basically like a gateway for data packets. Like in a bank there are separate entrance for emplpyees, customers, vendors etc for security and other reasons. There are different port numbers in networking. 1521 is the port number for oracle data packets. 
 
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/758d2e92-ce96-4723-8e06-c101b06efe05" />
