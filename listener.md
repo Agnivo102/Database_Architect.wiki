@@ -32,15 +32,15 @@ Now we will not use the default created one. We will delete this and create our 
 
 <img width="784" height="660" alt="image" src="https://github.com/user-attachments/assets/0364363b-8e21-4097-b85a-41fcf9466f94" />
 
-### Step 3: Give the Listener name, Ip and the database it will serve.
+### Step 3: Give the Listener name, Ip address and the database it will serve.
 
 <img width="782" height="656" alt="image" src="https://github.com/user-attachments/assets/37667819-8f6f-45b5-b89f-3f439953b09a" />
 
-***
+**Give the Ip address of the bringed adapter here.**
 
 <img width="793" height="659" alt="image" src="https://github.com/user-attachments/assets/4a6662c8-d379-465a-a459-960abf123e5c" />
 
-**Give the Ip of your bringed adapter here**
+***
 
 <img width="783" height="665" alt="image" src="https://github.com/user-attachments/assets/fbee5960-24ee-477b-9e19-aedf707f738c" />
 
