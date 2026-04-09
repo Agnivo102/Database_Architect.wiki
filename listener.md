@@ -31,6 +31,23 @@ Now we will not use the default created one. We will delete this and create our 
 
 <img width="783" height="665" alt="image" src="https://github.com/user-attachments/assets/fbee5960-24ee-477b-9e19-aedf707f738c" />
 
+### Step 4: Check this location.
+
+ORACLE_HOME is a Linux variable and by $ORACLE_HOME we are going into the location by shortcut.
+
+<img width="692" height="172" alt="image" src="https://github.com/user-attachments/assets/e9179623-c83c-4a93-99e6-bc74cbe18d33" />
+
+This listener.ora file got created when we created the listener.
+
+### Step 4: Start the listener. 
+
+lsnrctl start listener_name
+
+<img width="895" height="583" alt="image" src="https://github.com/user-attachments/assets/1e8678eb-d575-4367-b844-fcf064aa1b17" />
+
+With the help of listener other user can login to the database. See with listener we can login as root user but when we stop 
+
+<img width="816" height="635" alt="image" src="https://github.com/user-attachments/assets/ba525904-9f58-4e19-b622-acf838a5787d" />
 
 
 # Delete a Database:
