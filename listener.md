@@ -36,16 +36,16 @@ Now we will not use the default created one. We will delete this and create our 
 
 <img width="782" height="656" alt="image" src="https://github.com/user-attachments/assets/37667819-8f6f-45b5-b89f-3f439953b09a" />
 
-**Give the Ip address of the bringed adapter here.**
+***
 
 <img width="793" height="659" alt="image" src="https://github.com/user-attachments/assets/4a6662c8-d379-465a-a459-960abf123e5c" />
 
-***
+**Give the Ip address of the bringed adapter here.**
 
 <img width="783" height="665" alt="image" src="https://github.com/user-attachments/assets/fbee5960-24ee-477b-9e19-aedf707f738c" />
 
 
-***
+**Now give the database name which it would serve.**
 
 <img width="769" height="660" alt="image" src="https://github.com/user-attachments/assets/758d2e92-ce96-4723-8e06-c101b06efe05" />
 
