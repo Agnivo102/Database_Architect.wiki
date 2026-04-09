@@ -49,6 +49,18 @@ With the help of listener other user can login to the database. See with listene
 
 <img width="816" height="635" alt="image" src="https://github.com/user-attachments/assets/ba525904-9f58-4e19-b622-acf838a5787d" />
 
+### Note: Another way to start the listener using another prompt (lsnrctl):
+
+<img width="905" height="762" alt="image" src="https://github.com/user-attachments/assets/31ba7a1f-51c7-4e60-b79d-79e2cbdd9657" />
+
+***
+
+<img width="897" height="431" alt="image" src="https://github.com/user-attachments/assets/be9f5e57-024a-41e8-bcd0-0cb6c5b43522" />
+
+# TNSName:
+
+
+
 
 # Delete a Database:
 
