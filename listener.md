@@ -44,12 +44,12 @@ Now we will not use the default created one. We will delete this and create our 
 
 <img width="783" height="665" alt="image" src="https://github.com/user-attachments/assets/fbee5960-24ee-477b-9e19-aedf707f738c" />
 
+Now in the port number it is given 1531. This port number is basically like a gateway for data packets. Like in a bank there are separate entrance for emplpyees, customers, vendors etc for security and other reasons. There are different port numbers in networking. 1531 is the port number for oracle data packets. 
 
-**Now give the database name which it would serve.**
 
 <img width="769" height="660" alt="image" src="https://github.com/user-attachments/assets/758d2e92-ce96-4723-8e06-c101b06efe05" />
 
-***
+**Now give the database name which it would serve.**
 
 
 <img width="784" height="660" alt="image" src="https://github.com/user-attachments/assets/0b48b3eb-fb68-4995-b938-160b27321c62" />
