@@ -40,3 +40,26 @@ iii. Also change the location of the second control file for good practice purpo
 only create the directory don't create the file now. 
 
 <img width="778" height="246" alt="image" src="https://github.com/user-attachments/assets/62bd55b5-b1df-44aa-a1a2-f79dd1a5f749" />
+
+### Step 7: Next step is creating a password file. The command is:
+
+orapwd file=orapwflipkart password=WelcomeBack#321 entries=3 force=y
+
+<img width="845" height="236" alt="image" src="https://github.com/user-attachments/assets/587eb0e6-4a5d-4775-b721-5d926710d414" />
+
+Password has to be complex here or it will not create the file like this.  
+
+<img width="891" height="84" alt="image" src="https://github.com/user-attachments/assets/8888f784-c9c3-493c-ad86-f9ace52636d9" />
+
+Entries = 3 mean that this database will have 3 users with sysdba role. Force = y means create the file by force.
+
+### Step 8: Login to the sqlplus with the sys user and password which you just created.
+
+<img width="734" height="182" alt="image" src="https://github.com/user-attachments/assets/d9b87d82-79b5-4eb1-a65c-47096a8c7eda" />
+
+### Step 9: Start the database in nomount mode.
+
+
+
+
+
