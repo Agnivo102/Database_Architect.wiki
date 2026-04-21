@@ -59,7 +59,10 @@ Entries = 3 mean that this database will have 3 users with sysdba role. Force = 
 
 ### Step 9: Start the database in nomount mode.
 
+We can do that since in nomount state the database reads the spfile or pfile to create the System Global Area.
 
+<img width="484" height="187" alt="image" src="https://github.com/user-attachments/assets/14686f39-72ca-473b-9a47-690d89ecf1b6" />
 
+### Step 10: 
 
 
