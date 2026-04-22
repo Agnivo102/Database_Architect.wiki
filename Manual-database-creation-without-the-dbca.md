@@ -63,6 +63,30 @@ We can do that since in nomount state the database reads the spfile or pfile to 
 
 <img width="484" height="187" alt="image" src="https://github.com/user-attachments/assets/14686f39-72ca-473b-9a47-690d89ecf1b6" />
 
-### Step 10: 
+### Step 10: Run this script as a .sql file which will create the data files and redo log files
+
+### Database Creation Script:
+
+CREATE DATABASE flipkart<br>
+MAXLOGFILES 5<br>
+MAXLOGMEMBERS 3<br>
+MAXDATAFILES 200<br>
+MAXINSTANCES 1<br>
+LOGFILE GROUP 1 ('/u01/app/oracle/oradata/FLIPKART/redo01.log') SIZE 50M,<br>
+GROUP 2 ('/u01/app/oracle/oradata/FLIPKART/redo02.log') SIZE 50M,<br>
+GROUP 3 ('/u01/app/oracle/oradata/FLIPKART/redo03.log') SIZE 50M<br>
+DATAFILE '/u01/app/oracle/oradata/FLIPKART/system01.dbf' SIZE 1G EXTENT MANAGEMENT LOCAL<br>
+SYSAUX DATAFILE '/u01/app/oracle/oradata/FLIPKART/sysaux01.dbf' SIZE 500M<br>
+Default Tablespace USERS DATAFILE '/u01/app/oracle/oradata/FLIPKART/users01.dbf' SIZE 100M<br>
+UNDO TABLESPACE UNDOTBS1 DATAFILE '/u01/app/oracle/oradata/FLIPKART/undotbs01.dbf' SIZE 300M AUTOEXTEND OFF<br>
+DEFAULT TEMPORARY TABLESPACE TEMP TEMPFILE '/u01/app/oracle/oradata/FLIPKART/TEMP01.dbf' SIZE 200M REUSE AUTOEXTEND OFF<br>
+CHARACTER SET AL32UTF8<br>
+NATIONAL CHARACTER SET UTF8<br>
+;
+
+<img width="1110" height="368" alt="image" src="https://github.com/user-attachments/assets/41e9bfbb-9452-4631-b4d6-693317c1b62c" />
+
+<img width="469" height="203" alt="image" src="https://github.com/user-attachments/assets/1e55c362-20f9-4399-af23-5367f4d5c334" />
+
 
 
