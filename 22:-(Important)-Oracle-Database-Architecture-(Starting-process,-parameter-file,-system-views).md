@@ -195,7 +195,7 @@ desc dba_data_file
 
 ### Deferred means it will not require a database re-start just the session restart (log out and log in) to get in effect. 
 
-### Important: If someone comes to me and asks for a process change. Then first check the processbto find whether it needs a database restart to go in effect. If it needs a restart go to management and asks for their permission first for a downtime. (the server will be shutdown then). If the permission is granted then only restart the database. 
+### Important: If someone comes to me and asks for a process change. Then first check the process to find whether it needs a database restart to go in effect. If it needs a restart go to management and asks for their permission first for a downtime. (the server will be shutdown then). If the permission is granted then only restart the database. 
 
 **Alter system set processes=400 scope=spfile;**
 
