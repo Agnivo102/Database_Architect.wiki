@@ -4,7 +4,7 @@ In real world our door have latch which is a temporary lock where others can ope
 
 The same concept is applied in our database. 
 
-Note: To update a specific row using where clause need both the update and select permission on the object. That the reason this error is showing when I am trying to update a record even though I have already given the update privilege to this user. 
+**Note: To update a specific row using where clause need both the update and select permission on the object. That the reason this error is showing when I am trying to update a record even though I have already given the update privilege to this user.** 
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ab8d04d9-73e9-4199-9775-08426178c15b" />
 
