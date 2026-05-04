@@ -18,17 +18,20 @@ See now this works.
 
 We know that when an user does a dml transaction which involves a changing an already existing data block like update, this is what follows:
 
-I. The server process copies the data block into database buffer cache and a lock is applied on the original data block. 
+**I. The server process copies the data block into database buffer cache and a lock is applied on the original data block.**
 
-II. The value of the original data block is copied to undotds.dbf datafile and the address of that data file is put in place of the original data block. Therefore when another user do a select statement on that specific record the old record from the undotbs.dbf datafile is taken to the database buffer cache and is displayed. This is how read consistency is maintained. 
+**II. The value of the original data block is copied to undotds.dbf datafile and the address of that data file is put in place of the original data block. Therefore when another user do a select statement on that specific record the old record from the undotbs.dbf datafile is taken to the database buffer cache and is displayed. This is how read consistency is maintained.**
 
-III. Now this lock remains until the transaction is completely i,e the user do a commit or rollback or run a DDL (like alter) on the object (as DDL is auto-commit). 
+**III. Now this lock remains until the transaction is completely i,e the user do a commit or rollback or run a DDL (like alter) on the object (as DDL is auto-commit).** 
 
 Now the question is when this lock is applied can another user do an update on the locked record.
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/6f9750ae-29ce-49ce-b812-6d58c6c8959f" />
 
-For the information the lock is applied on the record (row) level not at the object level. So I could run an object statement on a different row (id 102) and it got updated. But see when I tried to do an update statement on the locked row (id 105) the cursor is stuck. 
+I do an update on the employees table on the record of id 105 and didn't commit so it remain locked. Now I login as another user and tried to do another update on the same record id 105. See the cursor is stuck. 
+
+
+**For the information the lock is applied on the record (row) level not at the object level. So I could run an object statement on a different row (id 102) and it got updated. But see when I tried to do an update statement on the locked row (id 105) the cursor is stuck.** 
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cf73b0aa-cf47-4d20-89df-1bc22d12fd83" />
 
