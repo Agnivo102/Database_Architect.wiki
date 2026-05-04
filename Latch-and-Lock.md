@@ -28,7 +28,7 @@ Now the question is when this lock is applied can another user do an update on t
 
 <img width="938" height="414" alt="image" src="https://github.com/user-attachments/assets/6f9750ae-29ce-49ce-b812-6d58c6c8959f" />
 
-For the information the lock is applied on the record (row) level not at the object level. So I could run an object statement on a different row (id
+For the information the lock is applied on the record (row) level not at the object level. So I could run an object statement on a different row (id 102) and it got updated. But see when I tried to do an update statement on the locked row (id 105) the cursor is stuck. 
 
 <img width="716" height="685" alt="image" src="https://github.com/user-attachments/assets/cf73b0aa-cf47-4d20-89df-1bc22d12fd83" />
 
