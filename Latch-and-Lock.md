@@ -14,6 +14,18 @@ If I used only update statement without the where clause then it wouldn't cause 
 
 See now this works. 
 
+## Lock applied on a data block:
+
+We know that when an user does a dml transaction which involves a changing an already existing data block like update, this is what follows:
+
+I. The server process copies the data block into database buffer cache and a lock is applied on the original data block. 
+
+II. The value of the original data block is copied to undotds.dbf datafile and the address of that data file is put in place of the original data block. Therefore when another user do a select statement on that specific record the old record from the undotbs.dbf datafile is taken to the database buffer cache and is displayed. This is how read consistency is maintained. 
+
+III. Now this lock remains until the transaction is completely i,e the user do a commit or rollback or run a DDL (like alter) on the object (as DDL is auto-commit). 
+
+Now the question is when this lock is applied can another user do an update on the locked record.
+
 <img width="938" height="414" alt="image" src="https://github.com/user-attachments/assets/6f9750ae-29ce-49ce-b812-6d58c6c8959f" />
 
 <img width="716" height="685" alt="image" src="https://github.com/user-attachments/assets/cf73b0aa-cf47-4d20-89df-1bc22d12fd83" />
