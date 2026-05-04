@@ -33,6 +33,12 @@ I do an update on the employees table on the record of id 105 and didn't commit 
 
 **For the information the lock is applied on the record (row) level not at the object level. So I could run an object statement on a different row (id 102) and it got updated. But see when I tried to do an update statement on the locked row (id 105) the cursor is stuck.** 
 
+
+Now this can happen. An user forgot to commit or rollback after doing a transaction. Its an human error. If this happens then another user tries to do an update on the same record their query will get stuck. They will come to dba in that time. 
+
+Now DBA can check which user has locked the record through this 2 dynamic views v$lock and v$session. 
+
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cf73b0aa-cf47-4d20-89df-1bc22d12fd83" />
 
 
