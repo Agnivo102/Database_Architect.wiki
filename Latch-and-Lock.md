@@ -34,11 +34,19 @@ I do an update on the employees table on the record of id 105 and didn't commit 
 **For the information the lock is applied on the record (row) level not at the object level. So I could run an object statement on a different row (id 102) and it got updated. But see when I tried to do an update statement on the locked row (id 105) the cursor is stuck.** 
 
 
-Now this can happen. An user forgot to commit or rollback after doing a transaction. Its an human error. If this happens then another user tries to do an update on the same record their query will get stuck. They will come to dba in that time. 
+Now this can happen. An user forgot to commit or rollback after doing a transaction. Its an human error. It can happen that the user that forgot to complete the transaction is of different time zone and many more. If this happens then another user tries to do an update on the same record their query will get stuck for a indefinite time. They will come to dba in that time. 
 
-Now DBA can check which user has locked the record through this 2 dynamic views v$lock and v$session. 
+### Now DBA can check which user has locked the record through this 2 dynamic views v$lock and v$session. 
 
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cf73b0aa-cf47-4d20-89df-1bc22d12fd83" />
 
+Now when an user logins they generates a session which are identified by session id. We can see which user through which session is blocking the query. 
 
+
+
+Now after finding that out we can kill that session using this command. 
+
+Alter system kill session 'sid,serial id';
+
+### Important: But remember before doing this always inform the upper management and the bussiness users about this situation. See if we kill that session that user's incomplete transaction will be deleted. We don't know what is the sensitivity of the transaction that user did and what is the repercussions of it being deleted. Like it can be crutial bussiness data which the original user has updated and if we delete that then it will be our responsibility. So always, always inform the higher management of the situation before doing this and get their written approval (written officially maybe in email, not verbal). Only after getting the approval the run the command.
