@@ -94,11 +94,28 @@ Level 1:
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/4bc72698-f51f-483f-bd33-4973e7a7a7e6" />
 
+For Incremental Cumulative Backup the first step is the same as taking a Incremental Differential Backup which is taking a level 0 backup. The place where it differents is that in case of Cumulative level 1 backup, the backup is always taken from the time of the last level 0 backup, it will not be taken from last level 1 backup like in case of differential even if last level 1 backup is present like shown in the picture. 
+
+## Pros:
+
+This makes it much more durable and has less risk of breaking the cycle like it can with Incremental Differential backup. And in the end of a weak the backups of the starting days of the weak can be safely deleted to save more space as nothing is getting lost in this case as long as the last level 1 backup stays intact. 
+
+## Cons:
+
+The disadvantage is that that this takes nuch more space than Incremental Differential Backup for obvious reasons as in this case the size of level 1 backups is much more. So this is more expensive.  
+
+### Commands:
 
 For cumulative and differential backup the command is same for level 0 backup. 
 
+**backup incremental level 0 database tag 'level_0_cumulative';**<br>
+
+**backup incremental level 1 cumulative database tag 'level_1_cumulative';**<br>
+Takes a cumulative type level 1 backup. 
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3b6746ff-4aef-4928-86b7-9bcd8df1a1d6" />
 
+By using tag we can differentiate between cumulative and differential tyoe backup as there is no other way to differentiate them. 
 
 ## View to checkup details on backups:
 
