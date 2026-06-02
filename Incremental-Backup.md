@@ -133,3 +133,4 @@ Now lets delete one backup and see in the view.
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/a619bf9e-9bf5-4cdd-80b3-74d265d5635d" />
 
+Doing a alter system log switch refreshes the control file in database memory. So after deleting the backup and deleting expired backup in rman tool using log switch refresh the comtrol file and removes the deleted backup from the list. 
