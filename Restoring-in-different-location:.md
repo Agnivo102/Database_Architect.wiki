@@ -4,6 +4,9 @@
 
 First take a copy of the backup file in separate machine. You can do it over network using scp or you can use the shared folder to do this. 
 
+<img width="1923" height="991" alt="image" src="https://github.com/user-attachments/assets/43173d4a-6fbd-45e6-9743-1612e7b6f2bd" />
+
+
 ## Step 2: 
 
 Next step is creating an oracle environment for the database in the other server. For the edit the Pratap file just like we do during database creation manually. 
