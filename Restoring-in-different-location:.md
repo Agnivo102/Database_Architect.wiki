@@ -97,5 +97,9 @@ Now restore the database.
 
 Now open the database. 
 
-<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/469147c2-d8c5-4e6d-a94f-8b6915bd614b" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/27f7b2ba-93b3-4811-ae02-edf9c75747a9" />
+
+
+# Restoring database in a completely different location in u02 directory in a different machine.
+
 
