@@ -93,7 +93,9 @@ Now restore the database.
 
 ***
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/045256b3-7943-425e-8cbe-783760fd8d4a" />
 
-<img width="1070" height="292" alt="image" src="https://github.com/user-attachments/assets/9be76c5c-3405-43d7-9740-8bcb6eab5ad5" />
+Now open the database. 
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/469147c2-d8c5-4e6d-a94f-8b6915bd614b" />
 
