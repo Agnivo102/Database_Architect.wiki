@@ -100,6 +100,68 @@ Now open the database.
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/27f7b2ba-93b3-4811-ae02-edf9c75747a9" />
 
 
-# Restoring database in a completely different location in u02 directory in a different machine.
+# Restoring database in a completely different location in u02 directory in a different machine. That is, its data files and control files will be in u02 directory.
+
+## Step 1: 
+
+First create the directory. The copy the backup files in that directory.
+
+<img width="959" height="678" alt="image" src="https://github.com/user-attachments/assets/992bbd11-54fa-4d1b-9c4a-a858d88c3074" />
+
+***
+
+<img width="1002" height="78" alt="image" src="https://github.com/user-attachments/assets/1b3992cb-effa-4f2f-9d34-5baa6c8d1b04" />
+
+***
+
+<img width="528" height="181" alt="image" src="https://github.com/user-attachments/assets/1cc54824-10c6-4760-b20f-f51efe24f486" />
+
+
+## Step 2:
+
+
+<img width="643" height="337" alt="image" src="https://github.com/user-attachments/assets/84b8f67e-ae57-4ff7-8fe5-aa9e6eedc122" />
+
+## Note: 
+
+This one is showing strange errors don't know why. 
+
+<img width="922" height="460" alt="image" src="https://github.com/user-attachments/assets/e59dda6e-5a15-48bb-b1e0-48b60f1a222c" />
+
+<img width="745" height="236" alt="image" src="https://github.com/user-attachments/assets/b4b2e141-ce86-4023-a79f-49511cb48209" />
+
+
+Lets do this with the prod database backup files from the previous again. The backup files are already moved to a different location. 
+
+## Step 2 again: 
+
+Start the Rman tool with prod database. Restore spfile in there. And create pfile from it. 
+
+<img width="890" height="202" alt="image" src="https://github.com/user-attachments/assets/69aa5aaf-1b3b-41c5-b536-86f56ff19a9b" />
+
+
+***
+
+
+## Step 3: 
+
+Now to change the location of the files we need to change the locations of the control files in the spfile.
+
+<img width="1920" height="184" alt="image" src="https://github.com/user-attachments/assets/af275256-0bb6-4374-8666-2c8f1412cc64" />
+
+to
+
+<img width="1342" height="219" alt="image" src="https://github.com/user-attachments/assets/3867f7eb-4e3e-43cc-994f-7ba776e2887d" />
+
+## Step 4: 
+
+Now delete the spfile and create the spfile again from the updated pfile.
+
+<img width="617" height="149" alt="image" src="https://github.com/user-attachments/assets/8f329c7f-13f0-478c-8f03-1d5cd6296678" />
+
+<img width="367" height="97" alt="image" src="https://github.com/user-attachments/assets/df14a298-111a-4191-8454-effe5df84e17" />
+
+
+
 
 
