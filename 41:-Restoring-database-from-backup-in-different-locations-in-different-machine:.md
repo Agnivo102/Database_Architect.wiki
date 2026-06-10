@@ -106,29 +106,29 @@ Now open the database.
 
 First create the directory. The copy the backup files in that directory.
 
-<img width="959" height="678" alt="image" src="https://github.com/user-attachments/assets/992bbd11-54fa-4d1b-9c4a-a858d88c3074" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/992bbd11-54fa-4d1b-9c4a-a858d88c3074" />
 
 ***
 
-<img width="1002" height="78" alt="image" src="https://github.com/user-attachments/assets/1b3992cb-effa-4f2f-9d34-5baa6c8d1b04" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/1b3992cb-effa-4f2f-9d34-5baa6c8d1b04" />
 
 ***
 
-<img width="528" height="181" alt="image" src="https://github.com/user-attachments/assets/1cc54824-10c6-4760-b20f-f51efe24f486" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/1cc54824-10c6-4760-b20f-f51efe24f486" />
 
 
 ## Step 2:
 
 
-<img width="643" height="337" alt="image" src="https://github.com/user-attachments/assets/84b8f67e-ae57-4ff7-8fe5-aa9e6eedc122" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/84b8f67e-ae57-4ff7-8fe5-aa9e6eedc122" />
 
 ## Note: 
 
 This one is showing strange errors don't know why. 
 
-<img width="922" height="460" alt="image" src="https://github.com/user-attachments/assets/e59dda6e-5a15-48bb-b1e0-48b60f1a222c" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e59dda6e-5a15-48bb-b1e0-48b60f1a222c" />
 
-<img width="745" height="236" alt="image" src="https://github.com/user-attachments/assets/b4b2e141-ce86-4023-a79f-49511cb48209" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/b4b2e141-ce86-4023-a79f-49511cb48209" />
 
 
 Lets do this with the prod database backup files from the previous again. The backup files are already moved to a different location. 
@@ -137,7 +137,7 @@ Lets do this with the prod database backup files from the previous again. The ba
 
 Start the Rman tool with prod database. Restore spfile in there. And create pfile from it. 
 
-<img width="890" height="202" alt="image" src="https://github.com/user-attachments/assets/69aa5aaf-1b3b-41c5-b536-86f56ff19a9b" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/d301f071-6a15-4356-a55b-873a2d5dcfe3" />
 
 
 ***
@@ -147,20 +147,54 @@ Start the Rman tool with prod database. Restore spfile in there. And create pfil
 
 Now to change the location of the files we need to change the locations of the control files in the spfile.
 
-<img width="1920" height="184" alt="image" src="https://github.com/user-attachments/assets/af275256-0bb6-4374-8666-2c8f1412cc64" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/af275256-0bb6-4374-8666-2c8f1412cc64" />
 
 to
 
-<img width="1342" height="219" alt="image" src="https://github.com/user-attachments/assets/3867f7eb-4e3e-43cc-994f-7ba776e2887d" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3867f7eb-4e3e-43cc-994f-7ba776e2887d" />
 
 ## Step 4: 
 
 Now delete the spfile and create the spfile again from the updated pfile.
 
-<img width="617" height="149" alt="image" src="https://github.com/user-attachments/assets/8f329c7f-13f0-478c-8f03-1d5cd6296678" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8f329c7f-13f0-478c-8f03-1d5cd6296678" />
 
-<img width="367" height="97" alt="image" src="https://github.com/user-attachments/assets/df14a298-111a-4191-8454-effe5df84e17" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/df14a298-111a-4191-8454-effe5df84e17" />
 
+
+## Step 5:
+
+Now restart the database in nomount state and restore the control file. 
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ed10b91b-f25e-4ec2-930b-8766bc3e82c1" />
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8e5afba9-625f-40cb-8ad9-e9db12f2b6f2" />
+
+See control files got restored in the new place.
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/84b2d917-61bb-4cae-8c07-70df470c58eb" />
+
+## Step 6:
+
+Now the next step is to change the control file which contains the location of the datafiles. We need to change that from the previous location.
+
+The control file looks in-editable directly. 
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3d015806-dcee-48ba-8372-398480196a16" />
+
+We also can't do the changes like this. 
+
+## The datafiles gets restored in the previous location as couldn't change the control file.
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/b3e7c9df-9910-4f43-bee6-59513d85e8d4" />
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/469d4b9b-9736-4a80-a544-74946515a6d5" />
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/7a74c259-63e6-4e1f-affa-4d46c5c13d37" />
+
+The control files are in different space but the data files are in the previous place.
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/d5454e79-d7c9-45b7-966e-5eb6a1608b0c" />
 
 
 
