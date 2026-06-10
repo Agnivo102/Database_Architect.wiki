@@ -147,9 +147,11 @@ Start the Rman tool with prod database. Restore spfile in there. And create pfil
 
 Now to change the location of the files we need to change the locations of the control files in the spfile.
 
+**This was the previous state of the file.**
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/af275256-0bb6-4374-8666-2c8f1412cc64" />
 
-to
+**I changed it to this.**
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3867f7eb-4e3e-43cc-994f-7ba776e2887d" />
 
@@ -159,6 +161,8 @@ Now delete the spfile and create the spfile again from the updated pfile.
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8f329c7f-13f0-478c-8f03-1d5cd6296678" />
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/df14a298-111a-4191-8454-effe5df84e17" />
 
 
@@ -167,6 +171,8 @@ Now delete the spfile and create the spfile again from the updated pfile.
 Now restart the database in nomount state and restore the control file. 
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ed10b91b-f25e-4ec2-930b-8766bc3e82c1" />
+
+***
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8e5afba9-625f-40cb-8ad9-e9db12f2b6f2" />
 
@@ -178,17 +184,23 @@ See control files got restored in the new place.
 
 Now the next step is to change the control file which contains the location of the datafiles. We need to change that from the previous location.
 
-The control file looks in-editable directly. 
+The control file looks completely in-editable directly as its a binary file. 
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3d015806-dcee-48ba-8372-398480196a16" />
 
-We also can't do the changes like this. 
+**We also can't do the changes like this by changing tablespace. Tablespace cannon be altered until the database is  in open state and we can't open the databasw unless the data files are properly in place.**
 
-## The datafiles gets restored in the previous location as couldn't change the control file.
+**I also tried to check the spfile and control completely using the v$parameter view and don't see any property for data files which we can chnage using alter system.**
+
+## The datafiles gets restored in the previous location as I couldn't change the control file.
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/b3e7c9df-9910-4f43-bee6-59513d85e8d4" />
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/469d4b9b-9736-4a80-a544-74946515a6d5" />
+
+***
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/7a74c259-63e6-4e1f-affa-4d46c5c13d37" />
 
