@@ -210,4 +210,4 @@ The control files are in different space but the data files are in the previous 
 
 
 
-
+## Note: One important thing. The server from where the database originally existed and the server where the database backup s copied they both need to have the same memory specification i,e same hard disk space and same RAM. Or restoration won't work. 
