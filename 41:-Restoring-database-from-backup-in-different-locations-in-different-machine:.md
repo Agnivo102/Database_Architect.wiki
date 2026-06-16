@@ -209,5 +209,17 @@ The control files are in different space but the data files are in the previous 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/d5454e79-d7c9-45b7-966e-5eb6a1608b0c" />
 
 
+## Steps 7:
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/676babd8-10b0-4818-810a-a38563203928" />
+
+Success:
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f51a6ffd-3267-4c54-8f3d-3263a739c538" />
+
+Finish:
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/de96da51-e7f8-4d50-aea1-d231ef8f444b" />
+
 
 ## Note: One important thing. The server from where the database originally existed and the server where the database backup s copied they both need to have the same memory specification i,e same hard disk space and same RAM. Or restoration won't work. 
