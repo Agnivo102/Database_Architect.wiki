@@ -108,12 +108,21 @@ Now connect to RMAN tool with this command **rman target sys/oracle@tnsnew auxil
 **run**<br>
 **{**<br>
 **duplicate database to dev from active database**<br>
-: Duplicates the database to the new database which is currently inactive feom the active running database. 
+: Duplicates the database to the new database which is currently inactive feom the active running database.<br>
 **spfile**<br>
-: This tell to copy the spfile from the active database. 
+: This tell to copy the spfile from the active database. <br>
+**parameter_value_convert=('production','dev')**<br>
+:As we are changing the database name in its clone.<br>
 **set db_file_name_convert='/u01/app/oracle/oradata/PRODUCTION/','/u01/app/oracle/oradata/DEV/'**<br>
+: As we need to change the location adress of the data files. By the way all these locations in the script all have to be created beforehand.<br>
 **set log_file_name_convert='/u01/app/oracle/oradata/PRODUTION/','/u01/app/oracle/oradata/DEV/'**<br>
+: This is for changing the location of redo log files. 
 **set control_files='/u01/app/oracle/oradata/DEV/control01.ctl','/u01/app/oracle/fast_recovery_area/DEV/control02.ctl'**<br>
+: This creates the control files itself again for the cloned database. <br>
 **set db_name='dev'**<br>
+: Sets the name of the new database. <br>
 **NOFILENAMECHECK;**<br>
+: As we are changing the names of the database this line forces the process to not check any file names during the duplication. 
 **}**<br>
+
+**Also Improtant thing. The active database has to be in archive log mode for the duplication to work.**
