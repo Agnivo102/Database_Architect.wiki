@@ -71,6 +71,7 @@ Now connect to RMAN tool with this command **rman target sys/oracle@tnsnew auxil
 **{**<br>
 **duplicate database to dev from active database**<br>
 **spfile**<br>
+**parameter_value_convert=('production','dev')**<br>
 **set db_file_name_convert='/u01/app/oracle/oradata/PRODUCTION/','/u01/app/oracle/oradata/DEV/'**<br>
 **set log_file_name_convert='/u01/app/oracle/oradata/PRODUTION/','/u01/app/oracle/oradata/DEV/'**<br>
 **set control_files='/u01/app/oracle/oradata/DEV/control01.ctl','/u01/app/oracle/fast_recovery_area/DEV/control02.ctl'**<br>
@@ -101,3 +102,18 @@ Now connect to RMAN tool with this command **rman target sys/oracle@tnsnew auxil
 ## Finish: See now we can open the database. 
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/07102904-5006-4be0-ae39-78ae2f0de3ae" />
+
+## Explanation of the script:
+
+**run**<br>
+**{**<br>
+**duplicate database to dev from active database**<br>
+: Duplicates the database to the new database which is currently inactive feom the active running database. 
+**spfile**<br>
+: This tell to copy the spfile from the active database. 
+**set db_file_name_convert='/u01/app/oracle/oradata/PRODUCTION/','/u01/app/oracle/oradata/DEV/'**<br>
+**set log_file_name_convert='/u01/app/oracle/oradata/PRODUTION/','/u01/app/oracle/oradata/DEV/'**<br>
+**set control_files='/u01/app/oracle/oradata/DEV/control01.ctl','/u01/app/oracle/fast_recovery_area/DEV/control02.ctl'**<br>
+**set db_name='dev'**<br>
+**NOFILENAMECHECK;**<br>
+**}**<br>
