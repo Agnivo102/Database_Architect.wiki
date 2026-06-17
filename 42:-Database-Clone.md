@@ -116,7 +116,7 @@ Now connect to RMAN tool with this command **rman target sys/oracle@tnsnew auxil
 **set db_file_name_convert='/u01/app/oracle/oradata/PRODUCTION/','/u01/app/oracle/oradata/DEV/'**<br>
 : As we need to change the location adress of the data files. By the way all these locations in the script all have to be created beforehand.<br>
 **set log_file_name_convert='/u01/app/oracle/oradata/PRODUTION/','/u01/app/oracle/oradata/DEV/'**<br>
-: This is for changing the location of redo log files. 
+: This is for changing the location of redo log files. <br>
 **set control_files='/u01/app/oracle/oradata/DEV/control01.ctl','/u01/app/oracle/fast_recovery_area/DEV/control02.ctl'**<br>
 : This creates the control files itself again for the cloned database. <br>
 **set db_name='dev'**<br>
