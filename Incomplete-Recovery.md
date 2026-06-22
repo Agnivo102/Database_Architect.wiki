@@ -23,7 +23,8 @@ Now don't forget to commit the table.
 
 We have created an user and a table with it. Now lets see what is the current timestamp so that we can use it for our incomplete recovery. 
 
-<img width="444" height="124" alt="image" src="https://github.com/user-attachments/assets/4cf91f87-b1db-437f-9d4d-4f253956d4d7" />
+<img width="394" height="115" alt="image" src="https://github.com/user-attachments/assets/accd5340-30ce-47fd-88c1-b6490a756f77" />
+
 
 Now lets delete the table. 
 
@@ -32,6 +33,9 @@ Now lets delete the table.
 Now we have to take the database to mount state and go to the rman tool. 
 
 <img width="726" height="457" alt="image" src="https://github.com/user-attachments/assets/da3088bd-e4f5-4fff-ac79-cec6f608047e" />
+
+
+<img width="748" height="281" alt="image" src="https://github.com/user-attachments/assets/3a322048-92de-491d-b881-a9c54d7454f5" />
 
 
 Also we need to reset the logs after recovery. This reset logs is also required after incomplete recovery just like after recovering comtrol file. 
