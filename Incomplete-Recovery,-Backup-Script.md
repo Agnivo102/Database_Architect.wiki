@@ -15,21 +15,39 @@ As for why this is called incomplete restoration. In case of complete restoratio
 
 We can do this incomplete recovery by 2 ways. First is by using the timestamp before deletion. 
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3fcd7d87-01de-4b76-873c-a06672222730" />
+
+***
 
 Now don't forget to commit the table.
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/6e6ef2b1-e61c-409e-9169-00c328f867c9" />
+
+***
 
 We have created an user and a table with it. Now lets see what is the current timestamp so that we can use it for our incomplete recovery. 
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/30453773-0748-47e3-a75b-d6d61be8e8e7" />
+
+***
 
 Now lets delete the table. 
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/1550a755-071c-43b0-92aa-bc42c5987751" />
 
+***
+
 Now we have to take the database to mount state and go to the rman tool. 
+
+***
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/da3088bd-e4f5-4fff-ac79-cec6f608047e" />
 
