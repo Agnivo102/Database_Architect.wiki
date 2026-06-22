@@ -13,9 +13,25 @@ As for why this is called incomplete restoration. In case of complete restoratio
 ## 1st Way: By using timestamp:
 
 
-We cab do this incomplete recovery by 2 ways. First is by using the timestamp before deletion. 
+We can do this incomplete recovery by 2 ways. First is by using the timestamp before deletion. 
 
+<img width="677" height="844" alt="image" src="https://github.com/user-attachments/assets/3fcd7d87-01de-4b76-873c-a06672222730" />
 
+Now don't forget to commit the table.
+
+<img width="358" height="252" alt="image" src="https://github.com/user-attachments/assets/6e6ef2b1-e61c-409e-9169-00c328f867c9" />
+
+We have created an user and a table with it. Now lets see what is the current timestamp so that we can use it for our incomplete recovery. 
+
+<img width="444" height="124" alt="image" src="https://github.com/user-attachments/assets/4cf91f87-b1db-437f-9d4d-4f253956d4d7" />
+
+Now lets delete the table. 
+
+<img width="470" height="195" alt="image" src="https://github.com/user-attachments/assets/1550a755-071c-43b0-92aa-bc42c5987751" />
+
+Now we have to take the database to mount state and go to the rman tool. 
+
+<img width="726" height="457" alt="image" src="https://github.com/user-attachments/assets/da3088bd-e4f5-4fff-ac79-cec6f608047e" />
 
 
 Also we need to reset the logs after recovery. This reset logs is also required after incomplete recovery just like after recovering comtrol file. 
