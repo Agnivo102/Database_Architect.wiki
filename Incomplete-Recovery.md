@@ -23,8 +23,7 @@ Now don't forget to commit the table.
 
 We have created an user and a table with it. Now lets see what is the current timestamp so that we can use it for our incomplete recovery. 
 
-<img width="394" height="115" alt="image" src="https://github.com/user-attachments/assets/accd5340-30ce-47fd-88c1-b6490a756f77" />
-
+<img width="558" height="112" alt="image" src="https://github.com/user-attachments/assets/30453773-0748-47e3-a75b-d6d61be8e8e7" />
 
 Now lets delete the table. 
 
@@ -34,17 +33,46 @@ Now we have to take the database to mount state and go to the rman tool.
 
 <img width="726" height="457" alt="image" src="https://github.com/user-attachments/assets/da3088bd-e4f5-4fff-ac79-cec6f608047e" />
 
+***
 
-<img width="748" height="281" alt="image" src="https://github.com/user-attachments/assets/3a322048-92de-491d-b881-a9c54d7454f5" />
+<img width="672" height="131" alt="image" src="https://github.com/user-attachments/assets/3a2c8186-1f8f-43bb-bdab-0c08457d4e79" />
+
+***
+
+<img width="1460" height="613" alt="image" src="https://github.com/user-attachments/assets/82604737-5a6e-4fe9-819b-4dd2236add19" />
 
 
 Also we need to reset the logs after recovery. This reset logs is also required after incomplete recovery just like after recovering comtrol file. 
+
+<img width="436" height="378" alt="image" src="https://github.com/user-attachments/assets/cdc6b1e7-9b49-43f5-b54d-21efb63cfa1d" />
+
+See the table is back again.
 
 
 ## 2nd Way: By using SCN number
 
 2nd is by using the SCN number of the last commit before the deletion of the deletion of the table. 
 
+<img width="393" height="153" alt="image" src="https://github.com/user-attachments/assets/ad7c87ce-a150-4569-852e-fa1bcaaa5b73" />
+
+We will use this to recover. This time lets delete the whole user itself. 
+
+<img width="677" height="298" alt="image" src="https://github.com/user-attachments/assets/123761eb-1f70-4c73-a2e6-40e807e0b7e3" />
+
+***
+
+<img width="437" height="150" alt="image" src="https://github.com/user-attachments/assets/72d46b5a-28cd-4018-ad4f-f0373c70dfe8" />
+
+***
+
+<img width="1461" height="747" alt="image" src="https://github.com/user-attachments/assets/5c1d34ba-2a23-4175-9890-3dc5f7368570" />
+
+***
+
+<img width="328" height="336" alt="image" src="https://github.com/user-attachments/assets/8971ed4e-b4c3-476c-982d-ffe9491e0457" />
+
+See the user and its tables are back. 
 
 
+# Backup script:
 
