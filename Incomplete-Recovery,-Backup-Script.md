@@ -1,11 +1,23 @@
 # Incomplete Recovery:
 
-Like for example we have created a table some hours back and it got deleted by mistake. We can then restore that by recovering our database as it was before the time of deletion. We need to know when the table got deleted and we can use that time to restore our database as it was 1 second before. 
+When the recovery of a database remains incomple not complete this is called incomplete recovery. 
 
-When we commit the background process CKPT takes the SCN number of the time of commit and put it in the header of datafile. We can use that for the recovery. 
+## When to use this:
 
-For this recovery to work there needs to be an active backup of the database. The restoration will use the archive logs to do the recovery. 
+Like for example we have created a table some hours back and it got deleted by mistake. We can then restore that deleted table by recovering our database to the state as it was before the time of deletion. There are 2 ways of doing it. 
 
+### i. Using timestamp of deletion:
+
+We need to know when the table got deleted and we can use that time to restore our database as it was 1 second before. 
+
+### ii. Using SCN Number
+
+We can also use SCN number to do the incomplete recovery. When we commit the background process CKPT takes the SCN number of the time of commit and put it in the header of datafile. We can use that for the recovery. 
+
+**For this recovery to work there needs to be an active backup of the database. The restoration will use the archive logs to do the recovery.** 
+
+
+## How this is different from Complete Recovery: 
 
 As for why this is called incomplete restoration. In case of complete restoration or recovery we recover the whole thing, the things happened between the creation of the database uoto current time everything is recovered. But this will complete our objective of recovering an important table if its deleted by mistakenly. This is possible with the incomplete recovery which recovers the database to the state it was before the table got deleted. So this is called incomplete recovery as the whole thing (the deletion of the table) doesn't get recovered. 
 
@@ -53,6 +65,8 @@ Now we have to take the database to mount state and go to the rman tool.
 
 ***
 
+### Script: 
+
 **run**<br>
 **{**<br>
 **set until time "to_date('22-06-26 22:40:55','dd-mm-yy hh24:mi:ss')";**<br>
@@ -60,6 +74,8 @@ Now we have to take the database to mount state and go to the rman tool.
 **recover database;**<br>
 **alter database open resetlogs;**<br>
 **}**
+
+This line set until time tells the process to do the recovery until this timestamp. 
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3a2c8186-1f8f-43bb-bdab-0c08457d4e79" />
 
@@ -91,7 +107,7 @@ See the table is back again.
 
 ***
 
-We will use this to recover. This time lets delete the whole user itself. 
+We will use this SCN number to recover. This time lets delete the whole user itself. 
 
 ***
 
@@ -111,6 +127,7 @@ We will use this to recover. This time lets delete the whole user itself.
 **alter database open resetlogs;**<br>
 **}**
 
+This line set until scn tells the process to do the recovery until the time this SCN number was in the header of the datafile.
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/5c1d34ba-2a23-4175-9890-3dc5f7368570" />
 
@@ -122,6 +139,8 @@ See the user and its tables are back.
 
 
 # Backup script:
+
+Now in industry they don't run backup by typing code. There are scripts for that. And there is a scheduler crontab in linux. This scheduler is used to schedule backup scripts to run a specific time in a regular basis. This scheduler is not oracle's application but its Linux's tool. And for this scheduler to work the backup script will have to be a shell script. 
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/acc4c147-0e01-4785-a8be-eb05b7bc8f80" />
 
@@ -142,6 +161,32 @@ See the user and its tables are back.
 **exit;**<br>
 **EOF**<br>
 ~       
+
+***
+
+### Explanation:
+
+This backup script will store a log. Like how to we understand what backups were taken and what happened. Through the logs. 
+
+**export ORACLE_SID=prod**<br>
+**export ORACLE_HOME=/u01/app/oracle/product/19.0.0/dbhome_1**<br>
+**export PATH=$ORACLE_HOME/bin:$PATH**<br>
+**export LOG_DIR=/u01/backup/**<br>
+This 4 lines to set the paths the script will need in linux environment variables. Oracle sid and home is already known. Path variable is for getting the sql and rman prompt. Log directory is where the log will be stored.<br>
+<br>
+**rman target / log=$LOG_DIR/full_backup_$(date +%d%m%Y).log <<EOF**<br>
+This line is so that what happens in the rman tool will be stored in the log. Everytime the script runs it will create a new log file with current date and store the logs in it. 
+<br>
+<br>
+**run**<br>
+**{**<br>
+**delete noprompt expired backup;**<br>
+This line is for like when we try to delete expired backup it always asks our permission right? To enyer yes or no. This line forces to not ask that and to delete the expired backup without asking anything. <br>
+**backup database plus archivelog;**<br>
+**}**<br>
+**exit;**<br>
+**EOF**<br>
+
 Deleted previous backups. 
 
 ***
