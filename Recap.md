@@ -26,3 +26,6 @@ We know that when any DML statement is run in the database, i,e any change is ma
 
 So for this - when any DML statement is run in the system that statement is first written into the process LGWR (this was even before then statement is commited), then when the statement is commited the first thing that is done is the commited DML statement is written in the Log file by the Log Writter process, the finally the changes are made to the data file and control file (i,e the SCN number addition in the control file). So as the DML statement is stored in the redo log file, if the server crashes before any charges could be made on the files, that can easily be recovered. 
 
+## Importance of the Checkpoint background process:
+
+The literal meaning of the word Checkpoint is checking or verifying in a place. Now think about a scenario. You have gone to a foreign country but you have lost your passport. The passport was checked at the airport and then at the hotel. Those 2 events are the Checkpoint. As you or the investigator knows the passport was checked in those places at this point of time, the are sure it didn't get lost before then. So they can focus of what happened after that rather than uselessly trying to find the passport in the airport. That can be done
