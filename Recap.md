@@ -12,4 +12,17 @@ Imagine we went to a shop and ask the shopkeeper of their assistant that we need
 
 ## Instance:
 
-The literal meaning of instance is like a specific case. In database the instance is the fusion of System Global Area and Background processes. 
+The literal meaning of instance is like a specific case or presence. In database the instance is the fusion of System Global Area and Background processes. If we compare it to its real world meaning, it would be the presence of database in RAM. As the database is logical it has no presence when it is in shutdown. After starting up it is finally present in the RAM. As for why it is the fusion of SGA and Background Processes, SGA is basically the database's logical structure structure created in the RAM, and Background Processes is the bridge between the RAM and the database files (data files, control files etc) in the physical memory. So the SGA and the Processes like LGWr or CKPT both together creates the presence of the database. 
+
+## System Global Area:
+
+As for why it's called the System Global Area. The name system area is pretty obvious as its basically the logical structure of the database created in the RAM. As for why it is global, its because when multiple users logs in to the database the System Global Area is shared between all of them. So it also has the word global in it. 
+
+## Importance of Redo Log and Archive Log Files:
+
+We know that when any DML statement is run in the database, i,e any change is made to the physical data in the data files those DML statements is written into the Redo Log, and finally in the archive log Files. As for why-
+
+ Now visualize a real world scenario. You have gone to the bank and made a deposit in your account. The bank official commits the transaction, but before the changes is made to the data file by the DBWr the server suddenly crashes. What will happen this? The change which was commited to the database was not completed then. Naturally the customer won't accept the explanation that the server shut down in that moment. 
+
+So for this - when any DML statement is run in the system that statement is first written into the process LGWR (this was even before then statement is commited), then when the statement is commited the first thing that is done is the commited DML statement is written in the Log file by the Log Writter process, the finally the changes are made to the data file and control file (i,e the SCN number addition in the control file). So as the DML statement is stored in the redo log file, if the server crashes before any charges could be made on the files, that can easily be recovered. 
+
