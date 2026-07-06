@@ -62,4 +62,22 @@ A schema:
 
 expdp system/oracle directory=expbackup dumpfile=schema_backup.dmp logfile=exp1.log schemas=hr parallel=4
 
+<img width="1303" height="784" alt="image" src="https://github.com/user-attachments/assets/8e0bf686-3614-4bd0-8130-7a3ac31c8f2f" />
+
+<img width="631" height="180" alt="image" src="https://github.com/user-attachments/assets/d7f7fbcc-e78f-4607-be36-478acb883367" />
+
+
+A table:
+
+expdp system/oracle directory=expbackup dumpfile=table_backup.dmp logfile=exp2.log tables=hr.employees parallel=4
+
+or we can also take backup of multiple tables.
+
+expdp system/oracle directory=expbackup dumpfile=table_backup.dmp logfile=exp2.log tables=hr.employees,hr.location parallel=4
+
+
+<img width="1503" height="520" alt="image" src="https://github.com/user-attachments/assets/66c0ccf3-2dea-430a-810d-1bfa96f55da9" />
+
+A tablespace:
+
 
