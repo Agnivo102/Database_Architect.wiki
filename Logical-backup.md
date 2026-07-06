@@ -80,4 +80,6 @@ expdp system/oracle directory=expbackup dumpfile=table_backup.dmp logfile=exp2.l
 
 A tablespace:
 
+expdp system/oracle directory=expbackup dumpfile=tablespace_backup.dmp logfile=exp4.log tablespaces=users parallel=4
 
+<img width="1445" height="413" alt="image" src="https://github.com/user-attachments/assets/d9ab0a26-f538-47dd-a2d0-77494eafcadf" />
