@@ -1,8 +1,12 @@
 # Logical Backup:
 
-Taking backup in sql format. In logical backup we can take the backup of a schema, table, tablespace, a single row etc. In physical backup it takes the backup block by block i,e the backup of files but in logical backup it takes the backup in sql format i,e from the starting of the database the 
+Taking backup in sql format. In logical backup we can take the backup of a schema, table, tablespace, a single row etc. In physical backup it takes the backup block by block i,e the backup of files but in logical backup it takes the backup in sql format i,e from the creating of the database to the now all the sql statements executed on the database will be saved as a backup.
 
-Using ExpDp (Export Data part), Restoration using Imp Dp( Import Data Part)
+Logical backup's size will be less than physical backup instead of the actual files the sql statements are getting stored as backup.
+
+It doesn't store the actual data but stores all the insert, update, delete, grant, revoke, alter etc statements run on the database. So the database can be recovered using those statements. 
+
+Using ExpDp (Export Data part), Restoration using ImpDp( Import Data Part)
 
 ## Creating the directories:
 
