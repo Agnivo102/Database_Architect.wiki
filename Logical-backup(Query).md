@@ -128,5 +128,13 @@ impdp system/oracle directory=imprestore dumpfile=tablespace.dmp logfile=imp1.lo
 
 <img alt="Screenshot" style="max-width:100%; height: auto;"" src="https://github.com/user-attachments/assets/1f858dae-0a1b-47a2-83b8-81bac40879ea" />
 
-# Full Database backup on a different server using the full database dump file:
+# Full Database restoration on a different server using the full database dump file:
+
+Bring the dumpfile, and the spfile to the different server. 
+
+Create the database with the same sid in a new server using dbca. 
+
+Now create the extra user defined tablespaces and data files.
+
+Then run the impdp command with the dumpfile.
 
