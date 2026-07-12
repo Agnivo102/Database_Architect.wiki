@@ -115,5 +115,18 @@ The sql file:
 ***
 Currently we are dealing with the new tablespace so lets search for that one in the sql file. See we created a new tablespace and it appears at the sql file of the new full backup taken after creating the tablespace.
 
-<img width="924" height="798" alt="image" src="https://github.com/user-attachments/assets/a6e4d818-362b-4624-811e-04b39d468cd2" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/a6e4d818-362b-4624-811e-04b39d468cd2" />
+
+***
+
+Now create the tablespace again with the data file with the same name and location. Now running the impdp will restore the data in the tablespace. 
+
+impdp system/oracle directory=imprestore dumpfile=tablespace.dmp logfile=imp1.log tablespaces=new
+
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;"" src="https://github.com/user-attachments/assets/1f858dae-0a1b-47a2-83b8-81bac40879ea" />
+
+# Full Database backup on a different server using the full database dump file:
 
