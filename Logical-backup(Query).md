@@ -15,3 +15,18 @@ In those times this type of backup is used.
 
 expdp target system/oracle dirctory=expbackup dumpfile=query.dmp logfile=exp4.log tables=hr.employees query='hr.employees:"where department_id = 10"'
 
+# Impdp:
+
+mkdir /u01/imp_restore/
+
+cp /u01/exp_backup/schema_backup.dmp /u01/imp_restore/
+
+create or replace directory imprestore as '/u01/imp_restore/';
+
+grant read, write on directory imprestore to system;
+
+impdp target system/oracle directory=imprestore dumpfile=schema_backup.dmp logfile=imp1.log schemas=hr
+
+To restore the schema in a different name:
+ 
+impdp target system/oracle directory=imprestore dumpfile=schema_backup.dmp logfile=imp1.log remaap_schemas=hr:new_hr
