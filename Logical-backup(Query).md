@@ -13,7 +13,7 @@ Now imagine in a big industry like a huge bank. We need to shift or copy records
 
 In those times this type of backup is used. 
 
-expdp target system/oracle dirctory=expbackup dumpfile=query.dmp logfile=exp4.log tables=hr.employees query='hr.employees:"where department_id = 10"'
+**expdp target system/oracle dirctory=expbackup dumpfile=query.dmp logfile=exp4.log tables=hr.employees query='hr.employees:"where department_id = 10"'**
 
 # Impdp:
 
