@@ -25,13 +25,13 @@
 └──────────────────────────────────────────────────────────────┘     
                                │
                                ▼
-┌──────────────────────────────────────────────────────────────┐
-│    Repository update (Control file or recovery catalog)      │
-└──────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────┐ //Metadata like the timestamp of the backup taken, 
+│    Repository update (Control file or recovery catalog)      │  location of the backup, is avalable or expired etc 
+└──────────────────────────────────────────────────────────────┘  is written in control file or recovery catalog
                                │
                                ▼
-┌──────────────────────────────────────────────────────────────┐
-│                     Retention Evaluation                     │
+┌──────────────────────────────────────────────────────────────┐  //RMAN detarmines which backup is obsolete according 
+│                     Retention Evaluation                     │   to recovery window and redundancy policy
 └──────────────────────────────────────────────────────────────┘
                                │
                                ▼
