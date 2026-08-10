@@ -46,7 +46,7 @@
                                │
                                ▼
 ┌──────────────────────────────────────────────────────────────┐
-│                          Recovery Use                        │ //restore database, recover data to restore from backup
+│                          Recovery Use                        │ //restore database, recover data, restore from backup
 └──────────────────────────────────────────────────────────────┘
  
 
