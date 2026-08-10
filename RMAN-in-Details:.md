@@ -1,4 +1,4 @@
-# Flowchart:
+# Flowchart in Details:
 
 <pre>
 
@@ -8,20 +8,20 @@
 └──────────────────────────────────────────────────────────────┘
                                │
                                ▼
-┌──────────────────────────────────────────────────────────────┐
-│             RMAN CHANNEL (The channel which reads            │       
+┌──────────────────────────────────────────────────────────────┐   
+│             RMAN CHANNEL (The channel which reads            │   //The server session to read or backup data    
 │                       or writes data                         │
 └──────────────────────────────────────────────────────────────┘
                                │
                                ▼
 ┌──────────────────────────────────────────────────────────────┐
-│                     Connects to database files               │
+│                     Connects to database files               │   //The source files, whose backup is taken
 │     (Data files, Control files, Archived log files, SPfile)  │
 └──────────────────────────────────────────────────────────────┘
                                │
                                ▼
 ┌──────────────────────────────────────────────────────────────┐
-│          Writes the backup in backup destination             │
+│          Writes the backup in backup destination             │  //Backup destination where backup is kept (like /u01/backup/)
 └──────────────────────────────────────────────────────────────┘
                                │
                                ▼
