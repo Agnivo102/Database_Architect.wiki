@@ -130,3 +130,37 @@ Recorded in repository but the physical file got lost. Need crosscheck backup; t
 Physcal backup file exist now and its record exist in repository. 
 
 
+# Backup Types and Format:
+
+## Backup Set:
+
+### Feature
+
+**Storage Format:** RMAN propritory backup pieces.
+
+**Compression:** Supports RMAN compression.
+
+**Unused Block Skipping: (?)** Supported
+
+**Restore required:** Yes.
+
+**Typical Use:** Standard Backup Strategy.
+
+
+## Image Copy:
+
+### Feature
+
+**Storage Format:** Exact copy of source file.
+
+**Compression:** Normally same size as source.
+
+**Unused Block Skipping: (?)** Not applicable in the same way.
+
+**Restore required:** Can switch directly to copies.
+
+**Typical Use:** Incrementally updated copy or fast switch over recovery **?**.
+
+Command: Backup as copy database. 
+
+
