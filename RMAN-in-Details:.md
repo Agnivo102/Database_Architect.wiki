@@ -54,4 +54,4 @@
 
 # RMAN Repository Architecture:
 
-
+RMAN repository or the repository of physical backup holds the metadata (data about data) information 
