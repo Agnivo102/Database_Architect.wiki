@@ -41,7 +41,7 @@
                                │
                                ▼
 ┌──────────────────────────────────────────────────────────────┐ //Restore Validate and validate database
-│                    Test Restore Readiness                    │  to check ?
+│                    Test Restore Readiness                    │  to check (?)
 └──────────────────────────────────────────────────────────────┘
                                │
                                ▼
@@ -70,4 +70,63 @@ This is another place which can be used as a repository for backup. This recover
 # Core Concepts:
 
 ### Target Database:
+
+The database that is being backed up or recovered.
+
+Example Command: rman target /
+
+### Recovery Catalog:
+
+External database schema for metedata regarding backup. This is optional.
+
+Example Command: rman catalog rman@RCAT
+
+### Channel:
+
+The server session which does the backup and read and write operation on the storage. 
+
+Example Command: device type disk **(?)**
+
+### Backup piece:
+
+Physical file produced by backup
+
+Example Command: backup datafile 1; 
+Sample file: db_1.bkp
+
+### Backup set:
+
+Logical RMAN backup containing one or more backup piece.
+
+Example Command: backup database;
+
+### Image copy: 
+
+Copy of a datafile, control file or archived log **(?)**
+
+Example Command: backup as copy database;
+
+### Tag:
+
+A name assigned to the backup file.
+
+Example Command: backup datafile 1 tag 'Name'; OR backup incremental level 1 database tag 'Level_1_differential';
+ 
+### Checkpoint SCN:
+
+System change number, a number generated every nano second the database is active, used in many things, like to put the SCN of the commited DML sentence in control file and the header of data file to know which statements are commited. Here RMAN uses this for incomplete recovery and complete recovery **(?)** .
+
+### Obsolete:
+
+No longer required by configured retention policy. 
+
+
+### Expired:
+
+Recorded in repository but the physical file got lost. Need crosscheck backup; to find them.
+
+### Avaiable:
+
+Physcal backup file exist now and its record exist in repository. 
+
 
