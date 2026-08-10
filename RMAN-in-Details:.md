@@ -51,3 +51,7 @@
  
 
 </pre>
+
+# RMAN Repository Architecture:
+
+
