@@ -178,6 +178,12 @@ backup archivelog all;
 
 # Channel:
 
+The 
+Automatic Channel:
+
+configure device type disk parallelism 3 backup type backupset;
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/61825c22-8a1d-4f80-a20d-e0700e40cb3d" />
 
 
 
