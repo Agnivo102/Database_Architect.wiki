@@ -30,8 +30,8 @@
 └──────────────────────────────────────────────────────────────┘  is written in control file or recovery catalog
                                │
                                ▼
-┌──────────────────────────────────────────────────────────────┐  //RMAN detarmines which backup is obsolete according 
-│                     Retention Evaluation                     │   to recovery window and redundancy policy
+┌──────────────────────────────────────────────────────────────┐  //RMAN detarmines which backup is obsolete  
+│                     Retention Evaluation                     │  according to recovery window and redundancy policy
 └──────────────────────────────────────────────────────────────┘
                                │
                                ▼
