@@ -161,6 +161,25 @@ Physcal backup file exist now and its record exist in repository.
 
 **Typical Use:** Incrementally updated copy or fast switch over recovery **?**.
 
-Command: Backup as copy database. 
+**Command:** Backup as copy database.
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cc6e0fcd-77bf-4f8d-9bf9-77f556c1c958" />
+
+
+## Types:
+
+### Compressed Backup set:  Database backup in compressed state.
+
+backup as compressed backupset database;
+
+### Archived log backup:
+
+backup archivelog all;
+
+# Channel:
+
+
+
+
 
 
