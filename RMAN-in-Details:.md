@@ -3,34 +3,35 @@
 <pre>
 
 ┌──────────────────────────────────────────────────────────────┐
-│             RMAN CLIENT (connect to Traget DataBase          │
-│                  or optionaly a recover catalog              │
+│             RMAN CLIENT (connect to Traget DataBase          │     //The RMAN client we connect 
+│                  or optionaly a recover catalog              │     to backup or restore database 
 └──────────────────────────────────────────────────────────────┘
                                │
                                ▼
 ┌──────────────────────────────────────────────────────────────┐
-│             RMAN CHANNEL (The channel which reads            │
+│             RMAN CHANNEL (The channel which reads            │       
 │                       or writes data                         │
 └──────────────────────────────────────────────────────────────┘
                                │
                                ▼
 ┌──────────────────────────────────────────────────────────────┐
-│                     Residual Connection                      │
+│                     Connects to database files               │
+│     (Data files, Control files, Archived log files, SPfile)  │
 └──────────────────────────────────────────────────────────────┘
                                │
                                ▼
 ┌──────────────────────────────────────────────────────────────┐
-│                     Layer Normalization                      │
+│          Writes the backup in backup destination             │
 └──────────────────────────────────────────────────────────────┘
                                │
                                ▼
 ┌──────────────────────────────────────────────────────────────┐
-│                       Router decision                        │
+│    Repository update (Control file or recovery catalog)      │
 └──────────────────────────────────────────────────────────────┘
                                │
                                ▼
 ┌──────────────────────────────────────────────────────────────┐
-│            Feed forward transformation (By C and E)          │
+│                     Retention Evaluation                     │
 └──────────────────────────────────────────────────────────────┘
                                │
                                ▼
