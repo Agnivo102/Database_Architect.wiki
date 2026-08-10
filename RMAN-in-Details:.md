@@ -178,13 +178,30 @@ backup archivelog all;
 
 # Channel:
 
-The 
-Automatic Channel:
+The session through whch backup input and output operations are done.
+
+## Set up Automatic Channel:
 
 configure device type disk parallelism 3 backup type backupset;
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/61825c22-8a1d-4f80-a20d-e0700e40cb3d" />
 
+## Set up Manual channel:
+
+<pre>
+
+run
+{
+allocate channel c1 device type disk;
+backup database;
+release channel c1;
+}
+
+</pre>
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/083c21a4-3d41-4b62-914b-4eed164e4c1f" />
+
+## Set up Multiple Manual channel:
 
 
 
