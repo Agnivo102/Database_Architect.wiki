@@ -293,11 +293,11 @@ report obsolete;
 
 configure archivelog deletion policy to backed up 1 times to disk;
 
-**(?)**
+**This means that after that arhive log is backed up 1 time in a backup file, the archive log will be deleted.(?)**
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/c87f1cd5-97f4-4c1a-99ee-549886a431c7" />
 
-## Data Gaurd deletion policy example:
+## Data Gaurd deletion policy example: ?
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/4d5e8cc4-9de3-4a43-adba-e0fd4e88575e" />
 
@@ -387,7 +387,9 @@ sql 'select name, open_mode, log_mode from v$database';
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cfaa8942-0b7c-48ad-ad91-edd07837f2c8" />
 
 
-# Display cnfiguration:
+# Display configuration:
+
+A configuration is the set of setting for all the features of a tool. 
 
 ### show all:
 
@@ -397,8 +399,53 @@ sql 'select name, open_mode, log_mode from v$database';
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cee84341-47d5-4909-a1c8-ad7258a41945" />
 
-### show controlfile autobackup;
+### show controlfile autobackup; ?
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/c1ec187c-3d27-4180-be96-577524809c50" />
 
+### show device type; (what else can be the device types?)
+
+<img width="689" height="105" alt="image" src="https://github.com/user-attachments/assets/4c8f9d01-d6b3-44d4-b009-6070641cad45" />
+
+
+### show default device type; (why these 2 are separate?)
+
+<img width="676" height="96" alt="image" src="https://github.com/user-attachments/assets/f81e9db9-91f5-40d7-acbc-fcf5ae2101bc" />
+
+### show channel; 
+
+<img width="743" height="98" alt="image" src="https://github.com/user-attachments/assets/027ad478-49cb-4610-a247-c606e7304483" />
+
+This is what I set.
+
+### show compression algorithm; ?
+
+<img width="919" height="107" alt="image" src="https://github.com/user-attachments/assets/aeaa61b7-3d92-4dc8-b40f-244faf0e8b26" />
+
+
+### show encryption for database; ?
+
+<img width="672" height="96" alt="image" src="https://github.com/user-attachments/assets/2a2ab05e-0410-47fb-8a27-740b8b2b6f3c" />
+
+
+### show archivelog deletion policy;
+
+<img width="665" height="93" alt="image" src="https://github.com/user-attachments/assets/1b50a038-da95-4eb5-8b23-a5a4fc4c80f6" />
+
+
+### show snapshot controlfile name; ?
+
+<img width="1008" height="101" alt="image" src="https://github.com/user-attachments/assets/db34bdb1-e3f1-449a-ad8b-fa50570a96ad" />
+
+
+## Capture configuration to log:
+
+### rman target / log=/u01/backup/log_rman_$(date +%Y%m%d_%H%M%S).log append
+
+<img width="877" height="467" alt="image" src="https://github.com/user-attachments/assets/6eae4f3f-3789-40cc-9467-bc4ec756b7b8" />
+
+
+# Setting up the RMAN Tool for a Standalone Lap Database:
+
+### Requirement: Comfigure a 14 day recovery window, disk backup destination, 2 channels, compressed backup set, control file autobackup, archive log deletion after one successfull disk backup.
 
