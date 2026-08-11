@@ -653,3 +653,23 @@ Backup current controlfile;
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/388ff83e-7ba7-40b9-b5d7-435a03ea7943" />
 
+### Manual spfile backup:
+
+Backup spfile;
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/a7c368cb-fac6-4b5e-a786-75e57b92b328" />
+
+### List control file backups:
+
+List backup of controlfile:
+
+
+### List spfile backups:
+
+List backup of spfile;
+
+
+### Control file record usage:
+
+Select type, record_type, records_total, records_used, first_index, last
+
