@@ -344,10 +344,6 @@ Fast Recovery Area (FRA) Size and usage
 
 FRA usage by file type.
 
-### show all:
-
-<img width="1005" height="374" alt="image" src="https://github.com/user-attachments/assets/710ebe10-7409-414d-bb63-437af56d83ab" />
-
 ### report:
 
 <img width="738" height="143" alt="image" src="https://github.com/user-attachments/assets/298ad0d0-7704-491a-acb4-c3315c406e32" />
@@ -391,3 +387,16 @@ sql 'select name, open_mode, log_mode from v$database';
 <img width="587" height="107" alt="image" src="https://github.com/user-attachments/assets/cfaa8942-0b7c-48ad-ad91-edd07837f2c8" />
 
 
+# Display cnfiguration:
+
+### show all:
+
+<img width="1005" height="374" alt="image" src="https://github.com/user-attachments/assets/710ebe10-7409-414d-bb63-437af56d83ab" />
+
+### Show retention policy;
+
+<img width="666" height="98" alt="image" src="https://github.com/user-attachments/assets/cee84341-47d5-4909-a1c8-ad7258a41945" />
+
+### show controlfile autobackup;
+
+<img width="668" height="101" alt="image" src="https://github.com/user-attachments/assets/c1ec187c-3d27-4180-be96-577524809c50" />
