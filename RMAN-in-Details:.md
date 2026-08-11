@@ -709,10 +709,16 @@ Show parameter control_file_record_keep_time;
 
 ### RMAN-06171: Not connected to target database
 
+<img width="664" height="190" alt="image" src="https://github.com/user-attachments/assets/dd27be64-3641-4651-b92b-52dbb44178db" />
+
 ### ORA-19504/ORA-27040: Cannot create backup file
+
+<img width="825" height="782" alt="image" src="https://github.com/user-attachments/assets/dc02837c-5b38-4827-abd1-36b636c010a3" />
 
 ### RMAN-06059: Expected Archived Log Not found
 
 ### RMAN-06023: No backup or Copy Found to Restore
+
+### Backup is Slow:
 
 
