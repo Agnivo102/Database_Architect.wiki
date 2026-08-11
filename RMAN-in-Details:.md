@@ -589,54 +589,75 @@ Or
 
 Catalog start with '/u05/rman/' noprompt;
 
+<img width="659" height="274" alt="image" src="https://github.com/user-attachments/assets/2ab7dd19-81ad-4c46-ab72-182cb4830f88" />
+
 No prompt is for not prompt the user to enter yes or no. 
 
 ## Delete expired backup:
 
 Delete expired backup;
 
+<img width="529" height="114" alt="image" src="https://github.com/user-attachments/assets/392a042f-5962-4f4e-930e-7e5fe88fc605" />
+
 Delete expired archivelog all;
+
+<img width="586" height="194" alt="image" src="https://github.com/user-attachments/assets/5de9e51d-cec5-4561-9d09-b5f1572ba97f" />
 
 ## Uncatalog without deleting the file:
 
 Change backuppiece 'the name and path of the catalogged file' uncatalog;
 
+<img width="957" height="121" alt="image" src="https://github.com/user-attachments/assets/fa4bccf5-8e0d-468a-ac9b-3f60de391438" />
 
 # Validation and restore Readiness:
-
 
 ## Validate database blocks: ?
 
 Validate database;
 
+<img width="767" height="767" alt="image" src="https://github.com/user-attachments/assets/702c244d-b194-446d-b2af-651ca8718de2" />
+
 ## Validate database with logical checks: ?
 
 Backup validate check logical database;
+
+<img width="757" height="765" alt="image" src="https://github.com/user-attachments/assets/7eb4598e-0682-4f16-aaef-5d1d508f1e99" />
 
 ## Restore validate:
 
 Restore database validate;
 
+<img width="828" height="327" alt="image" src="https://github.com/user-attachments/assets/863cd17f-a538-4e07-984c-920490b1d4ac" />
+
 ## Validate control file: ?
 
 Restore controlfile validate;
+
+<img width="1358" height="244" alt="image" src="https://github.com/user-attachments/assets/71ffb436-ffdd-4ccf-a4eb-a0c80352ae94" />
 
 ## Validate spfile: ?
 
 Restore spfile validate:
 
+<img width="1359" height="237" alt="image" src="https://github.com/user-attachments/assets/b115f9e3-0a17-4806-a6b1-c9e403e2f36f" />
+
 ## Preview Restore: ?
 
 Restore database preview;
+
+<img width="930" height="731" alt="image" src="https://github.com/user-attachments/assets/25b37a08-ca84-48bd-8d35-ccd8b4b4a31a" />
 
 ## Preview Restore summary: ?
 
 Restore database preview summary;
 
+<img width="745" height="368" alt="image" src="https://github.com/user-attachments/assets/956548cd-a829-46b6-88b4-46640967534c" />
+
 ## Corruption view: ?
 
 Select file#, block#, blocks, corruption_change#, corruption_type from v$database_block_corruption order by file#, block#;
 
+<img width="1149" height="155" alt="image" src="https://github.com/user-attachments/assets/fe03ceb3-a551-40c1-bde7-bb5d62f20bdb" />
 
 # Control File and spfile protection:
 
@@ -663,20 +684,27 @@ Backup spfile;
 
 List backup of controlfile:
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/d07683a6-3d84-4f2b-9910-5b5e49ad35b3" />
 
 ### List spfile backups:
 
 List backup of spfile;
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/2c96dd56-5695-49cf-914b-0f8d1c6e6222" />
 
 ### Control file record usage:
 
-Select type, record_type, records_total, records_used, first_index, last_index, last_recid from v$controlfile_record_section where type like 'BACKUP%' or type like 'ARCHIVED%' ordered by type;
+Select type, record_size, records_total, records_used, first_index, last_index, last_recid from v$controlfile_record_section where type like 'BACKUP%' or type like 'ARCHIVED%' ordered by type;
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f408342e-ab48-4a98-827f-a5ea93c63e04" />
 
 ### Record keep time:
 
 Show parameter control_file_record_keep_time;
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/319abceb-4bd9-413a-9c87-2ac1f15eb285" />
 
+
+# Common Error and Troubleshooting:
 
 
