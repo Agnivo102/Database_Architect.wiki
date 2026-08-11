@@ -301,3 +301,93 @@ configure archivelog deletion policy to backed up 1 times to disk;
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/4d5e8cc4-9de3-4a43-adba-e0fd4e88575e" />
 
+
+# Associated Views and Commands:
+
+### v$rman_status:
+
+RMAN Operation status and timing
+
+### v$rman_output:
+
+Recent RMAN output in memory.
+
+### v$rman_backup_job_details:
+
+Backup job duration, size, throughput, status.
+
+### v$backup_set:
+
+Backup set metadata.
+
+### v$backup_piece:
+
+Backup piece metadata.
+
+### v$backup_datafile:
+
+Datafile backup records.
+
+### v$backup_redolog:
+
+Archive log backup records.
+
+### v$controlfile_record_section:
+
+Control file record usage and capacity.
+
+### v$recovery_file_dest:
+
+Fast Recovery Area (FRA) Size and usage
+
+### v$recovery_area_usage:
+
+FRA usage by file type.
+
+### show all:
+
+<img width="1005" height="374" alt="image" src="https://github.com/user-attachments/assets/710ebe10-7409-414d-bb63-437af56d83ab" />
+
+### report:
+
+<img width="738" height="143" alt="image" src="https://github.com/user-attachments/assets/298ad0d0-7704-491a-acb4-c3315c406e32" />
+
+### crosscheck:
+
+<img width="1383" height="588" alt="image" src="https://github.com/user-attachments/assets/035a2532-5167-457f-be12-dc1a96667e23" />
+
+# RMAN Connection:
+
+### Normal OS Authentication:
+
+rman target /
+
+### Connect using net services:
+
+rman target sys@PROD
+
+<img width="733" height="286" alt="image" src="https://github.com/user-attachments/assets/6447045f-8e85-4f6b-94da-7de7d52111ed" />
+
+### Connect with recovery catalog:
+
+**How to create a catalog database?**
+
+rman target / catalog rman_catalog@RCAT
+
+<img width="1072" height="280" alt="image" src="https://github.com/user-attachments/assets/ee325908-7f62-4ec8-9fe5-c2910f7de0ef" />
+
+### Inside RMAN:
+
+Connect target /
+
+<img width="718" height="199" alt="image" src="https://github.com/user-attachments/assets/53ace92d-b638-4907-9c51-bb617a7e9c54" />
+
+### Validate Target:
+
+sql 'select name, open_mode, log_mode from v$database';
+
+**(?)**
+
+<img width="587" height="107" alt="image" src="https://github.com/user-attachments/assets/cfaa8942-0b7c-48ad-ad91-edd07837f2c8" />
+
+
