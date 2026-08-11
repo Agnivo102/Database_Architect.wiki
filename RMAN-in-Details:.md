@@ -163,7 +163,11 @@ Physcal backup file exist now and its record exist in repository.
 
 **Command:** Backup as copy database.
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cc6e0fcd-77bf-4f8d-9bf9-77f556c1c958" />
+
+***
 
 
 ## Types:
@@ -184,7 +188,11 @@ The session through whch backup input and output operations are done.
 
 configure device type disk parallelism 3 backup type backupset;
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/61825c22-8a1d-4f80-a20d-e0700e40cb3d" />
+
+***
 
 ## Set up Manual channel:
 
@@ -199,7 +207,11 @@ release channel c1;
 
 </pre>
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/083c21a4-3d41-4b62-914b-4eed164e4c1f" />
+
+***
 
 ## Set up Multiple Manual channel:
 
@@ -251,7 +263,11 @@ These are format variables. Their use is optional and can be used as you want.
 
 </pre>
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8bec8c67-b574-4823-b60f-0efff8d2e9ca" />
+
+***
 
 The location of the backup changed. 
 
@@ -261,41 +277,61 @@ Retention policy is the settings RMAN keeps backup files of the database. It **(
 
 ## Recovery Window:
 
-configure retention policy to recovery window of 10 days;
+**configure retention policy to recovery window of 10 days;**
+
+***
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/2ec84b86-b0e1-4075-bdec-afbc94c6b83d" />
+
+***
 
 RMAN retains enough backups to recover the database to any point within the last 10 days **(?)**
 
 ## Redundancy:
 
-configure retention policy to redundancy 2;
+**configure retention policy to redundancy 2;**
+
+***
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/65e3f5ce-95c9-4dbc-8771-d4740505d044" />
+
+***
 
 RMAN retains 2 complete backup generation. **(?)**
 
 ## Disable retention policy:
 
-configure retention policy to none.
+**configure retention policy to none;**
+
+***
  
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e6ead6d8-ab7e-486a-a1b7-69dac979605e" />
+
+***
 
 ## Report obsolete:
 
 which one to report obsolete? **(?)**
 
-report obsolete;
+**report obsolete;**
+
+***
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ba395bb3-347e-4187-b410-e53a45137d13" />
 
+***
+
 ## Archived Log Deletion policy:
 
-configure archivelog deletion policy to backed up 1 times to disk;
+**configure archivelog deletion policy to backed up 1 times to disk;**
 
 **This means that after that arhive log is backed up 1 time in a backup file, the archive log will be deleted.(?)**
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/c87f1cd5-97f4-4c1a-99ee-549886a431c7" />
+
+***
 
 ## Data Gaurd deletion policy example: ?
 
@@ -362,7 +398,11 @@ rman target /
 
 rman target sys@PROD
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/6447045f-8e85-4f6b-94da-7de7d52111ed" />
+
+***
 
 ### Connect with recovery catalog:
 
@@ -370,13 +410,21 @@ rman target sys@PROD
 
 rman target / catalog rman_catalog@RCAT
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ee325908-7f62-4ec8-9fe5-c2910f7de0ef" />
+
+***
 
 ### Inside RMAN:
 
 Connect target /
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/53ace92d-b638-4907-9c51-bb617a7e9c54" />
+
+***
 
 ### Validate Target:
 
@@ -384,7 +432,11 @@ sql 'select name, open_mode, log_mode from v$database';
 
 **(?)**
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cfaa8942-0b7c-48ad-ad91-edd07837f2c8" />
+
+***
 
 
 # Display configuration:
@@ -451,28 +503,52 @@ This is what I set.
 
 Step 1: To see the current configuration: show all
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/b670002e-f3bd-4deb-88b3-8c37be4efb92" />
+
+***
 
 
 Step 2: For 14 days recovery window: configure retention policy to recovery window of 14 days;
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8c3ea8e3-70c5-4e71-a6c5-9dd4c22f8529" />
+
+***
 
 Step 3: 2 channels, disk backup destination, and compressed backup set: configure device type disk parallelism 2 backup type to compressed backupset;
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/52f407d1-f570-47e2-95ea-4274c90661df" />
+
+***
 
 Step 4: Control file autobackup: configure controlfile autobackup on;
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/de125ca9-0165-4088-83f1-7d0997978dc8" />
+
+***
 
 Step 5: Archive log deletion policy to delete after one succesful disk backup: configure archivelog deletion policy to backed up 1 times to disk;
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f3a15b7d-979c-47a1-8dce-3898dfc01189" />
+
+***
 
 Step 6: Validate: show all;
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/2aed3331-2d0f-46b7-8fa7-fa256704a48c" />
+
+***
 
 Previously the backup optimization **(?)** was turned off so i turned it on. And see the highlighted ones, it matches with the requirement. 
 
@@ -492,7 +568,11 @@ Previously the backup optimization **(?)** was turned off so i turned it on. And
 
 **sysdate - 1 (?)**
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/b83879b4-24e5-4294-94e2-a3f9e83b95b8" />
+
+***
 
 
 ### Backup with tag and specific format and location: backup database tag 'tags' format = '/home/oracle/%d_%T_%U.bkp';
@@ -505,26 +585,48 @@ Previously the backup optimization **(?)** was turned off so i turned it on. And
 **select session_key, input_type, status, start_time, end_time, elapsed_seconds, input_bytes_display, output_bytes_display, output_device_type, compression_ratio from v$rman_backup_job_details order by start_time desc fetch first 30 rows only;**
 
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/7ff0cc1f-c17e-48a7-97ae-548b9b336766" />
+
+***
 
 **select session_recid, session_stamp, operation, status, start_time, end_time, object_type, output_bytes from v$rman_status where start_time > sysdate - 7 order by start_time desc;**
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/61db3b59-f9c4-461c-a880-b8a16e66a3c0" />
+
+***
 
 **select recid, stamp, output from v$rman_output order by recid;**
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8cf42bb9-0629-4b67-8309-8e9a4d148d89" />
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/313c76d3-d54f-4427-bbeb-3f0e6c3cd380" />
+
+***
 
 **select sid, serial#, opname, sofar, totalwork, units, round(sofar * 100/nullif(totalwork,0),2) as pct_done, elapsed_seconds, time_remaining from v$session_longops where opname like 'RMAN%' and totalwork > 0 and sofar = totalwork order by start_time;**
 
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/c6eb2c4a-87cd-45f4-b648-d7ca70bd94cf" />
+
+***
 
 **select handle, status, device_type, bytes/1024/1024 as size_mb, start_time, completion_time, compressed from v$backup_piece order by completion_time desc fetch first 50 rows only;**
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cab3198a-dccf-4348-953a-7bca6168f965" />
+
+***
 
 # Some backup commands:
 
@@ -533,50 +635,90 @@ Previously the backup optimization **(?)** was turned off so i turned it on. And
 
 **List backup;**
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/5275cc46-44e5-4109-8771-163ba6ab950c" />
+
+***
 
 
 **List backup summary;**
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/c9e61f20-7626-48fa-92a6-5b9c8e7c2c4c" />
+
+***
 
 **list backup of database;**
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/436ef2d9-9268-4570-9a2f-632ceb7bfd12" />
+
+***
 
 **list backup of archivelog all;**
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/5c41ced0-fc00-4ec0-9e08-1a0968e2a4f0" />
+
+***
 
 **list copy;**
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/70733b54-9bd0-47b1-9f4a-e7122911094c" />
+
+***
 
 **list expired backup;**
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ed807039-9b10-4a37-ac32-9e3bc9eea344" />
+
+***
 
 
 ## Crosscheck Commands:
 
 **crosscheck archivelog all;**
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cedc04a3-615f-4d9e-85e9-e04349e916c0" />
+
+***
 
 **crosscheck copy;**
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/109a336d-36d8-4156-8df9-394f0b2bb401" />
+
+***
 
 **crosscheck backup;**
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/23562426-faa4-47b2-8411-87f7b6cfbbd9" />
+
+***
 
 
 ## catalog existing backup piece:
 
 **Catalog backuppiece 'name and location to the backup file';**
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/81809c1e-ed2a-4456-86bd-f7093a366186" />
+
+***
 
 
 ## Create a logical directory and record it in the repository:
@@ -589,7 +731,11 @@ Or
 
 Catalog start with '/u05/rman/' noprompt;
 
-<img width="659" height="274" alt="image" src="https://github.com/user-attachments/assets/2ab7dd19-81ad-4c46-ab72-182cb4830f88" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/2ab7dd19-81ad-4c46-ab72-182cb4830f88" />
+
+***
 
 No prompt is for not prompt the user to enter yes or no. 
 
@@ -597,17 +743,29 @@ No prompt is for not prompt the user to enter yes or no.
 
 Delete expired backup;
 
-<img width="529" height="114" alt="image" src="https://github.com/user-attachments/assets/392a042f-5962-4f4e-930e-7e5fe88fc605" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/392a042f-5962-4f4e-930e-7e5fe88fc605" />
+
+***
 
 Delete expired archivelog all;
 
-<img width="586" height="194" alt="image" src="https://github.com/user-attachments/assets/5de9e51d-cec5-4561-9d09-b5f1572ba97f" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/5de9e51d-cec5-4561-9d09-b5f1572ba97f" />
+
+***
 
 ## Uncatalog without deleting the file:
 
 Change backuppiece 'the name and path of the catalogged file' uncatalog;
 
-<img width="957" height="121" alt="image" src="https://github.com/user-attachments/assets/fa4bccf5-8e0d-468a-ac9b-3f60de391438" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/fa4bccf5-8e0d-468a-ac9b-3f60de391438" />
+
+***
 
 # Validation and restore Readiness:
 
@@ -615,49 +773,81 @@ Change backuppiece 'the name and path of the catalogged file' uncatalog;
 
 Validate database;
 
-<img width="767" height="767" alt="image" src="https://github.com/user-attachments/assets/702c244d-b194-446d-b2af-651ca8718de2" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/702c244d-b194-446d-b2af-651ca8718de2" />
+
+***
 
 ## Validate database with logical checks: ?
 
 Backup validate check logical database;
 
-<img width="757" height="765" alt="image" src="https://github.com/user-attachments/assets/7eb4598e-0682-4f16-aaef-5d1d508f1e99" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/7eb4598e-0682-4f16-aaef-5d1d508f1e99" />
+
+***
 
 ## Restore validate:
 
 Restore database validate;
 
-<img width="828" height="327" alt="image" src="https://github.com/user-attachments/assets/863cd17f-a538-4e07-984c-920490b1d4ac" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/863cd17f-a538-4e07-984c-920490b1d4ac" />
+
+***
 
 ## Validate control file: ?
 
 Restore controlfile validate;
 
-<img width="1358" height="244" alt="image" src="https://github.com/user-attachments/assets/71ffb436-ffdd-4ccf-a4eb-a0c80352ae94" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/71ffb436-ffdd-4ccf-a4eb-a0c80352ae94" />
+
+***
 
 ## Validate spfile: ?
 
 Restore spfile validate:
 
-<img width="1359" height="237" alt="image" src="https://github.com/user-attachments/assets/b115f9e3-0a17-4806-a6b1-c9e403e2f36f" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/b115f9e3-0a17-4806-a6b1-c9e403e2f36f" />
+
+***
 
 ## Preview Restore: ?
 
 Restore database preview;
 
-<img width="930" height="731" alt="image" src="https://github.com/user-attachments/assets/25b37a08-ca84-48bd-8d35-ccd8b4b4a31a" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/25b37a08-ca84-48bd-8d35-ccd8b4b4a31a" />
+
+***
 
 ## Preview Restore summary: ?
 
 Restore database preview summary;
 
-<img width="745" height="368" alt="image" src="https://github.com/user-attachments/assets/956548cd-a829-46b6-88b4-46640967534c" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/956548cd-a829-46b6-88b4-46640967534c" />
+
+***
 
 ## Corruption view: ?
 
 Select file#, block#, blocks, corruption_change#, corruption_type from v$database_block_corruption order by file#, block#;
 
-<img width="1149" height="155" alt="image" src="https://github.com/user-attachments/assets/fe03ceb3-a551-40c1-bde7-bb5d62f20bdb" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/fe03ceb3-a551-40c1-bde7-bb5d62f20bdb" />
+
+***
 
 # Control File and spfile protection:
 
@@ -665,44 +855,72 @@ Select file#, block#, blocks, corruption_change#, corruption_type from v$databas
 
 Configure controlfile autobackup on;
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/de125ca9-0165-4088-83f1-7d0997978dc8" />
+
+***
 
 
 ### Do an manual control file backup:
 
 Backup current controlfile;
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/388ff83e-7ba7-40b9-b5d7-435a03ea7943" />
+
+***
 
 ### Manual spfile backup:
 
 Backup spfile;
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/a7c368cb-fac6-4b5e-a786-75e57b92b328" />
+
+***
 
 ### List control file backups:
 
 List backup of controlfile:
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/d07683a6-3d84-4f2b-9910-5b5e49ad35b3" />
+
+***
 
 ### List spfile backups:
 
 List backup of spfile;
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/2c96dd56-5695-49cf-914b-0f8d1c6e6222" />
+
+***
 
 ### Control file record usage:
 
 Select type, record_size, records_total, records_used, first_index, last_index, last_recid from v$controlfile_record_section where type like 'BACKUP%' or type like 'ARCHIVED%' ordered by type;
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f408342e-ab48-4a98-827f-a5ea93c63e04" />
+
+***
 
 ### Record keep time:
 
 Show parameter control_file_record_keep_time;
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/319abceb-4bd9-413a-9c87-2ac1f15eb285" />
+
+***
 
 
 # Common Error and Troubleshooting:
@@ -723,7 +941,11 @@ Show parameter control_file_record_keep_time;
 
 select input_type, status, elapsed_seconds, input_bytes_per_sec_display, output_bytes_per_sec_display, compression_ratio from v$rman_backup_job_details order by start_time desc fetch first 20 rows only;
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/6afcb894-4bc7-4825-a38e-7ab8febf46ed" />
+
+***
 
 # Production-Safe RMAN Checklist:
 
@@ -747,15 +969,27 @@ select input_type, status, elapsed_seconds, input_bytes_per_sec_display, output_
 
 **select name, open_mode, log_mode, database_role, force_logging from v$database;**
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/bc045040-fcfa-4d20-a793-84447966a333" />
+
+***
 
 **select name, space_limit/1024/1024/1024 as limit_gb, space_used/1024/1024/1024 as used_gb, space_reclaimable/1024/1024/1024 as reclaimable_gb from v$recovery_file_dest;**
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/1d3f4306-eece-49ab-9a95-6a62ea10b76b" />
+
+***
 
 **select file_type, percent_space_used, percent_space_reclaimable, number_of_files from v$recovery_area_usage order by file_type;**
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/4559c71e-2deb-478e-afbf-f8ad69489368" />
+
+***
 
 ### Pre-backup summary:
 
