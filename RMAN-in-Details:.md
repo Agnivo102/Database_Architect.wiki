@@ -232,5 +232,28 @@ release channel c3;
 # Channel Format:
 
 configure channel device type disk format '/u05/rman/%d_%T_%U_%S_&s_%p_%t_%c';
+<pre>
+
+%d : Variable for Database Name.
+
+&T : Variable for date in YYYYMMDD Format
+
+%U : Garunteed unique backup piece name
+
+%s : Backup set number
+
+%p : Backup piece number within set
+
+%t : Backup set timestamp
+
+%c : Copy number
+
+</pre>
+
+# Retention and Deletion Policies:
+
+## Recovery Window:
+
+
 
 
