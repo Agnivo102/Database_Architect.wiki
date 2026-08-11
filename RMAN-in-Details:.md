@@ -709,16 +709,40 @@ Show parameter control_file_record_keep_time;
 
 ### RMAN-06171: Not connected to target database
 
-<img width="664" height="190" alt="image" src="https://github.com/user-attachments/assets/dd27be64-3641-4651-b92b-52dbb44178db" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/dd27be64-3641-4651-b92b-52dbb44178db" />
 
 ### ORA-19504/ORA-27040: Cannot create backup file
 
-<img width="825" height="782" alt="image" src="https://github.com/user-attachments/assets/dc02837c-5b38-4827-abd1-36b636c010a3" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/dc02837c-5b38-4827-abd1-36b636c010a3" />
 
 ### RMAN-06059: Expected Archived Log Not found
 
 ### RMAN-06023: No backup or Copy Found to Restore
 
 ### Backup is Slow:
+
+select input_type, status, elapsed_seconds, input_bytes_per_sec_display, output_bytes_per_sec_display, compression_ratio from v$rman_backup_job_details order by start_time desc fetch first 20 rows only;
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/6afcb894-4bc7-4825-a38e-7ab8febf46ed" />
+
+# Production-Safe RMAN Checklist:
+
+## Before Configuration Changes:
+
+**1. Capture show all output.**
+
+**2. Confirm database role, archivelog mode, fast recovery area, data gaurd status.**
+
+**3. Review RPO, RTO, retention, archive deletion and offsite requirement. ?**
+
+**4. Validate backup destintion capacity and throughput. ?**
+
+**5. Confirm control file autobackup and SPFILE protection.**
+
+**6. Plan rollback commands for every configure statement. ?**
+
+**7. Test restore and recovery regularly. ?**
+
+## SQL Check:
 
 
