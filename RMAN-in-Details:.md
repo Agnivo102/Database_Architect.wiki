@@ -231,8 +231,9 @@ release channel c3;
 
 # Channel Format:
 
-configure channel device type disk format '/u05/rman/%d_%T_%U_%S_&s_%p_%t_%c';
+configure channel device type disk format '/u05/rman/%d_%T_%U_%s_%p_%t_%c.bkp';
 <pre>
+These are format variables. Their use is optional and can be used as you want.
 
 %d : Variable for Database Name.
 
@@ -249,6 +250,10 @@ configure channel device type disk format '/u05/rman/%d_%T_%U_%S_&s_%p_%t_%c';
 %c : Copy number
 
 </pre>
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8bec8c67-b574-4823-b60f-0efff8d2e9ca" />
+
+The location of the backup changed. 
 
 # Retention and Deletion Policies:
 
