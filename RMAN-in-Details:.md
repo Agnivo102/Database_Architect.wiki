@@ -220,7 +220,13 @@ release channel c3;
 </pre>
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/38004301-7889-4970-8904-1b8c62e9aef9" />
+
 ***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/60b40d54-149f-4ea8-964a-cbd85200ac83" />
+
+# Channel Format:
+
+configure channel device type disk format '/u05/rman/%d_%T_%U_%S_&s_%p_%t_%c';
 
 
