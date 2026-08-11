@@ -108,7 +108,7 @@ Example Command: backup as copy database;
 
 ### Tag:
 
-A name assigned to the backup file.
+A level assigned to the backup file.
 
 Example Command: backup datafile 1 tag 'Name'; OR backup incremental level 1 database tag 'Level_1_differential';
  
@@ -134,7 +134,7 @@ Physcal backup file exist now and its record exist in repository.
 
 ## Backup Set:
 
-### Feature
+### Feature                   
 
 **Storage Format:** RMAN propritory backup pieces.
 
@@ -448,4 +448,82 @@ This is what I set.
 # Setting up the RMAN Tool for a Standalone Lap Database:
 
 ### Requirement: Comfigure a 14 day recovery window, disk backup destination, 2 channels, compressed backup set, control file autobackup, archive log deletion after one successfull disk backup.
+
+Step 1: To see the current configuration: show all
+
+<img width="997" height="397" alt="image" src="https://github.com/user-attachments/assets/b670002e-f3bd-4deb-88b3-8c37be4efb92" />
+
+
+Step 2: For 14 days recovery window: configure retention policy to recovery window of 14 days;
+
+<img width="583" height="184" alt="image" src="https://github.com/user-attachments/assets/8c3ea8e3-70c5-4e71-a6c5-9dd4c22f8529" />
+
+Step 3: 2 channels, disk backup destination, and compressed backup set: configure device type disk parallelism 2 backup type to compressed backupset;
+
+<img width="759" height="162" alt="image" src="https://github.com/user-attachments/assets/52f407d1-f570-47e2-95ea-4274c90661df" />
+
+Step 4: Control file autobackup: configure controlfile autobackup on;
+
+<img width="536" height="123" alt="image" src="https://github.com/user-attachments/assets/de125ca9-0165-4088-83f1-7d0997978dc8" />
+
+Step 5: Archive log deletion policy to delete after one succesful disk backup: configure archivelog deletion policy to backed up 1 times to disk;
+
+<img width="665" height="155" alt="image" src="https://github.com/user-attachments/assets/f3a15b7d-979c-47a1-8dce-3898dfc01189" />
+
+Step 6: Validate: show all;
+
+<img width="1058" height="774" alt="image" src="https://github.com/user-attachments/assets/2aed3331-2d0f-46b7-8fa7-fa256704a48c" />
+
+Previously the backup optimization **(?)** was turned off so i turned it on. And see the highlighted ones, it matches with the requirement. 
+
+# Some Backup command;
+
+### Control file: backup current controlfile;
+
+<img width="1115" height="375" alt="image" src="https://github.com/user-attachments/assets/388ff83e-7ba7-40b9-b5d7-435a03ea7943" />
+
+
+### Spfile: backup spfile;
+
+<img width="1110" height="336" alt="image" src="https://github.com/user-attachments/assets/a7c368cb-fac6-4b5e-a786-75e57b92b328" />
+
+
+### Archived log from specific time: backup archivelog from time "sysdata-1";
+
+**sysdate - 1 (?)**
+
+<img width="1099" height="352" alt="image" src="https://github.com/user-attachments/assets/b83879b4-24e5-4294-94e2-a3f9e83b95b8" />
+
+
+### Backup with tag and specific format and location: backup database tag 'tags' format = '/home/oracle/%d_%T_%U.bkp';
+
+<img width="1103" height="513" alt="image" src="https://github.com/user-attachments/assets/28a0cbb2-47d8-4f26-a209-7004da8200c8" />
+
+
+# Monitor RMAN Jobs:
+
+**select session_key, input_type, status, start_time, end_time, elapsed_seconds, input_bytes_display, output_bytes_display, output_device_type, compression_ratio from v$rman_backup_job_details order by start_time desc fetch first 30 rows only;**
+
+
+<img width="1890" height="143" alt="image" src="https://github.com/user-attachments/assets/7ff0cc1f-c17e-48a7-97ae-548b9b336766" />
+
+**select session_recid, session_stamp, operation, status, start_time, end_time, object_type, output_bytes from v$rman_status where start_time > sysdate - 7 order by start_time desc;**
+
+<img width="1666" height="739" alt="image" src="https://github.com/user-attachments/assets/61db3b59-f9c4-461c-a880-b8a16e66a3c0" />
+
+**select recid, stamp, output from v$rman_output order by recid;**
+
+<img width="1426" height="786" alt="image" src="https://github.com/user-attachments/assets/8cf42bb9-0629-4b67-8309-8e9a4d148d89" />
+
+<img width="964" height="711" alt="image" src="https://github.com/user-attachments/assets/313c76d3-d54f-4427-bbeb-3f0e6c3cd380" />
+
+**select sid, serial#, opname, sofar, totalwork, units, round(sofar * 100/nullif(totalwork,0),2) as pct_done, elapsed_seconds, time_remaining from v$session_longops where opname like 'RMAN%' and totalwork > 0 and sofar = totalwork order by start_time;**
+
+
+<img width="1906" height="533" alt="image" src="https://github.com/user-attachments/assets/c6eb2c4a-87cd-45f4-b648-d7ca70bd94cf" />
+
+select handle, status, device_type, bytes/1024/1024 as size_mb, start_time, completion_time, compressed from v$backup_piece order by completion_time desc fetch first 50 rows only;
+
+<img width="1664" height="713" alt="image" src="https://github.com/user-attachments/assets/cab3198a-dccf-4348-953a-7bca6168f965" />
+
 
