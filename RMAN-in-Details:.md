@@ -203,6 +203,18 @@ release channel c1;
 
 ## Set up Multiple Manual channel:
 
+<pre>
+run
+{
+allocate channel c1 device type disk;
+allocate channel c3 device type disk;
+allocate channel c3 device type disk;
 
+backup database;
 
+release channel c1;
+release channel c2;
+release channel c3;
+}
 
+</pre>
