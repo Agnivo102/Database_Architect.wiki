@@ -526,7 +526,10 @@ Previously the backup optimization **(?)** was turned off so i turned it on. And
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cab3198a-dccf-4348-953a-7bca6168f965" />
 
-# List Backup Commands:
+# Some backup commands:
+
+
+## List Backup Commands:
 
 **List backup;**
 
@@ -554,7 +557,7 @@ Previously the backup optimization **(?)** was turned off so i turned it on. And
 <img width="525" height="115" alt="image" src="https://github.com/user-attachments/assets/ed807039-9b10-4a37-ac32-9e3bc9eea344" />
 
 
-# Crosscheck Commands:
+## Crosscheck Commands:
 
 **crosscheck archivelog all;**
 
@@ -569,10 +572,32 @@ Previously the backup optimization **(?)** was turned off so i turned it on. And
 <img width="1375" height="252" alt="image" src="https://github.com/user-attachments/assets/23562426-faa4-47b2-8411-87f7b6cfbbd9" />
 
 
-# catalog existing backup piece:
+## catalog existing backup piece:
 
 **Catalog backuppiece 'name and location to the backup file';**
 
 <img width="963" height="105" alt="image" src="https://github.com/user-attachments/assets/81809c1e-ed2a-4456-86bd-f7093a366186" />
 
+
+## Create a logical directory and record it in the repository:
+
+This is similar to create directory for expdp and impdp.
+
+Catalog start with '/u05/rman/';
+
+Or
+
+Catalog start with '/u05/rman/' noprompt;
+
+No prompt is for not prompt the user to enter yes or no. 
+
+## Delete expired backup:
+
+Delete expired backup;
+
+Delete expired archivelog all;
+
+## Uncatalog without deleting the file:
+
+Change backuppiece 'the name and path of the catalogged file' uncatalog;
 
