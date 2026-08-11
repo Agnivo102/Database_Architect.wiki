@@ -601,3 +601,10 @@ Delete expired archivelog all;
 
 Change backuppiece 'the name and path of the catalogged file' uncatalog;
 
+
+# Validation and restore Readiness:
+
+
+## Validate database blocks:
+
+Validate database;
