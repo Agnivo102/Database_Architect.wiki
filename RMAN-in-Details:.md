@@ -745,4 +745,30 @@ select input_type, status, elapsed_seconds, input_bytes_per_sec_display, output_
 
 ## SQL Check:
 
+**select name, open_mode, log_mode, database_role, force_logging from v$database;**
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/bc045040-fcfa-4d20-a793-84447966a333" />
+
+**select name, space_limit/1024/1024/1024 as limit_gb, space_used/1024/1024/1024 as used_gb, space_reclaimable/1024/1024/1024 as reclaimable_gb from v$recovery_file_dest;**
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/1d3f4306-eece-49ab-9a95-6a62ea10b76b" />
+
+**select file_type, percent_space_used, percent_space_reclaimable, number_of_files from v$recovery_area_usage order by file_type;**
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/4559c71e-2deb-478e-afbf-f8ad69489368" />
+
+### Pre-backup summary:
+
+show all;
+crosscheck backup;
+crosscheck archivelog all;
+list backup summary,
+report obsolete;
+
+### Post backup validation:
+
+list backup summary;
+list backup of database;
+list backup of archivelog all;
+restore database preview summary;
+report need backup recovery window of 14 days;
