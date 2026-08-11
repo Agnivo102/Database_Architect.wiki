@@ -605,6 +605,36 @@ Change backuppiece 'the name and path of the catalogged file' uncatalog;
 # Validation and restore Readiness:
 
 
-## Validate database blocks:
+## Validate database blocks: ?
 
 Validate database;
+
+## Validate database with logical checks: ?
+
+Backup validate check logical database;
+
+## Restore validate:
+
+Restore database validate;
+
+## Validate control file: ?
+
+Restore controlfile validate;
+
+## Validate spfile: ?
+
+Restore spfile validate:
+
+## Preview Restore: ?
+
+Restore database preview;
+
+## Preview Restore summary: ?
+
+Restore database preview summary;
+
+## Corruption view:
+
+Select file#, block#, blocks, corruption_change#, corruption_type from v$database_block_corruption order by file#, block#;
+
+
