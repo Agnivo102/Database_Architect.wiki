@@ -346,11 +346,11 @@ FRA usage by file type.
 
 ### report:
 
-<img width="738" height="143" alt="image" src="https://github.com/user-attachments/assets/298ad0d0-7704-491a-acb4-c3315c406e32" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/298ad0d0-7704-491a-acb4-c3315c406e32" />
 
 ### crosscheck:
 
-<img width="1383" height="588" alt="image" src="https://github.com/user-attachments/assets/035a2532-5167-457f-be12-dc1a96667e23" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/035a2532-5167-457f-be12-dc1a96667e23" />
 
 # RMAN Connection:
 
@@ -362,7 +362,7 @@ rman target /
 
 rman target sys@PROD
 
-<img width="733" height="286" alt="image" src="https://github.com/user-attachments/assets/6447045f-8e85-4f6b-94da-7de7d52111ed" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/6447045f-8e85-4f6b-94da-7de7d52111ed" />
 
 ### Connect with recovery catalog:
 
@@ -370,13 +370,13 @@ rman target sys@PROD
 
 rman target / catalog rman_catalog@RCAT
 
-<img width="1072" height="280" alt="image" src="https://github.com/user-attachments/assets/ee325908-7f62-4ec8-9fe5-c2910f7de0ef" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ee325908-7f62-4ec8-9fe5-c2910f7de0ef" />
 
 ### Inside RMAN:
 
 Connect target /
 
-<img width="718" height="199" alt="image" src="https://github.com/user-attachments/assets/53ace92d-b638-4907-9c51-bb617a7e9c54" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/53ace92d-b638-4907-9c51-bb617a7e9c54" />
 
 ### Validate Target:
 
@@ -384,19 +384,21 @@ sql 'select name, open_mode, log_mode from v$database';
 
 **(?)**
 
-<img width="587" height="107" alt="image" src="https://github.com/user-attachments/assets/cfaa8942-0b7c-48ad-ad91-edd07837f2c8" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cfaa8942-0b7c-48ad-ad91-edd07837f2c8" />
 
 
 # Display cnfiguration:
 
 ### show all:
 
-<img width="1005" height="374" alt="image" src="https://github.com/user-attachments/assets/710ebe10-7409-414d-bb63-437af56d83ab" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/710ebe10-7409-414d-bb63-437af56d83ab" />
 
 ### Show retention policy;
 
-<img width="666" height="98" alt="image" src="https://github.com/user-attachments/assets/cee84341-47d5-4909-a1c8-ad7258a41945" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cee84341-47d5-4909-a1c8-ad7258a41945" />
 
 ### show controlfile autobackup;
 
-<img width="668" height="101" alt="image" src="https://github.com/user-attachments/assets/c1ec187c-3d27-4180-be96-577524809c50" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/c1ec187c-3d27-4180-be96-577524809c50" />
+
+
