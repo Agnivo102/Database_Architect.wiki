@@ -522,8 +522,55 @@ Previously the backup optimization **(?)** was turned off so i turned it on. And
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/c6eb2c4a-87cd-45f4-b648-d7ca70bd94cf" />
 
-select handle, status, device_type, bytes/1024/1024 as size_mb, start_time, completion_time, compressed from v$backup_piece order by completion_time desc fetch first 50 rows only;
+**select handle, status, device_type, bytes/1024/1024 as size_mb, start_time, completion_time, compressed from v$backup_piece order by completion_time desc fetch first 50 rows only;**
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cab3198a-dccf-4348-953a-7bca6168f965" />
 
+# List Backup Commands:
 
+List backup;
+
+<img width="1109" height="595" alt="image" src="https://github.com/user-attachments/assets/5275cc46-44e5-4109-8771-163ba6ab950c" />
+
+
+List backup summary;
+
+<img width="858" height="547" alt="image" src="https://github.com/user-attachments/assets/c9e61f20-7626-48fa-92a6-5b9c8e7c2c4c" />
+
+list backup of database;
+
+<img width="1174" height="653" alt="image" src="https://github.com/user-attachments/assets/436ef2d9-9268-4570-9a2f-632ceb7bfd12" />
+
+list backup of archivelog all;
+
+<img width="780" height="364" alt="image" src="https://github.com/user-attachments/assets/5c41ced0-fc00-4ec0-9e08-1a0968e2a4f0" />
+
+list copy;
+
+<img width="962" height="757" alt="image" src="https://github.com/user-attachments/assets/70733b54-9bd0-47b1-9f4a-e7122911094c" />
+
+list expired backup;
+
+<img width="525" height="115" alt="image" src="https://github.com/user-attachments/assets/ed807039-9b10-4a37-ac32-9e3bc9eea344" />
+
+
+Crosscheck:
+
+crosscheck archivelog all;
+
+<img width="1216" height="282" alt="image" src="https://github.com/user-attachments/assets/cedc04a3-615f-4d9e-85e9-e04349e916c0" />
+
+crosscheck copy;
+
+<img width="1228" height="511" alt="image" src="https://github.com/user-attachments/assets/109a336d-36d8-4156-8df9-394f0b2bb401" />
+
+crosscheck backup;
+
+<img width="1375" height="252" alt="image" src="https://github.com/user-attachments/assets/23562426-faa4-47b2-8411-87f7b6cfbbd9" />
+
+
+catalog existing backup piece:
+
+
+
+<img width="963" height="105" alt="image" src="https://github.com/user-attachments/assets/81809c1e-ed2a-4456-86bd-f7093a366186" />
