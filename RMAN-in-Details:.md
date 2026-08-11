@@ -671,5 +671,12 @@ List backup of spfile;
 
 ### Control file record usage:
 
-Select type, record_type, records_total, records_used, first_index, last
+Select type, record_type, records_total, records_used, first_index, last_index, last_recid from v$controlfile_record_section where type like 'BACKUP%' or type like 'ARCHIVED%' ordered by type;
+
+### Record keep time:
+
+Show parameter control_file_record_keep_time;
+
+
+
 
