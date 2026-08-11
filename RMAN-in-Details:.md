@@ -707,4 +707,12 @@ Show parameter control_file_record_keep_time;
 
 # Common Error and Troubleshooting:
 
+### RMAN-06171: Not connected to target database
+
+### ORA-19504/ORA-27040: Cannot create backup file
+
+### RMAN-06059: Expected Archived Log Not found
+
+### RMAN-06023: No backup or Copy Found to Restore
+
 
