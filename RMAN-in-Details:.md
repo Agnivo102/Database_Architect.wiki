@@ -257,8 +257,47 @@ The location of the backup changed.
 
 # Retention and Deletion Policies:
 
+Retention policy is the settings RMAN keeps backup files of the database. It **(?)** 
+
 ## Recovery Window:
 
+configure retention policy to recovery window of 10 days;
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/2ec84b86-b0e1-4075-bdec-afbc94c6b83d" />
 
+RMAN retains enough backups to recover the database to any point within the last 10 days **(?)**
+
+## Redundancy:
+
+configure retention policy to redundancy 2;
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/65e3f5ce-95c9-4dbc-8771-d4740505d044" />
+
+RMAN retains 2 complete backup generation. **(?)**
+
+## Disable retention policy:
+
+configure retention policy to none.
+ 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e6ead6d8-ab7e-486a-a1b7-69dac979605e" />
+
+## Report obsolete:
+
+which one to report obsolete? **(?)**
+
+report obsolete;
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ba395bb3-347e-4187-b410-e53a45137d13" />
+
+## Archived Log Deletion policy:
+
+configure archivelog deletion policy to backed up 1 times to disk;
+
+**(?)**
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/c87f1cd5-97f4-4c1a-99ee-549886a431c7" />
+
+## Data Gaurd deletion policy example:
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/4d5e8cc4-9de3-4a43-adba-e0fd4e88575e" />
 
