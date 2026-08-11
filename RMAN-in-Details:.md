@@ -759,16 +759,20 @@ select input_type, status, elapsed_seconds, input_bytes_per_sec_display, output_
 
 ### Pre-backup summary:
 
+<pre>
 show all;
 crosscheck backup;
 crosscheck archivelog all;
 list backup summary,
 report obsolete;
+</pre>
 
 ### Post backup validation:
 
+<pre>
 list backup summary;
 list backup of database;
 list backup of archivelog all;
 restore database preview summary;
 report need backup recovery window of 14 days;
+</pre>
