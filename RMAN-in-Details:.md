@@ -528,49 +528,51 @@ Previously the backup optimization **(?)** was turned off so i turned it on. And
 
 # List Backup Commands:
 
-List backup;
+**List backup;**
 
 <img width="1109" height="595" alt="image" src="https://github.com/user-attachments/assets/5275cc46-44e5-4109-8771-163ba6ab950c" />
 
 
-List backup summary;
+**List backup summary;**
 
 <img width="858" height="547" alt="image" src="https://github.com/user-attachments/assets/c9e61f20-7626-48fa-92a6-5b9c8e7c2c4c" />
 
-list backup of database;
+**list backup of database;**
 
 <img width="1174" height="653" alt="image" src="https://github.com/user-attachments/assets/436ef2d9-9268-4570-9a2f-632ceb7bfd12" />
 
-list backup of archivelog all;
+**list backup of archivelog all;**
 
 <img width="780" height="364" alt="image" src="https://github.com/user-attachments/assets/5c41ced0-fc00-4ec0-9e08-1a0968e2a4f0" />
 
-list copy;
+**list copy;**
 
 <img width="962" height="757" alt="image" src="https://github.com/user-attachments/assets/70733b54-9bd0-47b1-9f4a-e7122911094c" />
 
-list expired backup;
+**list expired backup;**
 
 <img width="525" height="115" alt="image" src="https://github.com/user-attachments/assets/ed807039-9b10-4a37-ac32-9e3bc9eea344" />
 
 
-Crosscheck:
+# Crosscheck Commands:
 
-crosscheck archivelog all;
+**crosscheck archivelog all;**
 
 <img width="1216" height="282" alt="image" src="https://github.com/user-attachments/assets/cedc04a3-615f-4d9e-85e9-e04349e916c0" />
 
-crosscheck copy;
+**crosscheck copy;**
 
 <img width="1228" height="511" alt="image" src="https://github.com/user-attachments/assets/109a336d-36d8-4156-8df9-394f0b2bb401" />
 
-crosscheck backup;
+**crosscheck backup;**
 
 <img width="1375" height="252" alt="image" src="https://github.com/user-attachments/assets/23562426-faa4-47b2-8411-87f7b6cfbbd9" />
 
 
-catalog existing backup piece:
+# catalog existing backup piece:
 
-
+**Catalog backuppiece 'name and location to the backup file';**
 
 <img width="963" height="105" alt="image" src="https://github.com/user-attachments/assets/81809c1e-ed2a-4456-86bd-f7093a366186" />
+
+
