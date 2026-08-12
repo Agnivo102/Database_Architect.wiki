@@ -174,5 +174,22 @@ Alter tablespace undotbs1 retention noguarantee;
 
 Select status, round(sum(bytes)/1024/1024/1024, 2) as size_gb from dba_undo_extents where tablespace_name = 'UNDOTBS1' group by status order by status;
 
-# ORA-01555:
+# ORA-01555: Snapshot too old
 
+## Reason:
+
+A query needs an older version of a block but that undo record has been overwritten so oracle can't find that data. This raises the error ORA-01555. **(?)** 
+
+## Common Causes:
+
+Long running query.
+
+High DML workload generating undo rapidly. 
+
+Undo tablespace too long. 
+
+Undo retention too low for the query duration. 
+
+Frequent commits inside batch loops causing block cleanouts or reuse patterns. 
+
+Retention is not garunteed and space pressure forces reuse. 
