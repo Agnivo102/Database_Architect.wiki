@@ -109,6 +109,8 @@ Auto or Manual; modern systems use Auto.
 
 # Baseline Health check:
 
+## Parameters:
+
 **show parameter undo_management;**
 
 **show parameter undo_tablespace;**
@@ -116,6 +118,8 @@ Auto or Manual; modern systems use Auto.
 **show parameter undo_retention;**
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/af0f0a12-db51-4560-a37f-4624da692163" />
+
+## Undo Tablespace and files:
 
 select tablespace_name, status, contents, retention, bigfile, extent_management, segment_space_management from dba_tablespaces where contents='UNDO';
 
