@@ -133,20 +133,21 @@ select tablespace_name, file_id, file_name, bytes/1024/1024 as size_md, autoexte
 
 Select status, count(*) as extent_count, round(sum(bytes)/1024/1024, 2) as size_mb from dba_undo_extents where tablespace_name = (select upper(value) from v$parameter where name = 'undo_tablespace') group by status order by status;
 
-<img width="1905" height="166" alt="image" src="https://github.com/user-attachments/assets/bd744f5d-f523-453a-bfb1-cbdbcb934f22" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/bd744f5d-f523-453a-bfb1-cbdbcb934f22" />
 
 ## v$undostat summary:
 
 Select begin_time, end_time, undoblks, txncount, maxquerylen, maxqueryid, tuned_undoretention, ssolderrcnt, nospaceerrcnt, unxpstealcnt, expstealcnt from v$undostat order by begin_time desc fetch first 24 rows only; 
 **(?)**
 
-<img width="1904" height="436" alt="image" src="https://github.com/user-attachments/assets/92b160fe-a184-4da8-81e5-b1ad5880c1b3" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/92b160fe-a184-4da8-81e5-b1ad5880c1b3" />
 
 
 ## Current Undo segment status:
 
 Select segment_name, tablespace_name, status from dba_rollback_segs where tablespace_name = (select upper(value) from v$parameter where name='undo_tablespace') order by segment_name;
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/0541343d-cd77-4f30-95df-b2cf68af3c08" />
 
 # Transaction and Rollback practical lab:
 
@@ -160,10 +161,13 @@ Show parameter undo_retention;
 
 Select tablespace_name, retention from dba_tablespaces where contents = 'UNDO'; 
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/6a7130ee-329d-4f29-81af-2dcdb57d1fec" />
 
 ## Tuned retention trend:
 
 Select begin_time, end_time, tuned_undoretention, maxquerylen, undoblks, txncount , ssolderrcnt, nospaceerrcnt from v$undostat where begin_time >= sysdate-1 order by begin_time;
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/659bb5dc-51e6-4d1b-9d89-c2f03ba573aa" />
 
 ## Retention Garuntee:
 
@@ -173,9 +177,13 @@ Select tablespace_name, retention from dba_tablespaces where tablespace_name = '
 
 Alter tablespace undotbs1 retention noguarantee;
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/b1296916-99ec-46b9-9a24-c337cced679a" />
+
 ## Expired vs unexpired spaces:
 
 Select status, round(sum(bytes)/1024/1024/1024, 2) as size_gb from dba_undo_extents where tablespace_name = 'UNDOTBS1' group by status order by status;
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3734e802-75b7-47e2-aaec-79861f4fee44" />
 
 # ORA-01555: Snapshot too old
 
