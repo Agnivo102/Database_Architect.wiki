@@ -168,19 +168,19 @@ insert into undo_lab select level, 'original'||level, level * 100 from dual conn
 
 ### Step 2: Start a transaction and don't commit. 
 
-<img width="839" height="78" alt="image" src="https://github.com/user-attachments/assets/5d022ea6-3533-496b-aae7-4e1b26a42699" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/5d022ea6-3533-496b-aae7-4e1b26a42699" />
 
 ### Step 3: Find active transaction.
 
 select s.sid, s.serial#, s.username, s.status, s.sql_id, t.start_time, t.used_ublk, t.used_urec, t.log_io, t.phy_io from v$transaction t inner join v$session s on s.taddr = t.addr order by t.used_ublk desc;
 
-<img width="1907" height="111" alt="image" src="https://github.com/user-attachments/assets/019dbc31-afc6-4e47-bfb5-177feab6e828" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/019dbc31-afc6-4e47-bfb5-177feab6e828" />
 
 ### Step 4: Roll Back.
 
 select count(*) from undo_lab where value like 'UPDATED%';
 
-<img width="1901" height="257" alt="image" src="https://github.com/user-attachments/assets/896ec0c2-da38-4f69-bcb9-d44e7ee6fe38" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/896ec0c2-da38-4f69-bcb9-d44e7ee6fe38" />
 
 ### Expected result: Zero rows remain with updated values.
 
