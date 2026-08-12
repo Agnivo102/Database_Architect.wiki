@@ -77,5 +77,31 @@ Runtime statistics for rollback/undo segments.
 
 ### v$rollname:
 
-Maps rollback segment numbers to names
+Maps rollback segment numbers to names.
+
+### dba_undo_extents:
+
+Undo extent status, active, unexpired, expired
+
+### dba_rollback_segs:
+
+Undo segement name, status and tablespace.
+
+### dba_tablespaces:
+
+Undo tablespace status and retention mode.
+
+### dba_data_files:
+
+Undo datafile size, autoextend and maximum size. 
+
+### undo_tablespace:
+
+Active undo tablespace parameter. 
+
+
+
+# Baseline Health check:
+
+
  
