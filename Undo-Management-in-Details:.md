@@ -301,3 +301,14 @@ Select begin_time, end_time, undoblks, txncount, maxquerylen, tuned_undoretentio
 
 Select u.begin_time, u.end_time, round(u.undoblks * to_number(p.value)/1024/1024, 2) as undo_mb from v$undostat u, v$parameter p where p.name = 'db_block_size' and begin_time >= sysdate-1 order by begin_time;
 
+
+## Estimate Required Undo size:
+
+General sizing method:
+
+Required Undo = Peak undo blocks per second * Required retention seconds * Database block size
+
+Example query:
+
+
+
