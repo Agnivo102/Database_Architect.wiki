@@ -129,3 +129,15 @@ select tablespace_name, file_id, file_name, bytes/1024/1024 as size_md, autoexte
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/c9413ed8-6333-491e-bb7d-ab03a49ac2d9" />
 
+## Undo extent status:
+
+Select status, count(*) as extent_count, round(sum(bytes)/1024/1024, 2) as size_mb from dba_undo_extents where tablespace_name = (select upper(value) from v$parameter where name = 'undo_tablespace') group by status order by status;
+
+
+## v$undostat summary:
+
+Select begin_time, end_time, undoblks, txncount, maxquerylen, maxqueryid, tuned_undoretention, ssolderrcnt, nospaceerrcnt, unxpstealcnt, uxpstealcnt from v$undostat order by begin_time desc fetch first 24 rows only;
+
+
+
+
