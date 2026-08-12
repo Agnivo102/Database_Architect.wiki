@@ -267,10 +267,12 @@ exit
 
 ## Simulate this error in lap:
 
-### Step 2: A small undo tablespace.
+### Step 1: Create a small undo tablespace.
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/68c224b5-6db5-4b9b-b824-5245cdee964f" />
 
-### Step 3: Then tried to do some big transcation with no commit with an undotbs datafile of 5 MB. 
+### Step 2: Then tried to do some big transcation with no commit with an undotbs datafile of 5 MB. 
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ec4d72d6-c156-4529-b969-e4213ab34a1c" />
+
+
