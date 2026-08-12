@@ -235,3 +235,42 @@ Undo retention too low for the query duration.
 Frequent commits inside batch loops causing block cleanouts or reuse patterns. 
 
 Retention is not garunteed and space pressure forces reuse. 
+
+## Identify ORA-01555 history:
+
+Select begin_time, end_time, undoblks, txncount, maxquerylen, maxqueryid, tuned_undoretention, ssolderrcnt, nospaceerrcnt, unxpstealcnt, unxpstealcnt, expstealcnt from v$undostat where ssolderrcnt > 0 order by begin_time desc;
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/c45e0b8f-afb6-4682-94a1-df5510735aa5" />
+
+### Find the longest query recorded:
+
+Select begin_time, end_time, maxquerylen, tuned_undoretention from v$undostat order by maxquerylen desc;
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/fe69b34e-0e58-4aa1-b860-a4c57321f260" />
+
+### Retrieve sql text:
+
+select sql_id, sql_fulltext from v$sql where sql_id='&MAXQUERYID';
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ff74cc63-f0b4-4bd0-825a-93f0a66cd2e4" />
+
+
+### Alert Log search:
+
+adrci
+show homes
+set home diag/rdbms/prod/prod
+show alert -p "message_text like '%ORA-01555%'" -term
+exit
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/4493cd79-24fd-416c-954f-34d2f849f405" />
+
+## Simulate this error in lap:
+
+### Step 2: A small undo tablespace.
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/68c224b5-6db5-4b9b-b824-5245cdee964f" />
+
+### Step 3: Then tried to do some big transcation with no commit with an undotbs datafile of 5 MB. 
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ec4d72d6-c156-4529-b969-e4213ab34a1c" />
