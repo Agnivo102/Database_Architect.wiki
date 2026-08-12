@@ -312,4 +312,10 @@ Example query:
 
 With u as (
 Select Max(undoblks/600) as peak_undo_blocks_per_sec
-From v$undo
+From v$undostat where begin_time >= sysdate-7), 
+p as (
+Select to_number(value) as block_size from v$parameter where name='db_block_size')
+Select round(
+u.peak_undo_blocks_per_sec * &required_retention_seconds * p.block_size/1024/1024/1024, 2) as estimated_undo_gb u cross join p;
+
+**Please explain this query?**
