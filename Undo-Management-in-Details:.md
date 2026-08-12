@@ -164,4 +164,10 @@ undoblks, txncount , ssolderrcnt, nospaceerrcnt from v$undostat where begin_time
 
 ## Retention Garuntee:
 
+Alter tablespace undotbs1 retention guarantee;
+
+Select tablespace_name, retention from dba_tablespaces where tablespace_name = 'UNDOTBS1'; 
+
+Alter tablespace undotbs1 retention noguarantee;
+
 
