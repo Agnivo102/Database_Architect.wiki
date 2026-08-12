@@ -170,4 +170,7 @@ Select tablespace_name, retention from dba_tablespaces where tablespace_name = '
 
 Alter tablespace undotbs1 retention noguarantee;
 
+## Expired vs unexpired spaces:
+
+Select status, round(sum(bytes)/1024/1024/1024, 2) as size_gb from dba_undo_extents where tablespace_name = 'UNDOTBS1' group by status order by status;
 
