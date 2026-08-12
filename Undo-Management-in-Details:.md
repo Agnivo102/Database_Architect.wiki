@@ -318,4 +318,18 @@ Select to_number(value) as block_size from v$parameter where name='db_block_size
 Select round(
 u.peak_undo_blocks_per_sec * &required_retention_seconds * p.block_size/1024/1024/1024, 2) as estimated_undo_gb u cross join p;
 
-**Please explain this query?**
+**Please explain this query ?**
+
+## Compare maximum query length to retention:
+
+Select max(maxquerylen) as maximum_query_seconds, max(tuned_undoretention) as maximum_undo_retention from v$undostat where begin_time >= sysdate-7;
+
+# Create and switch undo tablespace lab:
+
+
+
+# Active transaction monitoring:
+
+## Top undo consumers:
+
+select s.sid, s.serial#, s.username, s.program, s.module, s.sql_id, t.start_time, t.used_ublk, t.used_urec, round(t.used_ublk * p.value/1024/1024, 2) as undo_mb from v$transaction t inner join v$session s on s.taddr = t.addr cross join
