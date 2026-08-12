@@ -299,4 +299,5 @@ Select begin_time, end_time, undoblks, txncount, maxquerylen, tuned_undoretentio
 
 ## Calculate Approximate Undo MB per 10 minutes:
 
-Select begin_time, end_time, round
+Select u.begin_time, u.end_time, round(u.undoblks * to_number(p.value)/1024/1024, 2) as undo_mb from v$undostat u, v$parameter p where p.name = 'db_block_size' and begin_time >= sysdate-1 order by begin_time;
+
