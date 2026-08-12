@@ -139,5 +139,12 @@ Select status, count(*) as extent_count, round(sum(bytes)/1024/1024, 2) as size_
 Select begin_time, end_time, undoblks, txncount, maxquerylen, maxqueryid, tuned_undoretention, ssolderrcnt, nospaceerrcnt, unxpstealcnt, uxpstealcnt from v$undostat order by begin_time desc fetch first 24 rows only;
 
 
+## Current Undo segment status:
+
+Select segment_name, tablespace_name, status from dba_rollback_segs where tablespace_name = (select upper(value) from v$parameter where name='undo_tablespace') order by segment_name;
+
+
+# Transaction and Rollback practical lab:
+
 
 
