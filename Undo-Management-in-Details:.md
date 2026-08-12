@@ -119,5 +119,9 @@ Auto or Manual; modern systems use Auto.
 
 select tablespace_name, status, contents, retention, bigfile, extent_management, segment_space_management from dba_tablespaces where contents='UNDO';
 
-<img width="1401" height="124" alt="image" src="https://github.com/user-attachments/assets/426e1e1a-5302-4b81-b53e-2d84a1b44bd3" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/426e1e1a-5302-4b81-b53e-2d84a1b44bd3" />
+
+select tablespace_name, file_id, file_name, bytes/1024/1024 as size_md, autoextensible, maxbytes/1024/1024 as maxsize_mb, status, online_status from dba_data_files where tablespace_name=(select upper(value) from v$parameter where name='undo_tablespace') order by file_id;
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/c9413ed8-6333-491e-bb7d-ab03a49ac2d9" />
 
