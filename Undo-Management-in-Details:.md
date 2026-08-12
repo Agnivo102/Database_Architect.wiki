@@ -310,5 +310,6 @@ Required Undo = Peak undo blocks per second * Required retention seconds * Datab
 
 Example query:
 
-
-
+With u as (
+Select Max(undoblks/600) as peak_undo_blocks_per_sec
+From v$undo
