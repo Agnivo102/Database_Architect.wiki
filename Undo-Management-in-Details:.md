@@ -63,5 +63,11 @@ Prevets reuse of enexpired undo extent, and don't let those data be deleted to g
 
 # Associated Views and Parameter:
 
+### v$undostat: 
 
+10 minute undo workload statistics, retention, errors and query duration. 
+
+### v$transaction:
+
+Active transaction
  
