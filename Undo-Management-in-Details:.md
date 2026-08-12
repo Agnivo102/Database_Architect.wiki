@@ -99,9 +99,25 @@ Undo datafile size, autoextend and maximum size.
 
 Active undo tablespace parameter. 
 
+### undo_retention:
 
+Retention target in seconds.
+
+### undo_management:
+
+Auto or Manual; modern systems use Auto.
 
 # Baseline Health check:
 
+**show parameter undo_management;**
 
- 
+**show parameter undo_tablespace;**
+
+**show parameter undo_retention;**
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/af0f0a12-db51-4560-a37f-4624da692163" />
+
+select tablespace_name, status, contents, retention, bigfile, extent_management, segment_space_management from dba_tablespaces where contents='UNDO';
+
+<img width="1401" height="124" alt="image" src="https://github.com/user-attachments/assets/426e1e1a-5302-4b81-b53e-2d84a1b44bd3" />
+
