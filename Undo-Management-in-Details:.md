@@ -275,4 +275,28 @@ exit
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ec4d72d6-c156-4529-b969-e4213ab34a1c" />
 
+## Corrective Action:
 
+Increase undo tablespoon size. 
+
+Increase undo retention based on maximum query duration. **(?)**
+
+Enable autoextend with a required maxsize. 
+
+Tune the long running query.  **(?)**
+
+Reduce unnecessary commit frequency in batch jobs. 
+
+Schedule reporting away from heavy DML window. 
+
+Use retention guarantee only when justified and sized appropriately. 
+
+# Undo sizing:
+
+## Undo generation rate:
+
+Select begin_time, end_time, undoblks, txncount, maxquerylen, tuned_undoretention from v$undostat where begin_time >= sysdate-1 order by begin_time;
+
+## Calculate Approximate Undo MB per 10 minutes:
+
+Select begin_time, end_time, round
