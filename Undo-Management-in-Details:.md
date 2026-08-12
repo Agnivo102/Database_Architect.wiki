@@ -174,3 +174,5 @@ Alter tablespace undotbs1 retention noguarantee;
 
 Select status, round(sum(bytes)/1024/1024/1024, 2) as size_gb from dba_undo_extents where tablespace_name = 'UNDOTBS1' group by status order by status;
 
+# ORA-01555:
+
