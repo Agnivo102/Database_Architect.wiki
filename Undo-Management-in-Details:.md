@@ -133,10 +133,14 @@ select tablespace_name, file_id, file_name, bytes/1024/1024 as size_md, autoexte
 
 Select status, count(*) as extent_count, round(sum(bytes)/1024/1024, 2) as size_mb from dba_undo_extents where tablespace_name = (select upper(value) from v$parameter where name = 'undo_tablespace') group by status order by status;
 
+<img width="1905" height="166" alt="image" src="https://github.com/user-attachments/assets/bd744f5d-f523-453a-bfb1-cbdbcb934f22" />
 
 ## v$undostat summary:
 
-Select begin_time, end_time, undoblks, txncount, maxquerylen, maxqueryid, tuned_undoretention, ssolderrcnt, nospaceerrcnt, unxpstealcnt, uxpstealcnt from v$undostat order by begin_time desc fetch first 24 rows only;
+Select begin_time, end_time, undoblks, txncount, maxquerylen, maxqueryid, tuned_undoretention, ssolderrcnt, nospaceerrcnt, unxpstealcnt, expstealcnt from v$undostat order by begin_time desc fetch first 24 rows only; 
+**(?)**
+
+<img width="1904" height="436" alt="image" src="https://github.com/user-attachments/assets/92b160fe-a184-4da8-81e5-b1ad5880c1b3" />
 
 
 ## Current Undo segment status:
@@ -159,8 +163,7 @@ Select tablespace_name, retention from dba_tablespaces where contents = 'UNDO';
 
 ## Tuned retention trend:
 
-Select begin_time, end_time, tuned_undoretention, maxquerylen,
-undoblks, txncount , ssolderrcnt, nospaceerrcnt from v$undostat where begin_time >= sysdate-1 order by begin_time;
+Select begin_time, end_time, tuned_undoretention, maxquerylen, undoblks, txncount , ssolderrcnt, nospaceerrcnt from v$undostat where begin_time >= sysdate-1 order by begin_time;
 
 ## Retention Garuntee:
 
