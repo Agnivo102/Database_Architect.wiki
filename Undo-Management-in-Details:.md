@@ -148,3 +148,20 @@ Select segment_name, tablespace_name, status from dba_rollback_segs where tables
 
 
 
+# Undo retention and tuned retention:
+
+## Check retention settings:
+
+Show parameter undo_retention;
+
+Select tablespace_name, retention from dba_tablespaces where contents = 'UNDO'; 
+
+
+## Tuned retention trend:
+
+Select begin_time, end_time, tuned_undoretention, maxquerylen,
+undoblks, txncount , ssolderrcnt, nospaceerrcnt from v$undostat where begin_time >= sysdate-1 order by begin_time;
+
+## Retention Garuntee:
+
+
