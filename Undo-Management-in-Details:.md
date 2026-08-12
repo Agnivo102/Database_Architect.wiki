@@ -69,5 +69,13 @@ Prevets reuse of enexpired undo extent, and don't let those data be deleted to g
 
 ### v$transaction:
 
-Active transaction
+Active transaction, undo blocks, undo records, start time.
+
+### v$rollstat:
+
+Runtime statistics for rollback/undo segments. 
+
+### v$rollname:
+
+Maps rollback segment numbers to names
  
