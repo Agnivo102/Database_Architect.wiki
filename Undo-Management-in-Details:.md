@@ -297,10 +297,13 @@ Use retention guarantee only when justified and sized appropriately.
 
 Select begin_time, end_time, undoblks, txncount, maxquerylen, tuned_undoretention from v$undostat where begin_time >= sysdate-1 order by begin_time;
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/112cacc2-821c-4d17-96f1-769e8468cb81" />
+
 ## Calculate Approximate Undo MB per 10 minutes:
 
 Select u.begin_time, u.end_time, round(u.undoblks * to_number(p.value)/1024/1024, 2) as undo_mb from v$undostat u, v$parameter p where p.name = 'db_block_size' and begin_time >= sysdate-1 order by begin_time;
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/963ebce0-2419-449a-a913-2979c9325ed9" />
 
 ## Estimate Required Undo size:
 
@@ -316,13 +319,22 @@ From v$undostat where begin_time >= sysdate-7),
 p as (
 Select to_number(value) as block_size from v$parameter where name='db_block_size')
 Select round(
-u.peak_undo_blocks_per_sec * &required_retention_seconds * p.block_size/1024/1024/1024, 2) as estimated_undo_gb u cross join p;
+u.peak_undo_blocks_per_sec * &required_retention_seconds * p.block_size/1024/1024/1024, 2) as estimated_undo_gb from u cross join p;
 
-**Please explain this query ?**
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/7c1c9afa-f415-43d6-95d4-890945cc2788" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/174cedf5-d06a-40f9-8239-f9439b6ac3c4" />
+
+**Please explain this query and this output ?**
 
 ## Compare maximum query length to retention:
 
 Select max(maxquerylen) as maximum_query_seconds, max(tuned_undoretention) as maximum_undo_retention from v$undostat where begin_time >= sysdate-7;
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/30858d03-3f2a-4626-a70b-86394829bc52" />
+
 
 # Create and switch undo tablespace lab:
 
@@ -334,15 +346,41 @@ Select max(maxquerylen) as maximum_query_seconds, max(tuned_undoretention) as ma
 
 select s.sid, s.serial#, s.username, s.program, s.module, s.sql_id, t.start_time, t.used_ublk, t.used_urec, round(t.used_ublk * p.value/1024/1024, 2) as undo_mb from v$transaction t inner join v$session s on s.taddr = t.addr cross join ( select to_number(value) value from v$parameter where name = 'db_block_size') p order by t.used_ublk desc;
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/1c5e441d-64c0-4ff4-960f-8c8d836365f1" />
+
+***
+With an active transaction:
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/b661bca8-ba54-4770-b907-f460f071b8b7" />
+
 
 ## Transaction Age:
 
 select s.sid, s.serial#, s.username, round((sysdate-to_date(t.start_time, 'MM/DD/YY HH24:MI:SS'))*24*60,2) as age_minutes, t.used_ublk, t.used_urec from v$transaction t inner join v$session s on s.taddr = t.addr order by age_minutes desc;
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/49d94e87-3628-4d5b-8e0e-3137bb8a734f" />
+
+***
+
+with an active transaction:
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/1023b43a-2ecf-48ad-8550-76d0ae51fc11" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/0bee38e5-3af9-4e38-90d4-3dfe14072a91" />
+
 
 ## Session sql:
 
-Select s.sid, s.serial#, s.sql_id, q.sql_text from v$session s left outer join v$sql on q.sql_id = s.sql_id where s.taddr is not null;
+Select s.sid, s.serial#, s.sql_id, q.sql_text from v$session s left outer join v$sql q on q.sql_id = s.sql_id where s.taddr is not null; 
+**(?)**
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/beab4b56-2cc4-48e9-a043-7a2a09e5b983" />
 
 # Flashback and undo dependency:
 
@@ -352,9 +390,13 @@ Flashback is as its sounds, a Flashback or any image of what it was before. Ther
 
 Select * from undo_lab as of timestamp (systimestamp - interval '5' minute) where id = 100;
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e85b989b-211a-4618-b98f-d035aa945770" />
+
 ## Versions query:
 
-Select versions_starttime, versions_endtime, versions_operation, id, value, amount from undo_lab versions between timestamp (systimestamp - interval '30' minute) and systimestamp where id=100;
+Select versions_starttime, versions_endtime, versions_operation, id, value, amount from undo_lab versions between timestamp (systimestamp - interval '8' minute) and systimestamp where id=100;
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/9ae9655c-6f1a-47bc-9445-942842ba4dfd" />
 
 ## Limitation:
 
@@ -365,7 +407,6 @@ Flashback depends on undo tablespace storage being available and is not a replac
 ## Before change;
 
 * Check database name, role **(?)**, host **(?)**, instance **(?)** and active undo tablespace.
-
 
 * Review undostat for at least 7 days including peak load. 
 
@@ -385,22 +426,41 @@ t and rollback plan.
 
 Select name, open_mode, database_role from v$database;
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/7b972bf4-c15c-4002-8bfa-bdf1c4b962e9" />
+
 show parameter undo_management;
 Show parameter undo_tablespace;
 show parameter undo_retention;
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/5175b7d8-3e14-46cf-90bd-fc4e24dd946f" />
+
 Select tablespace_name, status, retention from dba_tablespaces where contents = 'UNDO';
 
-Select file_name, size/1024/1024 as size_mb from dba_data_files where tablespace_name = (select upper(value) from v$parameter where name = 'undo_tablespace');
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3fdc6372-4533-4b59-88ba-1b5ed512eab3" />
+
+Select file_name, bytes/1024/1024 as size_mb, autoextensible, maxbytes/1024/1024 as max_mb from dba_data_files where tablespace_name = (select upper(value) from v$parameter where name = 'undo_tablespace');
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8c3bf17a-7752-4f80-9c42-382c12ca1a8d" />
 
 Select count(*) as active_transactions from v$transaction;
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3ea400bc-fd46-4f51-90c7-aabd761481ed" />
 
 ## Post change validation:
 
 Show parameter undo_tablespace;
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e33ff9d3-9993-488f-bf0a-02682cebcc76" />
+
 Select tablespace_name, status, retention from dba_tablespaces where contents = 'UNDO';
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/31ff00d9-fe46-41ad-8ef9-5f2509397be6" />
 
 Select segment_name, tablespace_name, status from dba_rollback_segs order by tablespace_name, segment_name;
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/255052e9-7508-4518-a8a6-55935f6da267" />
+
 Select begin_time, tuned_undoretention, ssolderrcnt, nospaceerrcnt from v$undostat order by begin_time desc fetch first 12 rows only;
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/06d1d230-ae52-48fc-83bd-025d621615d4" />
+
