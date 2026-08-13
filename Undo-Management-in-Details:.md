@@ -63,7 +63,7 @@ Prevets reuse of enexpired undo extent, and don't let those data be deleted to g
 
 # Associated Views and Parameter:
 
-### v$undostat: 
+### v$undostat:  (?) Please explain this strange view and its columns. 
 
 10 minute undo workload statistics, retention, errors and query duration. 
 
@@ -334,6 +334,65 @@ Select max(maxquerylen) as maximum_query_seconds, max(tuned_undoretention) as ma
 
 select s.sid, s.serial#, s.username, s.program, s.module, s.sql_id, t.start_time, t.used_ublk, t.used_urec, round(t.used_ublk * p.value/1024/1024, 2) as undo_mb from v$transaction t inner join v$session s on s.taddr = t.addr cross join ( select to_number(value) value from v$parameter where name = 'db_block_size') p order by t.used_ublk desc;
 
+
 ## Transaction Age:
 
 select s.sid, s.serial#, s.username, round((sysdate-to_date(t.start_time, 'MM/DD/YY HH24:MI:SS'))*24*60,2) as age_minutes, t.used_ublk, t.used_urec from v$transaction t inner join v$session s on s.taddr = t.addr order by age_minutes desc;
+
+
+## Session sql:
+
+Select s.sid, s.serial#, s.sql_id, q.sql_text from v$session s left outer join v$sql on q.sql_id = s.sql_id where s.taddr is not null;
+
+# Flashback and undo dependency:
+
+Flashback is as its sounds, a Flashback or any image of what it was before. There is a way to display the previous data of a table which has been changed provided that data is still in undo records. For that it needs to be inside the retention period. But still it can be deleted before the retention period ends due to not having retention guarantee and space constraints in undo tablespace. 
+
+## Flashback query:
+
+Select * from undo_lab as of timestamp (systimestamp - interval '5' minute) where id = 100;
+
+## Versions query:
+
+Select versions_starttime, versions_endtime, versions_operation, id, value, amount from undo_lab versions between timestamp (systimestamp - interval '30' minute) and systimestamp where id=100;
+
+## Limitation:
+
+Flashback depends on undo tablespace storage being available and is not a replacement of physical and logical backup or Flashback database. **(?) Maybe a database specially for holding flashback information. Need more details**
+
+# Production safe undo checklist:
+
+## Before change;
+
+* Check database name, role **(?)**, host **(?)**, instance **(?)** and active undo tablespace.
+
+
+* Review undostat for at least 7 days including peak load. 
+
+* Check maximum query duration, tuned_retention, ORA-01555 count and no space error. 
+
+* Check active transaction and active undo consumers. 
+
+* Check filesystem/ Automatic storage management (ASM) and autoextend limits. 
+
+* Confirm backup, data gaurd impac
+
+t and rollback plan. 
+
+* Do not drop old undo until now transaction references it. 
+
+## Pre change scripts:
+
+Select name, open_mode, database_role from v$database;
+
+show parameter undo_management;
+Show parameter undo_tablespace;
+show parameter undo_retention;
+
+Select tablespace_name, status, retention from dba_tablespaces where contents = 'UNDO';
+
+Select file_name, size/1024/1024 as size_mb from dba_data_files where tablespace_name = (select upper(value) from v$parameter where name = 'undo_tablespace');
+
+Select count(*) as active_transactions from v$transaction;
+
+
