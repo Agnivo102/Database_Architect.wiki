@@ -275,6 +275,11 @@ exit
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ec4d72d6-c156-4529-b969-e4213ab34a1c" />
 
+Tried with another small undo tablespace datafile of 1 MB with no autoextend, same result. 
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/bec5314b-6b16-4de3-9d5d-3cf13938ba60" />
+
+
 ## Corrective Action:
 
 Increase undo tablespoon size. 
@@ -338,7 +343,54 @@ Select max(maxquerylen) as maximum_query_seconds, max(tuned_undoretention) as ma
 
 # Create and switch undo tablespace lab:
 
+### Step 1: Create a new undo tablespece, start a transaction, don't commit and switch active tablespace;
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/641c1b7a-569a-4e63-9ba0-3e43e9970633" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e5394894-1b27-48c0-8827-9f437cf00dae" />
+
+### Step 2: Validate:
+
+show parameter undo_tablespace;
+select tablespace_name, status, contents, retention from dba_tablespaces where contents = 'UNDO';
+select segment_name, tablespace_name, status from dba_rollback_segs where tablespace_name in ('UNDOTBS4', 'UNDOTBS5') order by tablespace_name, segment_name;
+
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8d0facc0-ff89-444f-a90c-428ccccb206a" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/486ce160-bcc4-42f5-b32a-a5e597108c45" />
+
+***
+
+Do with previous and new one. 
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/9ea700ee-d015-4d1a-8388-c6b7eddaa94d" />
+
+### Step 4: Check transaction using old undo. 
+
+select s.sid, s.serial#, s.username, r.name as rollback_segment, t.start_time, t.used_ublk, t.used_urec from v$transaction t inner join v$session s on s.taddr = t.addr inner join v$rollname r on r.usn=t.xidusn order by t.used_ublk desc;
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/9f31d41f-c500-4038-99c2-48bf80978f56" />
+
+### Step 5: Drop old undo only after it is safe. 
+
+select segment_name, status from dba_rollback_segs where tablespace_name = 'UNDOTBS4' order by segment_name;
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/6a22bb76-37a2-484e-a8a9-69e4f85855d5" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/04df221c-43ae-4058-b08a-e634fe9bdf6d" />
 
 # Active transaction monitoring:
 
@@ -450,17 +502,31 @@ Select count(*) as active_transactions from v$transaction;
 
 Show parameter undo_tablespace;
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e33ff9d3-9993-488f-bf0a-02682cebcc76" />
+
+***
 
 Select tablespace_name, status, retention from dba_tablespaces where contents = 'UNDO';
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/31ff00d9-fe46-41ad-8ef9-5f2509397be6" />
+
+***
 
 Select segment_name, tablespace_name, status from dba_rollback_segs order by tablespace_name, segment_name;
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/255052e9-7508-4518-a8a6-55935f6da267" />
 
+***
+
 Select begin_time, tuned_undoretention, ssolderrcnt, nospaceerrcnt from v$undostat order by begin_time desc fetch first 12 rows only;
+
+***
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/06d1d230-ae52-48fc-83bd-025d621615d4" />
 
