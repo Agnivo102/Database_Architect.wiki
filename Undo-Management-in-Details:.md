@@ -506,6 +506,7 @@ Show parameter undo_tablespace;
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e33ff9d3-9993-488f-bf0a-02682cebcc76" />
 
+
 ***
 
 Select tablespace_name, status, retention from dba_tablespaces where contents = 'UNDO';
