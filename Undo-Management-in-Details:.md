@@ -395,4 +395,12 @@ Select file_name, size/1024/1024 as size_mb from dba_data_files where tablespace
 
 Select count(*) as active_transactions from v$transaction;
 
+## Post change validation:
 
+Show parameter undo_tablespace;
+
+Select tablespace_name, status, retention from dba_tablespaces where contents = 'UNDO';
+
+Select segment_name, tablespace_name, status from dba_rollback_segs order by tablespace_name, segment_name;
+
+Select begin_time, tuned_undoretention, ssolderrcnt, nospaceerrcnt from v$undostat order by begin_time desc fetch first 12 rows only;
