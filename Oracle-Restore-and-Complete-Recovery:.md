@@ -112,4 +112,18 @@
 
 Restore: Copies a file from backup to a usable location. Returns a physical file but it maybe older than the current state of the database. 
 
-Recover: Applies incremental backup, archived redo and online redo
+Recover: Applies incremental backup, archived redo and online redo. Advances restored file to a consistent/current SCN. 
+
+Complete recovery: Applies all required redo up to the latest available point. Normally opens without RESETLOGS. 
+
+Incomplete recovery: Stops at a time, SCN, sequence, or restored point. Required OPEN RESETLOGS. 
+
+Media recovery: Recovery from lost/corrupt physical database files. Uses backup plus redo. 
+
+Instance recovery: Automatic recovery after abnormal shutdown. Uses online redo, no restore required. 
+
+Crash recovery: Another term for automatic instance recovery. SMON/foreground procecces recover instance state. 
+
+Datafile checkpoint: SCN recorded in datafile header. Must be advanced to match database consistency requirements. 
+
+
