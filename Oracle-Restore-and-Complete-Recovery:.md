@@ -108,3 +108,8 @@
 
 </pre>
 
+# Core Recovery Concepts:
+
+Restore: Copies a file from backup to a usable location. Returns a physical file but it maybe older than the current state of the database. 
+
+Recover: Applies incremental backup, archived redo and online redo
