@@ -135,6 +135,10 @@ Create user c##john identified by oracle container=all;
  
 See c##din is present in marketing, pdb both. 
 
+Also the user present in the CDB too. 
+
+<img width="879" height="246" alt="image" src="https://github.com/user-attachments/assets/ff92b6b8-d0de-4bdb-8582-a866b299c6da" />
+
 Also we can’t open or close a pdb from another pdb. 
  
  
