@@ -100,7 +100,7 @@ First we closed, it, then open in restricted mode, the change the name
 <img width="940" height="355" alt="image" src="https://github.com/user-attachments/assets/0817f113-2a81-4f1a-adbd-9494f1e6441d" />
 
  
-<img width="940" height="150" alt="image" src="https://github.com/user-attachments/assets/c4b2bfc5-5ed0-464f-909e-c35a04c574c8" /
+<img width="940" height="150" alt="image" src="https://github.com/user-attachments/assets/c4b2bfc5-5ed0-464f-909e-c35a04c574c8" />
 
 
 <img width="940" height="365" alt="image" src="https://github.com/user-attachments/assets/f4ad6440-7d94-40fa-a800-4b3bd994dfcd" />
