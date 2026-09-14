@@ -1,16 +1,16 @@
-Show the existing pdbs in the cdb
+# Show the existing pdbs in the cdb
 
  
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/a90cdd8c-366c-4115-a460-ba395043b815" />
 
 
-Open a pdb:
+# Open a pdb:
 
  
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/5f415d70-b6fb-4774-881a-16f7629c6683" />
 
 
-To see the cdb name:
+# To see the cdb name:
  
  
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/0a4ebf8b-7cea-4f11-b9a8-60e7ab3cf851" />
@@ -21,55 +21,57 @@ To see the cdb name:
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/0d5e0c8f-afaa-41e9-9f69-8c65305185c0" />
 
  
-The data files of the CDB and PDB:
+# The data files of the CDB and PDB:
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/5541cefc-21fb-4487-8721-ecf541ed4054" />
 
  
-See pdb, the pluggable database we created at first is a directory here along with the pdbseed which is the template pluggable database. 
+# See pdb, the pluggable database we created at first is a directory here along with the pdbseed which is the template pluggable database. 
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/5438f871-e2a1-4311-af1e-7a0ab0f9bfd7" />
 
  
-See this is the data files of the non-template pluggable database which we just created and the template pluggable database. 
+# See this is the data files of the non-template pluggable database which we just created and the template pluggable database. 
 To login to pdb.
  
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/56c98f12-a6a8-459c-91bf-2fd9ff7f3535" />
 
-From inside a pluggable database we can only see the current pdb name not the others.
+# From inside a pluggable database we can only see the current pdb name not the others.
  
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/6be901ab-453c-4b6a-a38f-1cc035369200" />
 
-Return to the cdb
+# Return to the cdb
  
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/682ae63c-975f-4a69-bd4d-97a878f69f5d" />
 
 Se we can now see the other one. 
 
-Create a new pdb:
+# Create a new pdb:
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/41823da7-03e5-468f-b4fb-e3343a281c2b" />
 
  
-File name convert and the ‘/u01/app/oracle/oradata/SUPER/pdbseed/’, ‘/u01/app/oracle/oradata/SUPER/marketing/’)
-Is because the system needs to use a template to make the datafiles for the new pluggable database, and pdbseed is that template which is used to create the new pluggable database. See the new pdb is created. 
+**File name convert and the ‘/u01/app/oracle/oradata/SUPER/pdbseed/’, ‘/u01/app/oracle/oradata/SUPER/marketing/’)**
+**Is because the system needs to use a template to make the datafiles for the new pluggable database, and pdbseed is that template which is used to create the new pluggable database. See the new pdb is created.**
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e9492439-6c41-460a-9c28-e1926f29a2d2" />
 
  
-Close a pdb:
+# Close a pdb:
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ec647391-93d0-4acb-bc8d-e5dd9fd753de" />
 
  
-To open all pdb at once:
+# To open all pdb at once:
+
 Alter pluggable database all open; 
 If specify the name the that specific pdb will open. 
  
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/29f3bf40-7c04-4961-8fa1-6ea3c86a2b2b" />
 
 
-To close all of them at once. 
+# To close all of them at once. 
  
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/2ef199ad-2a47-403e-8ed3-0427663e1573" />
 
@@ -106,7 +108,8 @@ First we closed, it, then open in restricted mode, the change the name
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f4ad6440-7d94-40fa-a800-4b3bd994dfcd" />
 
 
-To unplug a pluggable database:
+# To unplug a pluggable database:
+
 Alter pluggable database sales unplug into ‘/u01/sales.xml’;
  
 We can’t unplug a pluggable database if its open.
@@ -124,7 +127,8 @@ With the show pdbs we can still see the sl pdb which we just unplugged, but if w
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3580211c-f39d-49a2-9fc5-54ac0e87d356" />
 
-Common user:
+# Common user:
+
 An user who will exist in all the pdbs and will be able to login to all the pdbs. 
 Create user c##john identified by oracle container=all;
 
@@ -146,7 +150,7 @@ Also we can’t open or close a pdb from another pdb.
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/35adfb11-5fbe-42ea-9ffe-bf4d8a5219e5" />
 
 
-To create an user specific to a pdb;
+# To create an user specific to a pdb;
  
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/4bb0b363-aad6-4948-9262-052573aebe96" />
 
@@ -158,7 +162,8 @@ That user is also not present in the CDB. It is only for the marketing pdb speci
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/7e4685b5-0bce-4708-80be-ed81f0eb6ea3" />
 
 
-To drop a pluggable database:
+# To drop a pluggable database:
+
 Drop pluggable database marketing;
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ece4d915-b3a6-4938-855f-28d08f0d72b4" />
