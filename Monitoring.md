@@ -4,7 +4,7 @@ In production database we login through SSH by putty or other things, we dont ge
 
 In production servers there is a thing called bash profile, basically its file containing in the home directry of the user which will set the oracle encironment which we do (from . oraenv) by itself. There are separate bash profile files(containing the paths and directories like using export dir), one file for each database, by running it by ` /filename we can set the environment for each of the database. 
 
-# Monitoring:
+# Archive Log Monitoring:
 
 If the customer asks you  that database is ot running then check 3 things:
 
@@ -55,6 +55,12 @@ delete archivelog until time 'sysdate-4/24';
 
 <img width="851" height="184" alt="image" src="https://github.com/user-attachments/assets/e408f7c3-79b0-4265-9799-3f75880f00c0" />
 
+<img width="1903" height="183" alt="image" src="https://github.com/user-attachments/assets/cb967db5-77de-401d-9e00-7890d0fa4c44" />
+
 In our database we don't have archive log before the last 4 hours so it shpws this. But this command will delete all the previous archive logs which were the logs before 4 hours. Because see we already have the backup for the things before 4 hours anyway so we can do that. 
 
-Now if we can't anymore delete the archive logs like last backup was taken 1 hours ago, then we can't delete
+Now if we can't anymore delete the archive logs, then we have to increase the size:
+
+<img width="1903" height="567" alt="image" src="https://github.com/user-attachments/assets/47655e4b-60ff-43af-8688-95babab23bf8" />
+
+See the space has increased. 
