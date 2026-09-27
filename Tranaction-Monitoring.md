@@ -74,3 +74,4 @@ This tool lets us see the cauurently active transaction details. These are the o
 
 -f denotes full screen. 
 
+<img width="1716" height="637" alt="image" src="https://github.com/user-attachments/assets/26679588-c656-4037-a555-1f6b48a49d4f" />
