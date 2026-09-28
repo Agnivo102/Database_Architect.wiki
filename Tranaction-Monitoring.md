@@ -1,3 +1,44 @@
+# Backup Strategy in the Organization:
+
+It refers to the strategy an organization has for keeping their backup. One thing:
+
+If Database size < 1 TB
+Every Sunday they will trigger a full backup, 
+
+If Database size > 1 TB
+Every Sunday they will trigger a level 0 backup, 
+
+Incremental Level 0 backups will always look for the last level 0 backup taken, if it founds that backup in ok condition it will take the backup of the changes that happen after that last level 0 backup. If it doesnt found a previous level 0 backup it will take a full backup. Level 0 backup is a type of full backup. 
+
+So in sunday they will take a level 0 backup.
+
+In the week they will they will take 
+
+Mon/Tue/Wed/Thu/Fri/Sat -> Level 1 Differetial/Cumuative Backup. 
+
+Remember the cycle which we learnt a way back:
+
+<img width="828" height="552" alt="image" src="https://github.com/user-attachments/assets/9f32d8a3-bb8f-4005-be8a-4b1ff8f96e22" />
+
+There will be a missing chain incmplete in the chain. Remeber the strategy.
+<pre>
+Sunday -> Level 0
+Monday -> Level 1 Differetial
+Tesuday -> Level 1 Differetial
+Wednesday -> Level 1 Cumulative
+Thursday -> Level 1 Differetial
+Friday -> Level 1 Differetial
+Saturday -> Level 1 Cumulative
+</pre>
+Then again the cycle repeats. This is also a backup strategy. 
+
+Then archive log is also exteremly important. We learnt that we have to delete the archive log to manage FRA space. So we have to take the backup for archive logs.
+
+
+
+### Important:
+
+Remember one thing. 
 Vi:
 
 shift + gg : Go to the top of the file
