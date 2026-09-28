@@ -2,8 +2,11 @@
 
 Disk and Tape
 
-Disk is where the datafiles, control, files, redo logs files, archive log files, backup are stored. Disk is extremely expensive as its Input and Output is faster (Disk is like SSD)
+Disk is where the datafiles, control, files, redo logs files, archive log files, backup are stored. Disk is extremely expensive as its Input and Output is faster (Disk is like SSD). Transactional data is stored in disk.
 
+In tape the historical data like the transaction 2 years ago is stored in there. Tape is much cheeper. 
+
+There is a dedicated team in the industry for this. 
 
 # Backup Strategy in the Organization:
 
@@ -21,7 +24,7 @@ So in sunday they will take a level 0 backup.
 
 In the week they will they will take 
 
-Mon/Tue/Wed/Thu/Fri/Sat -> Level 1 Differetial/Cumuative Backup. 
+Mon/Tue/Wed/Thu/Fri/Sat -> Level 1 Differetial or Cumuative Backup. 
 
 Remember the cycle which we learnt a way back:
 
@@ -41,18 +44,29 @@ Then again the cycle repeats. This is also a backup strategy.
 
 Then archive log is also exteremly important. We learnt that we have to delete the archive log to manage FRA space. So we have to take the backup for archive logs.
 
+Every day every: 4 hours, 6 hours, 8 hours, 12 hours
 
+Archive log backup happens. If the client is very critical and they have the consant need for more space of disks, every 4 hours trigger a archive log backup. If the client is not that critical every 6 hours trigger a archive log backup, If the client very less critical and they have the sufficient amount storage, we can keep archives 12 hours as a retention, every 12 hours trigger a archive log backup. 
 
-### Important:
+Every day every: 4 hours(6 time in a day), 6 hours(4 time in a day), 8 hours(3 time in a day), 12 hours(2 time in a day)
 
-Remember one thing. 
-Vi:
+Archive log bckup gets us more space as the backup size is less than the original files as it is compressed, and we can delete the archive logs itself, we will get more space. 
+
+### Why logical backup only will not be a part of backup's policy:
+
+Logical backup will not be an organizations backup policy. Because logical backup takes the backup of the database in sql format in binary dum file. it doesn't have the ability to do take archive log backup. Archive logs are extreemly important (as imagine at 3 am we took the last backup, the database crashes at 10 am, we have the backup present of the data upto 3 am we can recover from that. But what about the data from 3 am to 10 am. That we get from archve log and archive log backup. So archive log backup is exteremely important). So any organization's backup strategy will always include physical backup. 
+
+Logical backup will be needed in migration activity.  
+
+# Vi editor options:
 
 shift + gg : Go to the top of the file
 
 shift + g : Go to the top of the file
 
 /word: Will search in the vi editor.
+
+# Transaction Monotoring:
 
 SID, Serial# Id sql id:
 
