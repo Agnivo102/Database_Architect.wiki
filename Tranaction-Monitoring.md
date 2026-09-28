@@ -1,3 +1,10 @@
+# Hardware where data is stored in indystry:
+
+Disk and Tape
+
+Disk is where the datafiles, control, files, redo logs files, archive log files, backup are stored. Disk is extremely expensive as its Input and Output is faster (Disk is like SSD)
+
+
 # Backup Strategy in the Organization:
 
 It refers to the strategy an organization has for keeping their backup. One thing:
