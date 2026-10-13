@@ -100,4 +100,8 @@ purge recyclebin;
  
 <img width="252" height="85" alt="image" src="https://github.com/user-attachments/assets/5d87ea4f-37b7-465b-b585-b68c59e2a504" />
 
+### ===== Inside the opatch file there is a readme file, see that properly, everything is written inside all the things we need to do to apply this patch:
+
+<img width="1887" height="1021" alt="image" src="https://github.com/user-attachments/assets/519bf9e8-9334-45b1-a9e0-8fdf4ed1666e" />
+ 
 
