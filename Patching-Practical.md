@@ -43,7 +43,7 @@ Downloaded the OPatch utility tool from My oracle support portal. (p6880880_1900
 ### 4. Unzip the patch
 ### 5. Unzip OPatch utility tool. 
 
-We have done this. 
+We will do it later. 
 
 3: Ownership to respective directories. 
 
@@ -146,8 +146,27 @@ See the OPatch utility has been upgraded to  12.2.0.1.30. Now we can use that to
 
 <img width="1595" height="190" alt="image" src="https://github.com/user-attachments/assets/fbef1693-43eb-4fc8-9b9e-5a467814d3d8" />
 
-According to the readme the next step is to validate the oracle inventory. We will check whether our software s are in sink or not, whether the binary files, all the inventory files are in sink or not. 
+According to the readme the next step is to validate the oracle inventory. We will check whether our software s are in sink or not, whether the binary files, all the inventory files are in sink or not. To validate the inventory of the OPatch utility, whether it is successfully upgraded or not if yes then while applying the patch whether it will work or not
+
+$ORACLE_HOME/OPatch/opatch lsinventory -detail -oh $ORACLE_HOME
+
+<img width="1370" height="702" alt="image" src="https://github.com/user-attachments/assets/ec4246c7-02ae-4440-aed0-effda071dfcc" />
+
+<img width="1026" height="232" alt="image" src="https://github.com/user-attachments/assets/00d3d0fb-5834-40d9-986f-31c9851c1359" />
+
+This check shows the result as success (OPatch succeded), if it was failure then we will have to look into it and correct this. To correct this, download the OPatch utility tool again and unzip again. 
+
+### Download and Unzip the Patch
+To apply the patch, it must be accessible from all nodes in the Oracle cluster. Download the patch and unzip it to a shared location. This directory must be empty and cannot be /tmp. Additionally, the directory should have read permission for the ORA_INSTALL group. Create a new directory, with no file inside it, and unzip the file in it. 
+
+<img width="1182" height="432" alt="image" src="https://github.com/user-attachments/assets/c55efb3f-0f07-422e-8ce3-8b469efcf717" />
 
 
+### Run OPatch Conflict Check:
 
+The next step is checking whether the OPatch utility is compatible to apply this patch or not. 
+
+<img width="1315" height="561" alt="image" src="https://github.com/user-attachments/assets/de005f13-4798-4d22-89a0-14ce2f4e48d0" />
+
+Every command is writtem here. Now for database with ASM configured we need to run the grid home user command. As we dont have ASM we will need to run the commands of oracle home user. 
 
