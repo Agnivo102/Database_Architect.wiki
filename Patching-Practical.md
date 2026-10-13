@@ -120,7 +120,7 @@ purge recyclebin;
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/c095d080-d056-408c-a38d-f2a300abb805" />
 
-See said to unzip the patch file inside a directory of your choice. 
+See said to unzip the patch file inside a directory of your choice. Then verify the unzipped directory and file structure inside. 
 
 ***
 
