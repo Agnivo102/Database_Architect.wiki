@@ -8,7 +8,7 @@ After the patching these will change the version.
 
 ## Step 1: Pre-requisites:
 
-### ====== See what are the patches already present in the Database servers (Current patch status)
+### 1. See what are the patches already present in the Database servers (Current patch status)
 
 ***
 
@@ -32,22 +32,24 @@ select instance_name, host_name, version, version_full from v$instance;
 
 Capture all the Logs because all of that we have to share with the stakeholders.
 
-### ====== Download the patch, the opatch file
+### 2. Download the patch, the opatch file
 
 Downloaded the opatch file from My oracle support portal. (p33859214_190000_Linux-x86-64.zip)
 
-### ====== Download the utility tool, even it it present we still have to download the new version of tool to download as that is required as stated above.
+### 3. Download the utility tool, even it it present we still have to download the new version of tool to download as that is required as stated above.
 
 Downloaded the OPatch utility tool from My oracle support portal. (p6880880_190000_Linux-x86-64.zip)
  
-====== Unzip the patch
-====== Unzip OPatch utility tool. 
+### 4. Unzip the patch
+### 5. Unzip OPatch utility tool. 
 
-Done
+We have done this. 
 
-====== Ownership to respective directories. 
+3: Ownership to respective directories. 
 
-====== Database status
+We have to change the file and directory ownership to oracle user as required.
+
+### 4: Database status
 
 select name, db_unique_name, open_mode, database_role, log_mode, flashback_on from v$database;
 
@@ -81,7 +83,7 @@ select owner, object_type, count(*) as invalid_count from dba_objects where stat
 
 There is no rows because currently there is no invalid objects in our database, if there was any invalid object then there will be output with this select statement. 
 
-### ====== Revalidate the invalid objects
+### Revalidate the invalid objects
 
 If there were any invalid objects then we have to validate it. There is a created PLSQL script which we have to run utlrp.sql inside oracle home/rdbms/admin.
 
@@ -104,4 +106,48 @@ purge recyclebin;
 
 <img width="1887" height="1021" alt="image" src="https://github.com/user-attachments/assets/519bf9e8-9334-45b1-a9e0-8fdf4ed1666e" />
  
+### Inside the main readme.html:
+
+<img width="1821" height="685" alt="image" src="https://github.com/user-attachments/assets/c095d080-d056-408c-a38d-f2a300abb805" />
+
+See it said to unzip the patch inside the ORACLE Home directory and verify the structure. See the structure written inside the readme is same there. 
+
+<img width="657" height="507" alt="image" src="https://github.com/user-attachments/assets/adae9ca3-2c37-48ac-bcee-c267a6a25a61" />
+ 
+Then it said to look into the component specific readme inside 33803476 and 33808367. All the necessary commands are written there, and if the commmand are given in $ prompt consider it has be triggered by oracle user, and if # prompt then by the root user.
+
+### Inside the 33803476 component readme:
+
+<img width="1882" height="290" alt="image" src="https://github.com/user-attachments/assets/28b89f86-7c08-4fea-9bc0-1c6256ecef53" />
+ 
+It is written that we need 12.2.0.1.29 OPatch utility release version for installing this patch. Se lets see the current OPatch utility tool version inside out database server. 
+
+<img width="477" height="152" alt="image" src="https://github.com/user-attachments/assets/cdf0321c-02c3-43f5-9cb1-b583a93addf9" />
+
+Our database serve has 12.2.0.1.17 version and we need 12.2.0.1.29. So we need to put the new version of OPatch utility tool in our database server. 
+
+### Upgrade the OPatch Utility tool:
+
+Current we already a version in our DB Servers. We will take a backup of it and not delete it. 
+
+<img width="702" height="132" alt="image" src="https://github.com/user-attachments/assets/8131e51d-fcf4-49a7-b43e-58b04bf802f5" />
+
+We changed the name of the file to backup and current date so that we can recognize when we did it. Thats it. Now we have to unzip the new OPatch utility tool here.
+
+<img width="832" height="580" alt="image" src="https://github.com/user-attachments/assets/47007f4a-624b-4625-b031-a98ac62e97a4" />
+
+<img width="751" height="87" alt="image" src="https://github.com/user-attachments/assets/2a1bfaab-8aac-46df-910d-85a7910df267" />
+
+See the OPatch utility has been upgraded to  12.2.0.1.30. Now we can use that to install the new patch.
+
+<img width="450" height="126" alt="image" src="https://github.com/user-attachments/assets/775ec997-5c57-435b-8073-ac7449446ae6" />
+
+### Validate the oracle Inventory:
+
+<img width="1595" height="190" alt="image" src="https://github.com/user-attachments/assets/fbef1693-43eb-4fc8-9b9e-5a467814d3d8" />
+
+According to the readme the next step is to validate the oracle inventory. We will check whether our software s are in sink or not, whether the binary files, all the inventory files are in sink or not. 
+
+
+
 
