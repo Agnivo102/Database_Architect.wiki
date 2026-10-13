@@ -2,7 +2,7 @@
 
 Lets use SSH to do the practical as won't get direct VM access to do it in industry. We using MobiXterm(simillar to putty) to connect to our Oracle Linux using SSH.
 
-<img width="1267" height="890" alt="image" src="https://github.com/user-attachments/assets/642c270b-fafd-427f-b04d-6d1eddd252f2" />
+<img  src="https://github.com/user-attachments/assets/642c270b-fafd-427f-b04d-6d1eddd252f2" />
 
 After the patching these will change the version. 
 
