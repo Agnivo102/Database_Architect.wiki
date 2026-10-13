@@ -44,6 +44,20 @@ Done
 
 ====== Database status
 
+select name, db_unique_name, open_mode, database_role, log_mode, flashback_on from v$database;
+
+***
+
+<img width="1140" height="112" alt="image" src="https://github.com/user-attachments/assets/84d3eab7-a6b2-4162-a3a1-35cc64e0b7c2" />
+
+***
+
+select instance_name, status, database_status, startup_time from v$instance;
+
+***
+
+<img width="831" height="120" alt="image" src="https://github.com/user-attachments/assets/8682cb86-2937-478e-80d1-30e7a4e5ff87" />
+
 
 ====== Force logging
 ====== Check invalid objects
