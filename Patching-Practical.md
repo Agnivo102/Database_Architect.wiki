@@ -2,7 +2,11 @@
 
 Lets use SSH to do the practical as won't get direct VM access to do it in industry. We using MobiXterm(simillar to putty) to connect to our Oracle Linux using SSH.
 
-<img  src="https://github.com/user-attachments/assets/642c270b-fafd-427f-b04d-6d1eddd252f2" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/642c270b-fafd-427f-b04d-6d1eddd252f2" />
+
+***
 
 After the patching these will change the version. 
 
@@ -10,15 +14,15 @@ After the patching these will change the version.
 
 ### 1. See what are the patches already present in the Database servers (Current patch status)
 
-***
-
 select banner, banner_full, banner_legacy from v$version;
 
-<img width="1446" height="167" alt="image" src="https://github.com/user-attachments/assets/b2f433f0-9e50-4c9d-a4bd-637a6af5d29e" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/b2f433f0-9e50-4c9d-a4bd-637a6af5d29e" />
 
 ***
 
-<img width="747" height="102" alt="image" src="https://github.com/user-attachments/assets/9fbc9062-b8f9-409c-9f84-0c59d905b060" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/9fbc9062-b8f9-409c-9f84-0c59d905b060" />
 
 ***
 
@@ -26,7 +30,7 @@ select instance_name, host_name, version, version_full from v$instance;
 
 ***
 
-<img width="872" height="107" alt="image" src="https://github.com/user-attachments/assets/d7c24643-a172-488d-9cfd-72d6f193f2c1" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/d7c24643-a172-488d-9cfd-72d6f193f2c1" />
 
 ***
 
@@ -43,7 +47,7 @@ Downloaded the OPatch utility tool from My oracle support portal. (p6880880_1900
 ### 4. Unzip the patch
 ### 5. Unzip OPatch utility tool. 
 
-We will do it later. 
+We will do this 2 later. 
 
 ### 3: Ownership to respective directories. 
 
@@ -55,7 +59,7 @@ select name, db_unique_name, open_mode, database_role, log_mode, flashback_on fr
 
 ***
 
-<img width="1140" height="112" alt="image" src="https://github.com/user-attachments/assets/84d3eab7-a6b2-4162-a3a1-35cc64e0b7c2" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/84d3eab7-a6b2-4162-a3a1-35cc64e0b7c2" />
 
 ***
 
@@ -65,7 +69,7 @@ If an interviewer asks can you say when the database last restarted. There is a 
 
 ***
 
-<img width="831" height="120" alt="image" src="https://github.com/user-attachments/assets/8682cb86-2937-478e-80d1-30e7a4e5ff87" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8682cb86-2937-478e-80d1-30e7a4e5ff87" />
 
 
 ### 5. Force logging
@@ -79,7 +83,11 @@ During database upgrades, deployments, and patching activities, invalid objects 
 
 select owner, object_type, count(*) as invalid_count from dba_objects where status = 'INVALID' group by owner, object_type order by owner, object_type;
 
-<img width="1577" height="85" alt="image" src="https://github.com/user-attachments/assets/d185adba-6d62-4f91-a1eb-8b85d1bbc547" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/d185adba-6d62-4f91-a1eb-8b85d1bbc547" />
+
+***
 
 There is no rows because currently there is no invalid objects in our database, if there was any invalid object then there will be output with this select statement. 
 
@@ -89,7 +97,9 @@ If there were any invalid objects then we have to validate it. There is a create
 
 @/u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/utlrp.sql or @?/rdbms/admin/utlrp.sql (as inside sql prompt ? means oracle home location)
 
-<img width="925" height="802" alt="image" src="https://github.com/user-attachments/assets/66bd7383-2c4a-486c-b2f8-fbe8e28504e9" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/66bd7383-2c4a-486c-b2f8-fbe8e28504e9" />
 
 
 ### 8. Purge recycle bin
@@ -100,29 +110,43 @@ Like you have deleeted some objects from the database like an index, a table etc
 
 purge recyclebin;
  
-<img width="252" height="85" alt="image" src="https://github.com/user-attachments/assets/5d87ea4f-37b7-465b-b585-b68c59e2a504" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/5d87ea4f-37b7-465b-b585-b68c59e2a504" />
 
 ### 9. Inside the opatch file there is a readme file, see that properly, everything is written inside all the things we need to do to apply this patch:
 
-<img width="1887" height="1021" alt="image" src="https://github.com/user-attachments/assets/519bf9e8-9334-45b1-a9e0-8fdf4ed1666e" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/519bf9e8-9334-45b1-a9e0-8fdf4ed1666e" />
  
 ### 10. Inside the main readme.html:
 
-<img width="1821" height="685" alt="image" src="https://github.com/user-attachments/assets/c095d080-d056-408c-a38d-f2a300abb805" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/c095d080-d056-408c-a38d-f2a300abb805" />
 
 See it said to unzip the patch inside the ORACLE Home directory and verify the structure. See the structure written inside the readme is same there. 
 
-<img width="657" height="507" alt="image" src="https://github.com/user-attachments/assets/adae9ca3-2c37-48ac-bcee-c267a6a25a61" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/adae9ca3-2c37-48ac-bcee-c267a6a25a61" />
  
+***
+
 Then it said to look into the component specific readme inside 33803476 and 33808367. All the necessary commands are written there, and if the commmand are given in $ prompt consider it has be triggered by oracle user, and if # prompt then by the root user.
 
 ### 11. Inside the 33803476 component readme:
 
-<img width="1882" height="290" alt="image" src="https://github.com/user-attachments/assets/28b89f86-7c08-4fea-9bc0-1c6256ecef53" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/28b89f86-7c08-4fea-9bc0-1c6256ecef53" />
  
+***
+
 It is written that we need 12.2.0.1.29 OPatch utility release version for installing this patch. Se lets see the current OPatch utility tool version inside out database server. 
 
-<img width="477" height="152" alt="image" src="https://github.com/user-attachments/assets/cdf0321c-02c3-43f5-9cb1-b583a93addf9" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cdf0321c-02c3-43f5-9cb1-b583a93addf9" />
+
+***
 
 Our database serve has 12.2.0.1.17 version and we need 12.2.0.1.29. So we need to put the new version of OPatch utility tool in our database server. 
 
@@ -130,38 +154,66 @@ Our database serve has 12.2.0.1.17 version and we need 12.2.0.1.29. So we need t
 
 Current we already a version in our DB Servers. We will take a backup of it and not delete it. 
 
-<img width="702" height="132" alt="image" src="https://github.com/user-attachments/assets/8131e51d-fcf4-49a7-b43e-58b04bf802f5" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8131e51d-fcf4-49a7-b43e-58b04bf802f5" />
+
+***
 
 We changed the name of the file to backup and current date so that we can recognize when we did it. Thats it. Now we have to unzip the new OPatch utility tool here.
 
-<img width="832" height="580" alt="image" src="https://github.com/user-attachments/assets/47007f4a-624b-4625-b031-a98ac62e97a4" />
+***
 
-<img width="751" height="87" alt="image" src="https://github.com/user-attachments/assets/2a1bfaab-8aac-46df-910d-85a7910df267" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/47007f4a-624b-4625-b031-a98ac62e97a4" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/2a1bfaab-8aac-46df-910d-85a7910df267" />
+
+***
 
 See the OPatch utility has been upgraded to  12.2.0.1.30. Now we can use that to install the new patch.
 
-<img width="450" height="126" alt="image" src="https://github.com/user-attachments/assets/775ec997-5c57-435b-8073-ac7449446ae6" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/775ec997-5c57-435b-8073-ac7449446ae6" />
 
 ### 13. Validate the oracle Inventory:
 
-<img width="1595" height="190" alt="image" src="https://github.com/user-attachments/assets/fbef1693-43eb-4fc8-9b9e-5a467814d3d8" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/fbef1693-43eb-4fc8-9b9e-5a467814d3d8" />
+
+***
 
 According to the readme the next step is to validate the oracle inventory. We will check whether our software s are in sink or not, whether the binary files, all the inventory files are in sink or not. To validate the inventory of the OPatch utility, whether it is successfully upgraded or not if yes then while applying the patch whether it will work or not
 
 $ORACLE_HOME/OPatch/opatch lsinventory -detail -oh $ORACLE_HOME
 
-<img width="1370" height="702" alt="image" src="https://github.com/user-attachments/assets/ec4246c7-02ae-4440-aed0-effda071dfcc" />
+***
 
-<img width="1026" height="232" alt="image" src="https://github.com/user-attachments/assets/00d3d0fb-5834-40d9-986f-31c9851c1359" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ec4246c7-02ae-4440-aed0-effda071dfcc" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/00d3d0fb-5834-40d9-986f-31c9851c1359" />
+
+***
 
 This check shows the result as success (OPatch succeded), if it was failure then we will have to look into it and correct this. To correct this, download the OPatch utility tool again and unzip again. 
 
 ### 14. Download and Unzip the Patch
-To apply the patch, it must be accessible from all nodes in the Oracle cluster. Download the patch and unzip it to a shared location. This directory must be empty and cannot be /tmp. Additionally, the directory should have read permission for the ORA_INSTALL group. Create a new directory, with no file inside it, and unzip the file in it. 
+To apply the patch, it must be accessible from all nodes in the Oracle cluster. Download the patch and unzip it to a shared location. This directory must be empty and cannot be /tmp. Additionally, the directory should have read permission for the ORA_INSTALL group.
 
-<img width="1182" height="432" alt="image" src="https://github.com/user-attachments/assets/c55efb3f-0f07-422e-8ce3-8b469efcf717" />
+ Create a new directory, with no file inside it, and unzip the file in it. All tbe oracle users must have read write access on that directory.
 
-<img width="672" height="195" alt="image" src="https://github.com/user-attachments/assets/b25c7fe4-2479-43cc-9438-a0f2b0b9beea" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/c55efb3f-0f07-422e-8ce3-8b469efcf717" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/b25c7fe4-2479-43cc-9438-a0f2b0b9beea" />
+
+***
 
 We have changed the owner to oracle user. 
 
@@ -169,14 +221,24 @@ We have changed the owner to oracle user.
 
 The next step is checking whether the OPatch utility is compatible to apply this patch or not. 
 
-<img width="1315" height="561" alt="image" src="https://github.com/user-attachments/assets/de005f13-4798-4d22-89a0-14ce2f4e48d0" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/de005f13-4798-4d22-89a0-14ce2f4e48d0" />
+
+***
 
 Every command is writtem here. Now for database with ASM configured we need to run the grid home user command. As we dont have ASM we will need to run the commands of oracle home user. 
 
-$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -phBaseDir /u01/patch/33859214/33803476/33806152
+Command: $ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -phBaseDir /u01/patch/33859214/33803476/33806152
 
-<img width="1422" height="395" alt="image" src="https://github.com/user-attachments/assets/5be7570d-88df-4dc9-b64b-df80ff19184a" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/5be7570d-88df-4dc9-b64b-df80ff19184a" />
+
+***
 
 $ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -phBaseDir /u01/patch/33859214/33803476/33815596
 
-<img width="1425" height="382" alt="image" src="https://github.com/user-attachments/assets/5b8810d7-85a2-4d36-9f75-7a7094014d01" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/5b8810d7-85a2-4d36-9f75-7a7094014d01" />
