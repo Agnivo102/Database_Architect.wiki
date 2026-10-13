@@ -4,6 +4,8 @@ Lets use SSH to do the practical as won't get direct VM access to do it in indus
 
 <img width="1267" height="890" alt="image" src="https://github.com/user-attachments/assets/642c270b-fafd-427f-b04d-6d1eddd252f2" />
 
+After the patching these will change the version. 
+
 ## Step 1: Pre-requisites:
 
 ### ====== See what are the patches already present in the Database servers (Current patch status)
@@ -22,9 +24,12 @@ select banner, banner_full, banner_legacy from v$version;
 
 select instance_name, host_name, version, version_full from v$instance;
 
+***
+
 <img width="872" height="107" alt="image" src="https://github.com/user-attachments/assets/d7c24643-a172-488d-9cfd-72d6f193f2c1" />
 
 ***
+
 Capture all the Logs because all of that we have to share with the stakeholders.
 
 ### ====== Download the patch, the opatch file
@@ -54,13 +59,45 @@ select name, db_unique_name, open_mode, database_role, log_mode, flashback_on fr
 
 select instance_name, status, database_status, startup_time from v$instance;
 
+If an interviewer asks can you say when the database last restarted. There is a  startup_time column in the v$instance view. We can check that from there. 
+
 ***
 
 <img width="831" height="120" alt="image" src="https://github.com/user-attachments/assets/8682cb86-2937-478e-80d1-30e7a4e5ff87" />
 
 
-====== Force logging
-====== Check invalid objects
-====== Revalidate the invalid objects
-====== Purge recycle bin
-***
+### ====== Force logging
+
+
+### ====== Check invalid objects
+
+An invalid object is something created in the database that we can’t use and has become stale. It serves no real purpose, just taking up space and affecting other resources. An example an index, index is something we use to find data in a table quickly (like in a 1000 page book, we can check the index in the first page to find the page number of the chapter we need quickly), if the index become invalid, we won't be able to use it and resort to do a full table scan, on that scenario we have to validate the index so that we can use it again.Objects can become invalid for various reasons, such as migrations, data corruption, or similar naming conventions.
+
+During database upgrades, deployments, and patching activities, invalid objects can appear and affect database performance. That’s why it’s crucial to identify any invalid objects in the database before we start the patching. 
+
+select owner, object_type, count(*) as invalid_count from dba_objects where status = 'INVALID' group by owner, object_type order by owner, object_type;
+
+<img width="1577" height="85" alt="image" src="https://github.com/user-attachments/assets/d185adba-6d62-4f91-a1eb-8b85d1bbc547" />
+
+There is no rows because currently there is no invalid objects in our database, if there was any invalid object then there will be output with this select statement. 
+
+### ====== Revalidate the invalid objects
+
+If there were any invalid objects then we have to validate it. There is a created PLSQL script which we have to run utlrp.sql inside oracle home/rdbms/admin.
+
+@/u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/utlrp.sql or @?/rdbms/admin/utlrp.sql (as inside sql prompt ? means oracle home location)
+
+<img width="925" height="802" alt="image" src="https://github.com/user-attachments/assets/66bd7383-2c4a-486c-b2f8-fbe8e28504e9" />
+
+
+### ====== Purge recycle bin
+
+Like in windows there is a thing called recycle bin, where if we delete something it will go there first, and we can restore from there. In database there is also a recycle bin. 
+
+Like you have deleeted some objects from the database like an index, a table etc, now during performing some migrations, some patching activities etc, its bette to stay in the safer side so that there is no impact like those things getting restored. So its better to purge anything in the recycle bin first. 
+
+purge recyclebin;
+ 
+<img width="252" height="85" alt="image" src="https://github.com/user-attachments/assets/5d87ea4f-37b7-465b-b585-b68c59e2a504" />
+
+
