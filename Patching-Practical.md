@@ -161,6 +161,9 @@ To apply the patch, it must be accessible from all nodes in the Oracle cluster. 
 
 <img width="1182" height="432" alt="image" src="https://github.com/user-attachments/assets/c55efb3f-0f07-422e-8ce3-8b469efcf717" />
 
+<img width="672" height="195" alt="image" src="https://github.com/user-attachments/assets/b25c7fe4-2479-43cc-9438-a0f2b0b9beea" />
+
+We have changed the owner to oracle user. 
 
 ### Run OPatch Conflict Check:
 
@@ -170,3 +173,10 @@ The next step is checking whether the OPatch utility is compatible to apply this
 
 Every command is writtem here. Now for database with ASM configured we need to run the grid home user command. As we dont have ASM we will need to run the commands of oracle home user. 
 
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -phBaseDir /u01/patch/33859214/33803476/33806152
+
+<img width="1422" height="395" alt="image" src="https://github.com/user-attachments/assets/5be7570d-88df-4dc9-b64b-df80ff19184a" />
+
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -phBaseDir /u01/patch/33859214/33803476/33815596
+
+<img width="1425" height="382" alt="image" src="https://github.com/user-attachments/assets/5b8810d7-85a2-4d36-9f75-7a7094014d01" />
