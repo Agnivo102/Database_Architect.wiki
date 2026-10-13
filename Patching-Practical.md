@@ -120,7 +120,7 @@ purge recyclebin;
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/c095d080-d056-408c-a38d-f2a300abb805" />
 
-See it said to unzip the patch inside the ORACLE Home directory and verify the structure. See the structure written inside the readme is same there. 
+See said to unzip the patch file inside an empty directory. 
 
 ***
 
