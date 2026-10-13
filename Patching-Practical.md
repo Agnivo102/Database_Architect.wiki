@@ -22,10 +22,6 @@ select banner, banner_full, banner_legacy from v$version;
 
 ***
 
-<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/9fbc9062-b8f9-409c-9f84-0c59d905b060" />
-
-***
-
 select instance_name, host_name, version, version_full from v$instance;
 
 ***
@@ -140,7 +136,11 @@ Then it said to look into the component specific readme inside 33803476 and 3380
  
 ***
 
-It is written that we need 12.2.0.1.29 OPatch utility release version for installing this patch. Se lets see the current OPatch utility tool version inside out database server. 
+It is written that we need 12.2.0.1.29 OPatch utility release version for installing this patch. Se lets see the current OPatch utility tool version inside out database server. Use ./opatch lsinventory | grep desc or ./opatch version to see that.
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/9fbc9062-b8f9-409c-9f84-0c59d905b060" />
 
 ***
 
