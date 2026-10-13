@@ -45,7 +45,7 @@ Downloaded the OPatch utility tool from My oracle support portal. (p6880880_1900
 
 We will do it later. 
 
-3: Ownership to respective directories. 
+### 3: Ownership to respective directories. 
 
 We have to change the file and directory ownership to oracle user as required.
 
@@ -68,10 +68,10 @@ If an interviewer asks can you say when the database last restarted. There is a 
 <img width="831" height="120" alt="image" src="https://github.com/user-attachments/assets/8682cb86-2937-478e-80d1-30e7a4e5ff87" />
 
 
-### ====== Force logging
+### 5. Force logging
 
 
-### ====== Check invalid objects
+### 6. Check invalid objects
 
 An invalid object is something created in the database that we can’t use and has become stale. It serves no real purpose, just taking up space and affecting other resources. An example an index, index is something we use to find data in a table quickly (like in a 1000 page book, we can check the index in the first page to find the page number of the chapter we need quickly), if the index become invalid, we won't be able to use it and resort to do a full table scan, on that scenario we have to validate the index so that we can use it again.Objects can become invalid for various reasons, such as migrations, data corruption, or similar naming conventions.
 
@@ -83,7 +83,7 @@ select owner, object_type, count(*) as invalid_count from dba_objects where stat
 
 There is no rows because currently there is no invalid objects in our database, if there was any invalid object then there will be output with this select statement. 
 
-### Revalidate the invalid objects
+### 7. Revalidate the invalid objects
 
 If there were any invalid objects then we have to validate it. There is a created PLSQL script which we have to run utlrp.sql inside oracle home/rdbms/admin.
 
@@ -92,7 +92,7 @@ If there were any invalid objects then we have to validate it. There is a create
 <img width="925" height="802" alt="image" src="https://github.com/user-attachments/assets/66bd7383-2c4a-486c-b2f8-fbe8e28504e9" />
 
 
-### ====== Purge recycle bin
+### 8. Purge recycle bin
 
 Like in windows there is a thing called recycle bin, where if we delete something it will go there first, and we can restore from there. In database there is also a recycle bin. 
 
@@ -102,11 +102,11 @@ purge recyclebin;
  
 <img width="252" height="85" alt="image" src="https://github.com/user-attachments/assets/5d87ea4f-37b7-465b-b585-b68c59e2a504" />
 
-### ===== Inside the opatch file there is a readme file, see that properly, everything is written inside all the things we need to do to apply this patch:
+### 9. Inside the opatch file there is a readme file, see that properly, everything is written inside all the things we need to do to apply this patch:
 
 <img width="1887" height="1021" alt="image" src="https://github.com/user-attachments/assets/519bf9e8-9334-45b1-a9e0-8fdf4ed1666e" />
  
-### Inside the main readme.html:
+### 10. Inside the main readme.html:
 
 <img width="1821" height="685" alt="image" src="https://github.com/user-attachments/assets/c095d080-d056-408c-a38d-f2a300abb805" />
 
@@ -116,7 +116,7 @@ See it said to unzip the patch inside the ORACLE Home directory and verify the s
  
 Then it said to look into the component specific readme inside 33803476 and 33808367. All the necessary commands are written there, and if the commmand are given in $ prompt consider it has be triggered by oracle user, and if # prompt then by the root user.
 
-### Inside the 33803476 component readme:
+### 11. Inside the 33803476 component readme:
 
 <img width="1882" height="290" alt="image" src="https://github.com/user-attachments/assets/28b89f86-7c08-4fea-9bc0-1c6256ecef53" />
  
@@ -126,7 +126,7 @@ It is written that we need 12.2.0.1.29 OPatch utility release version for instal
 
 Our database serve has 12.2.0.1.17 version and we need 12.2.0.1.29. So we need to put the new version of OPatch utility tool in our database server. 
 
-### Upgrade the OPatch Utility tool:
+### 12. Upgrade the OPatch Utility tool:
 
 Current we already a version in our DB Servers. We will take a backup of it and not delete it. 
 
@@ -142,7 +142,7 @@ See the OPatch utility has been upgraded to  12.2.0.1.30. Now we can use that to
 
 <img width="450" height="126" alt="image" src="https://github.com/user-attachments/assets/775ec997-5c57-435b-8073-ac7449446ae6" />
 
-### Validate the oracle Inventory:
+### 13. Validate the oracle Inventory:
 
 <img width="1595" height="190" alt="image" src="https://github.com/user-attachments/assets/fbef1693-43eb-4fc8-9b9e-5a467814d3d8" />
 
@@ -156,7 +156,7 @@ $ORACLE_HOME/OPatch/opatch lsinventory -detail -oh $ORACLE_HOME
 
 This check shows the result as success (OPatch succeded), if it was failure then we will have to look into it and correct this. To correct this, download the OPatch utility tool again and unzip again. 
 
-### Download and Unzip the Patch
+### 14. Download and Unzip the Patch
 To apply the patch, it must be accessible from all nodes in the Oracle cluster. Download the patch and unzip it to a shared location. This directory must be empty and cannot be /tmp. Additionally, the directory should have read permission for the ORA_INSTALL group. Create a new directory, with no file inside it, and unzip the file in it. 
 
 <img width="1182" height="432" alt="image" src="https://github.com/user-attachments/assets/c55efb3f-0f07-422e-8ce3-8b469efcf717" />
@@ -165,7 +165,7 @@ To apply the patch, it must be accessible from all nodes in the Oracle cluster. 
 
 We have changed the owner to oracle user. 
 
-### Run OPatch Conflict Check:
+### 15. Run OPatch Conflict Check:
 
 The next step is checking whether the OPatch utility is compatible to apply this patch or not. 
 
