@@ -117,3 +117,5 @@ shutdown -r now
 </pre>
 This oracleasm init means it will do the changes in the OS Kernel Layer. Then you need to restart the OS like to make some changes reflect in the database we need to restart the database we need to reatart the OS too here, to reflect the changes made on the OS. Either run the 1st command or the bottom 2 commands. The 2nd option will restart the VM entirely and will take a large time. So run oracleasm init, will do this without restarting the entire VM.  
 
+<img width="752" height="152" alt="image" src="https://github.com/user-attachments/assets/50593d9b-bc9e-4c82-b565-173b9fcb7c88" />
+
