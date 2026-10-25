@@ -64,3 +64,28 @@ usermod -a -G asmdba oracle
 ### 1.5: Add a grid user. Just like oracle user is the OS super user for oracle database, grid user is the super user for oracle ASM. Activities for database prompt use oracle user, for activities in oracle ASM use grid user
 
 useradd -u 54331 -g oinstall -G dba, asmdba, asmoper, asmadmin, racdba, grid 
+
+<img width="1205" height="57" alt="image" src="https://github.com/user-attachments/assets/85ccd1ae-4742-4ca1-8fbb-0cb24a447783" />
+
+### 1.6: Change the password of the grid user.
+
+<img width="722" height="181" alt="image" src="https://github.com/user-attachments/assets/5c55b3f1-7d05-4121-b747-66ba5ceb2cd4" />
+
+### 1.7: Create the directories for the database installation.
+
+For Oracle home database without ASM:
+
+mkdir -p /u01/app/oracle
+mkdir -p /u01/app/oracle/product/19/db
+chown -R oracle:oinstall /u01
+
+<img width="782" height="122" alt="image" src="https://github.com/user-attachments/assets/47bd192c-0948-4189-88d1-3d27868d44e9" />
+
+For ASM: For ASM and grid we also have to make them separate from without ASM
+
+mkdir -p /u01/app/grid/product/19/grid
+chown -R grid:oinstall /u01/app/grid
+chmod -R 755 /u01
+
+<img width="781" height="102" alt="image" src="https://github.com/user-attachments/assets/e9c1ef09-2fc9-4aa4-9cae-02728797177c" />
+
