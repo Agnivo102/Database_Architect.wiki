@@ -61,4 +61,6 @@ usermod -a -G asmdba oracle
 
 <img width="620" height="50" alt="image" src="https://github.com/user-attachments/assets/93db0cf8-c48e-462e-a034-6d2b0ec19fc8" />
 
-### 1.5: Add a grod user. Just like  
+### 1.5: Add a grid user. Just like oracle user is the OS super user for oracle database, grid user is the super user for oracle ASM. Activities for database prompt use oracle user, for activities in oracle ASM use grid user
+
+useradd -u 54331 -g oinstall -G dba, asmdba, asmoper, asmadmin, racdba, grid 
