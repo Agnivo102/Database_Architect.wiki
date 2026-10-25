@@ -30,5 +30,5 @@ The database instance SGA, Background process all will run by the OS, but the ac
 
 
 
-
+ASM is in simple words a File system, a separate file system inside normal Linux Filesystem like ext4, xfs or brtfs, this File system is managed separately by Oracle not the Linux OS, so that OS error, storage error on OS etc will not affect the data. 
 
