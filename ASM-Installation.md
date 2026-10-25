@@ -75,19 +75,45 @@ useradd -u 54331 -g oinstall -G dba, asmdba, asmoper, asmadmin, racdba, grid
 
 For Oracle home database without ASM:
 
-These are the normal things we know. But remember one things, in prganization this location of Oracle Home and Oracle base will be completely different than this, some organization /u01 will be /opt or /u03, check the oratab file to know the Oracle home location, this generic location we use is not default.
-
+These are the normal things we know. But remember one things, in prganization this location of Oracle Home and Oracle base will be completely different than this, some organization /u01 will be /opt or /u03, check the oratab file to know the Oracle home location, this generic location we use is not default. We can change it according to the requirement. 
+<pre>
 mkdir -p /u01/app/oracle
 mkdir -p /u01/app/oracle/product/19/db
 chown -R oracle:oinstall /u01
-
+</pre>
 <img width="782" height="122" alt="image" src="https://github.com/user-attachments/assets/47bd192c-0948-4189-88d1-3d27868d44e9" />
 
 For ASM: For ASM and grid we also have to make them separate from without ASM
-
+<pre>
 mkdir -p /u01/app/grid/product/19/grid
-chown -R grid:oinstall /u01/app/grid
-chmod -R 755 /u01
-
+chown -R grid:oinstall /u01/app/grid      //For ASM Binaries make grid user the owner.
+chmod -R 755 /u01      //Inside u01 directory whose owner is oracle user, the grid directory inside u01, app , its owner will be grid. 
+</pre>
 <img width="781" height="102" alt="image" src="https://github.com/user-attachments/assets/e9c1ef09-2fc9-4aa4-9cae-02728797177c" />
+
+## Step 2: Configure Oracle ASM. Run: oracleasm configure -i
+This configure the Oracle ASM, or set up the Filesystem like mkfs.xfs which configures a Logical Volume to work with XFS Filesystem, this will make the storage 
+
+<img width="952" height="265" alt="image" src="https://github.com/user-attachments/assets/f047f3e4-fa72-43aa-ad50-3b66b37d69ba" />
+
+There will be certain questions here which will detarmine this things: Default user to own the driver interface this means which user will manage the ASM Filesystem. The answer will be grid user. 
+
+<img width="952" height="307" alt="image" src="https://github.com/user-attachments/assets/5408e567-d2b1-453f-8005-db755b77d3bb" />
+
+Default group to own the driver interface this means which user group will manage the ASM Filesystem. The answer will be oinstall user group as it makes sense, both oracle user and grid user falls under oinstall user group. 
+
+<img width="924" height="327" alt="image" src="https://github.com/user-attachments/assets/04d45a56-acef-443e-934d-fda9cdc08956" />
+
+Start Oracle ASM library driver on boot (y/n) [n] means
+
+<img width="907" height="412" alt="image" src="https://github.com/user-attachments/assets/2445933d-620b-48ec-946a-d786156e8d86" />
+
+## Step 3: Load/ Initiate Oracle ASM. Run:
+<pre>
+oracleasm init
+OR
+sync
+shutdown -r now
+</pre>
+This oracleasm init means it will do the changes in the OS Kernel Layer. Then you need to restart the OS like to make some changes reflect in the database we need to restart the database we need to reatart the OS too here, to reflect the changes made on the OS. Either run the 1st command or the bottom 2 commands. The 2nd option will restart the VM entirely and will take a large time. So run oracleasm init, will do this without restarting the entire VM.  
 
