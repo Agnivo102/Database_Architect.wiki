@@ -1,21 +1,64 @@
 # ASM Installation:
 
-## Step 1: Do the pre-requisites.
+## High Levels steps to install a Grid or ASM Database installation and how it is different from Normal database installation:
 
-### 1.1: Login as root and run : yum install -y oracle-database-preinstall-19c. We know yum is just a central Linux repository in internet which contains software in encrypted form so that we always get the genuine thing. So we are downloading the kernal changes and pre-requisites required to run the ASM Database like we did before when installing database. 
+### Normal DB Intallation:
 
 1. VM Creation
 2. OS Installation 7.9|9.5
 3. DB Software installation 19c
 4. DB Creation
 
-ASM:
+### ASM:
 
 1. VM Creatipn
 2. OS Installation 7.9|9.5
+3. Creation of disks & diskgroup
+4. Disk partition
+5. Grid software(GI)/ASM Installation
+6. DB Software installation 19c
+7. DB Creation
 
--Creation of disks & diskgroup
--Disk partition
+## Step 1: Do the pre-requisites after creating VM and OS Installation.
 
-3. DB Software installation 19c
-4. DB Creation
+### 1.1: Login as root and run : yum install -y oracle-database-preinstall-19c. We know yum is just a central Linux repository in internet which contains software in encrypted form so that we always get the genuine thing. So we are downloading the kernal changes and pre-requisites required to run the ASM Database like we did before when installing database. 
+
+<img width="1886" height="885" alt="image" src="https://github.com/user-attachments/assets/06be8134-9d0a-457b-940e-0dea88e767e4" />
+
+### 1.2: That was just the database installation pre-requisite which we did before. For ASM we need to install this separately: Run yum install -y oracleasm*
+
+<img width="1612" height="820" alt="image" src="https://github.com/user-attachments/assets/91b77b51-b9f1-4569-90d8-eb9184a669d9" />
+
+Run yum install -y kmod-oracleasm*: This is just a package to manage and monitor the storage devices, when we add a file in ASM, it will help manage and monitor the things. 
+
+<img width="1900" height="747" alt="image" src="https://github.com/user-attachments/assets/e29a60e7-1989-499a-ab1e-5321cccf4208" />
+
+#### Note: A small note, to see or current OS installed use cat /etc/os-release.
+
+<img width="592" height="482" alt="image" src="https://github.com/user-attachments/assets/062856ff-3882-47b3-a32f-7d034796bad4" />
+
+#### Note 2: To check the current version of kernel use uname -r
+
+<img width="427" height="50" alt="image" src="https://github.com/user-attachments/assets/b3a25f44-6e59-41cd-bd9a-21e98be91c90" />
+
+#### Note 3: To check the current packages installed in our OS based on a name use rmp -qa | grep name
+
+<img width="662" height="82" alt="image" src="https://github.com/user-attachments/assets/501d4aa6-f71d-4c10-bd1a-91eb3a3e6de7" />
+
+### 1.3: Add the ASM user and user groups.
+
+groupadd -g 54327 asmdba
+groupadd -g 54328 asmoper
+groupadd -g 54329 asmadmin
+
+These numbers are all specific permission for this groups. We need them like this. Also remember that downloading a pre-requisite package install all the user and user groups required automatically, but their permission will be different, so need to this manual step.
+
+<img width="617" height="110" alt="image" src="https://github.com/user-attachments/assets/cd3527de-06a6-4910-bce6-e6824a743717" />
+
+### 1.4: Add asmdba as a secondary group to oracle user.
+
+usermod -a -G asmdba oracle
+
+<img width="620" height="50" alt="image" src="https://github.com/user-attachments/assets/93db0cf8-c48e-462e-a034-6d2b0ec19fc8" />
+
+### 1.5: Add a grod user. Just like  
