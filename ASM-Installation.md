@@ -119,3 +119,7 @@ This oracleasm init means it will do the changes in the OS Kernel Layer. Then yo
 
 <img width="752" height="152" alt="image" src="https://github.com/user-attachments/assets/50593d9b-bc9e-4c82-b565-173b9fcb7c88" />
 
+After this shutdown the VM using init 0.
+
+## Step 4: Now up until now we were storing the database binary files in
+
