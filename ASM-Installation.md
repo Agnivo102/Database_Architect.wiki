@@ -121,5 +121,27 @@ This oracleasm init means it will do the changes in the OS Kernel Layer. Then yo
 
 After this shutdown the VM using init 0.
 
-## Step 4: Now up until now we were storing the database binary files in
+## Step 4: Now up until now we were storing the database binary files in dev-mapper-ol-root Logical Volume which is mounted on the / mount point, this is the place which contain the OS files itself required to run the OS, and we were storing our application files inside the OS controlled space. We need to put database files inside separate external storage now. So add new storage in our VM.
+
+Follow the same step we did before. Then start the VM again.
+
+## Step 5: Again login as root user to format the newly added disk for getting used by ASM, previously we let our OS take the extra space, now we will give it to ASM to use. Check the server uptime when it is started. 
+
+<pre>
+[root@localhost ~]# uptime
+ 19:54:19 up 4 min,  2 users,  load average: 0.29, 0.63, 0.33
+[root@localhost ~]# 
+<pre>
+
+Now see the available disks to our OS using fdisk -l
+
+<img width="974" height="746" alt="image" src="https://github.com/user-attachments/assets/6647a004-1238-46cd-baf6-c3ba8d12cbb6" />
+ 
+See /dev/sdb/ sdb(or storage device b) is our newly added disk. 
+
+## Step 6: Now I want to divide this 20 GB disk into 2 parts of 10 GB each, into sdb1 and sdb2. Use fdisk /dev/sdb
+
+<img width="872" height="802" alt="image" src="https://github.com/user-attachments/assets/e8f8a07e-3212-4873-b545-cab5651b91b2" />
+
+
 
