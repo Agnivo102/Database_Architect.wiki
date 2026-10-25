@@ -131,7 +131,7 @@ Follow the same step we did before. Then start the VM again.
 [root@localhost ~]# uptime
  19:54:19 up 4 min,  2 users,  load average: 0.29, 0.63, 0.33
 [root@localhost ~]# 
-<pre>
+</pre>
 
 Now see the available disks to our OS using fdisk -l
 
