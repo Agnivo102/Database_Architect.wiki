@@ -75,6 +75,8 @@ useradd -u 54331 -g oinstall -G dba, asmdba, asmoper, asmadmin, racdba, grid
 
 For Oracle home database without ASM:
 
+These are the normal things we know. But remember one things, in prganization this location of Oracle Home and Oracle base will be completely different than this, some organization /u01 will be /opt or /u03, check the oratab file to know the Oracle home location, this generic location we use is not default.
+
 mkdir -p /u01/app/oracle
 mkdir -p /u01/app/oracle/product/19/db
 chown -R oracle:oinstall /u01
