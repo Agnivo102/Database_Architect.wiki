@@ -225,5 +225,6 @@ Disk group is a logical entity, the phyisical disk /dev/sdb, and its partitions 
 
 Now we need to make the owner of this software to grid user from root user. 
 
+<img width="1050" height="347" alt="image" src="https://github.com/user-attachments/assets/2c2c9438-c255-4574-b472-f040e6a3f589" />
 
 
