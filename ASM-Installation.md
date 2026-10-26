@@ -227,4 +227,63 @@ Now we need to make the owner of this software to grid user from root user.
 
 <img width="1050" height="347" alt="image" src="https://github.com/user-attachments/assets/2c2c9438-c255-4574-b472-f040e6a3f589" />
 
+### Step 9: Now login as grid user and go inside /u01/app/grid/product/19/grip/ and run ./gridSetup.sh
+
+<img width="1607" height="877" alt="image" src="https://github.com/user-attachments/assets/79fc325d-5c3c-417c-8316-5cb7f311997c" />
+
+A graphical window will appear.
+
+## Step 10: Now follow the steps.
+
+<img width="802" height="615" alt="image" src="https://github.com/user-attachments/assets/8e59f5d3-3df0-44cf-89ca-34bb5fbcebf3" />
+
+The first option is for setting up Oracle Real Application Cluster(RAC, the one with multiple instances for a single database), 3rd option is for upgaradation like from 12c to 19c, last option is only for setting up the software only. We will choose the second option, this will configure oracle grid infrastructure for a standalone server:
+
+The core difference between these two options comes down to decoupling installation from configuration: "Software Only" just drops the application files onto the disk, while "Oracle Restart" drops the files and immediately builds the active background management engine for a standalone server.
+
+### 10.1: If the disk group name, different from what you have given change it,
+
+<img width="807" height="612" alt="image" src="https://github.com/user-attachments/assets/c8f3167c-cfa9-4793-b7ae-294b781bf63f" />
+
+Now the second option, types of reducdancy, select extrnal. 
+
+<img width="817" height="607" alt="image" src="https://github.com/user-attachments/assets/96ede228-eb47-4310-b1b4-3a12e7fdc854" />
+
+Now see we can't see the physical disk /dev/sdb1 which we uses to create the disk group DATA is not showing anywhere. Because the location has been different. Click on change discovery path.
+
+<img width="817" height="607" alt="image" src="https://github.com/user-attachments/assets/3cb667bf-06e5-4a31-a44d-74083f4cc971" />
+
+<img width="811" height="617" alt="image" src="https://github.com/user-attachments/assets/8fb7d6ba-e3e7-4a9e-a35a-c710f1553b69" />
+
+Change it to this path: /dev/oracleasm/disks/
+
+<img width="802" height="626" alt="image" src="https://github.com/user-attachments/assets/e0c77f37-7418-42e4-b16f-359d647a4844" />
+
+Click on ok, see the disks are showing up now:
+
+<img width="800" height="607" alt="image" src="https://github.com/user-attachments/assets/bff90c73-3590-4fe6-ae32-57673d3d05cf" />
+
+Now select on DATA disk. Click on Next.
+
+<img width="806" height="617" alt="image" src="https://github.com/user-attachments/assets/2602943d-321f-4bc5-8ce9-50d1da56dc02" />
+
+### 10.3: Now as before give the passwords for sys. Then click on next.
+
+<img width="802" height="612" alt="image" src="https://github.com/user-attachments/assets/4373d86e-b4a2-4bdd-8ac1-053aab4f15ff" />
+
+### 10.4: Now again skip the option like we used to do before for oracle enterprise manager and dont select this and click on next.
+
+<img width="806" height="622" alt="image" src="https://github.com/user-attachments/assets/5871ff39-b06a-476e-bced-0b4e37390ff5" />
+
+### 10.5: See this were the user groups were created during pre-requisite package download. Click on next.
+
+<img width="810" height="615" alt="image" src="https://github.com/user-attachments/assets/14196231-59ce-4a90-af19-653dcc953317" />
+
+### 10.6: This is the grid base location just like Oracle Base. Click on next.
+
+<img width="805" height="610" alt="image" src="https://github.com/user-attachments/assets/e2f70545-fb0d-4e0b-86ed-318142b5f5fc" />
+
+
+<img width="810" height="615" alt="image" src="https://github.com/user-attachments/assets/8c6e03a4-db33-44f8-8acb-8555c6b0cfed" />
+
 
