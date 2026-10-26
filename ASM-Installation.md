@@ -283,5 +283,29 @@ Now select on DATA disk. Click on Next.
 
 <img width="805" height="610" alt="image" src="https://github.com/user-attachments/assets/e2f70545-fb0d-4e0b-86ed-318142b5f5fc" />
 
+### 10.7: Skip this step or if you want you can select it, click on next.
 
+<img width="807" height="620" alt="image" src="https://github.com/user-attachments/assets/3ca9d385-25b6-45b9-a1df-043a95f2adb7" />
+
+### 10.8: Then a pre-requisite check is done. This warning is come, one is about physical memory and is showing not fixable, the another is about a package and it is flixable, as it is written under the fixable. Click on the fixable second option and click on fix and check again. 
+
+<img width="812" height="617" alt="image" src="https://github.com/user-attachments/assets/e4bc8d6e-82e3-4c7a-9322-52915776220a" />
+
+It is saying to run this script as a privileged user or root user on another terminal. Do it and click on ok. Click on ok. 
+
+<img width="802" height="612" alt="image" src="https://github.com/user-attachments/assets/23754798-ac2e-4ff6-b576-84450620005e" />
+
+<img width="926" height="127" alt="image" src="https://github.com/user-attachments/assets/bf1e41d9-31a1-4c94-9c0d-314171ec178a" />
+
+See now that warning is gone. Now for the unfixable one, click on ignore all. And click on next. Again click on ok for the new window. 
+
+<img width="806" height="612" alt="image" src="https://github.com/user-attachments/assets/aed0164a-7444-4d0c-ab65-a130d587ba7a" />
+
+Click on Install. 
+
+<img width="815" height="621" alt="image" src="https://github.com/user-attachments/assets/ec6a550a-6553-4b26-8545-9ea927bf5668" />
+
+
+
+<img width="807" height="622" alt="image" src="https://github.com/user-attachments/assets/9b19fd05-9c09-4c36-81a1-1e7ee46a8be2" />
 
