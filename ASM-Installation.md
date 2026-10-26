@@ -284,6 +284,4 @@ Now select on DATA disk. Click on Next.
 <img width="805" height="610" alt="image" src="https://github.com/user-attachments/assets/e2f70545-fb0d-4e0b-86ed-318142b5f5fc" />
 
 
-<img width="810" height="615" alt="image" src="https://github.com/user-attachments/assets/8c6e03a4-db33-44f8-8acb-8555c6b0cfed" />
-
 
