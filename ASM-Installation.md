@@ -219,6 +219,11 @@ We can't create 2 disk group on the same physical partiton, so to create this 2 
 
 Disk group is a logical entity, the phyisical disk /dev/sdb, and its partitions are physical entities where the data will be present. 
 
+## Step 8: Install the ASM or GRID Software. Unzip the grid software inside /u01/app/grid/product/19/grip/
+
+<img width="1685" height="162" alt="image" src="https://github.com/user-attachments/assets/f2b85e20-751a-4e4f-a407-a920b94d905c" />
+
+Now we need to make the owner of this software to grid user from root user. 
 
 
 
