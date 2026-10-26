@@ -23,27 +23,27 @@
 
 ### 1.1: Login as root and run : yum install -y oracle-database-preinstall-19c. We know yum is just a central Linux repository in internet which contains software in encrypted form so that we always get the genuine thing. So we are downloading the kernal changes and pre-requisites required to run the ASM Database like we did before when installing database. 
 
-<img width="1886" height="885" alt="image" src="https://github.com/user-attachments/assets/06be8134-9d0a-457b-940e-0dea88e767e4" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/06be8134-9d0a-457b-940e-0dea88e767e4" />
 
 ### 1.2: That was just the database installation pre-requisite which we did before. For ASM we need to install this separately: Run yum install -y oracleasm*
 
-<img width="1612" height="820" alt="image" src="https://github.com/user-attachments/assets/91b77b51-b9f1-4569-90d8-eb9184a669d9" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/91b77b51-b9f1-4569-90d8-eb9184a669d9" />
 
 Run yum install -y kmod-oracleasm*: This is just a package to manage and monitor the storage devices, when we add a file in ASM, it will help manage and monitor the things. 
 
-<img width="1900" height="747" alt="image" src="https://github.com/user-attachments/assets/e29a60e7-1989-499a-ab1e-5321cccf4208" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e29a60e7-1989-499a-ab1e-5321cccf4208" />
 
 #### Note: A small note, to see or current OS installed use cat /etc/os-release.
 
-<img width="592" height="482" alt="image" src="https://github.com/user-attachments/assets/062856ff-3882-47b3-a32f-7d034796bad4" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/062856ff-3882-47b3-a32f-7d034796bad4" />
 
 #### Note 2: To check the current version of kernel use uname -r
 
-<img width="427" height="50" alt="image" src="https://github.com/user-attachments/assets/b3a25f44-6e59-41cd-bd9a-21e98be91c90" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/b3a25f44-6e59-41cd-bd9a-21e98be91c90" />
 
 #### Note 3: To check the current packages installed in our OS based on a name use rmp -qa | grep name
 
-<img width="662" height="82" alt="image" src="https://github.com/user-attachments/assets/501d4aa6-f71d-4c10-bd1a-91eb3a3e6de7" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/501d4aa6-f71d-4c10-bd1a-91eb3a3e6de7" />
 
 ### 1.3: Add the ASM user and user groups.
 
@@ -53,23 +53,23 @@ groupadd -g 54329 asmadmin
 
 These numbers are all specific permission for this groups. We need them like this. Also remember that downloading a pre-requisite package install all the user and user groups required automatically, but their permission will be different, so need to this manual step.
 
-<img width="617" height="110" alt="image" src="https://github.com/user-attachments/assets/cd3527de-06a6-4910-bce6-e6824a743717" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cd3527de-06a6-4910-bce6-e6824a743717" />
 
 ### 1.4: Add asmdba as a secondary group to oracle user.
 
 usermod -a -G asmdba oracle
 
-<img width="620" height="50" alt="image" src="https://github.com/user-attachments/assets/93db0cf8-c48e-462e-a034-6d2b0ec19fc8" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/93db0cf8-c48e-462e-a034-6d2b0ec19fc8" />
 
 ### 1.5: Add a grid user. Just like oracle user is the OS super user for oracle database, grid user is the super user for oracle ASM. Activities for database prompt use oracle user, for activities in oracle ASM use grid user
 
 useradd -u 54331 -g oinstall -G dba, asmdba, asmoper, asmadmin, racdba, grid 
 
-<img width="1205" height="57" alt="image" src="https://github.com/user-attachments/assets/85ccd1ae-4742-4ca1-8fbb-0cb24a447783" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/85ccd1ae-4742-4ca1-8fbb-0cb24a447783" />
 
 ### 1.6: Change the password of the grid user.
 
-<img width="722" height="181" alt="image" src="https://github.com/user-attachments/assets/5c55b3f1-7d05-4121-b747-66ba5ceb2cd4" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/5c55b3f1-7d05-4121-b747-66ba5ceb2cd4" />
 
 ### 1.7: Create the directories for the database installation.
 
@@ -81,7 +81,8 @@ mkdir -p /u01/app/oracle
 mkdir -p /u01/app/oracle/product/19/db
 chown -R oracle:oinstall /u01
 </pre>
-<img width="782" height="122" alt="image" src="https://github.com/user-attachments/assets/47bd192c-0948-4189-88d1-3d27868d44e9" />
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/47bd192c-0948-4189-88d1-3d27868d44e9" />
 
 For ASM: For ASM and grid we also have to make them separate from without ASM
 <pre>
@@ -89,24 +90,25 @@ mkdir -p /u01/app/grid/product/19/grid
 chown -R grid:oinstall /u01/app/grid      //For ASM Binaries make grid user the owner.
 chmod -R 755 /u01      //Inside u01 directory whose owner is oracle user, the grid directory inside u01, app , its owner will be grid. 
 </pre>
-<img width="781" height="102" alt="image" src="https://github.com/user-attachments/assets/e9c1ef09-2fc9-4aa4-9cae-02728797177c" />
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e9c1ef09-2fc9-4aa4-9cae-02728797177c" />
 
 ## Step 2: Configure Oracle ASM. Run: oracleasm configure -i
 This configure the Oracle ASM, or set up the Filesystem like mkfs.xfs which configures a Logical Volume to work with XFS Filesystem, this will make the storage 
 
-<img width="952" height="265" alt="image" src="https://github.com/user-attachments/assets/f047f3e4-fa72-43aa-ad50-3b66b37d69ba" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f047f3e4-fa72-43aa-ad50-3b66b37d69ba" />
 
 There will be certain questions here which will detarmine this things: Default user to own the driver interface this means which user will manage the ASM Filesystem. The answer will be grid user. 
 
-<img width="952" height="307" alt="image" src="https://github.com/user-attachments/assets/5408e567-d2b1-453f-8005-db755b77d3bb" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/5408e567-d2b1-453f-8005-db755b77d3bb" />
 
 Default group to own the driver interface this means which user group will manage the ASM Filesystem. The answer will be oinstall user group as it makes sense, both oracle user and grid user falls under oinstall user group. 
 
-<img width="924" height="327" alt="image" src="https://github.com/user-attachments/assets/04d45a56-acef-443e-934d-fda9cdc08956" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/04d45a56-acef-443e-934d-fda9cdc08956" />
 
 Start Oracle ASM library driver on boot (y/n) [n] means
 
-<img width="907" height="412" alt="image" src="https://github.com/user-attachments/assets/2445933d-620b-48ec-946a-d786156e8d86" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/2445933d-620b-48ec-946a-d786156e8d86" />
 
 ## Step 3: Load/ Initiate Oracle ASM. Run:
 <pre>
@@ -117,7 +119,7 @@ shutdown -r now
 </pre>
 This oracleasm init means it will do the changes in the OS Kernel Layer. Then you need to restart the OS like to make some changes reflect in the database we need to restart the database we need to reatart the OS too here, to reflect the changes made on the OS. Either run the 1st command or the bottom 2 commands. The 2nd option will restart the VM entirely and will take a large time. So run oracleasm init, will do this without restarting the entire VM.  
 
-<img width="752" height="152" alt="image" src="https://github.com/user-attachments/assets/50593d9b-bc9e-4c82-b565-173b9fcb7c88" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/50593d9b-bc9e-4c82-b565-173b9fcb7c88" />
 
 After this shutdown the VM using init 0.
 
@@ -135,17 +137,17 @@ Follow the same step we did before. Then start the VM again.
 
 Now see the available disks to our OS using fdisk -l
 
-<img width="974" height="746" alt="image" src="https://github.com/user-attachments/assets/6647a004-1238-46cd-baf6-c3ba8d12cbb6" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/6647a004-1238-46cd-baf6-c3ba8d12cbb6" />
  
 See /dev/sdb/ sdb(or storage device b) is our newly added disk. 
 
 ## Step 6: Now I want to divide this 20 GB disk into 2 parts of 10 GB each, into sdb1 and sdb2. Use fdisk /dev/sdb
 
-<img width="872" height="802" alt="image" src="https://github.com/user-attachments/assets/e8f8a07e-3212-4873-b545-cab5651b91b2" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e8f8a07e-3212-4873-b545-cab5651b91b2" />
 
 Now n is for creating new partition so write n.
 
-<img width="615" height="152" alt="image" src="https://github.com/user-attachments/assets/33472b86-eaaa-4ad0-a3b6-cc4a3644c17c" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/33472b86-eaaa-4ad0-a3b6-cc4a3644c17c" />
 
 From there do that is everything default.
 
@@ -168,15 +170,15 @@ The Extended Partition Workaround (e): If you need 5 or more partitions, you sac
 
 .......................................................................................................................................................
 
-<img width="637" height="181" alt="image" src="https://github.com/user-attachments/assets/eba0fb1b-6ade-4863-b5a9-6a8ef54ad76c" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/eba0fb1b-6ade-4863-b5a9-6a8ef54ad76c" />
 
 Again give the default 1. 
 
-<img width="690" height="197" alt="image" src="https://github.com/user-attachments/assets/1fb01ee1-2a8a-4048-ac6c-edf055fa2e3e" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/1fb01ee1-2a8a-4048-ac6c-edf055fa2e3e" />
 
 Now see, it is saying to give the size of the 1st sector, just enter here and it will take the default value
 
-<img width="1064" height="257" alt="image" src="https://github.com/user-attachments/assets/e885b3d6-9666-4f9f-bccf-9ad0fd59b41c" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e885b3d6-9666-4f9f-bccf-9ad0fd59b41c" />
 
 This 2048 is actually a gap between sector 0 and sector 1, this 2048 is exactly 1 MB gap, The "Guard Zone" (Sectors 0 to 2047)
 That 2048-sector gap equals exactly 1 megabyte of storage. Modern operating systems and partitioning tools automatically leave this space empty for very important reasons:
@@ -185,31 +187,31 @@ Sector 0 is Preserved: Sector 0 sits right at the very beginning, holding the MB
 
 Now it says to give the size of the actual first partition:
 
-<img width="1062" height="437" alt="image" src="https://github.com/user-attachments/assets/a90b31f5-d5d9-4e49-b680-733371751c05" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/a90b31f5-d5d9-4e49-b680-733371751c05" />
 
 We give it 10 GB, and see the 1st partition is created, see second time its showing partition 2,
 
-<img width="1036" height="578" alt="image" src="https://github.com/user-attachments/assets/7822ba00-f4cc-4702-a689-0c8683f74e4e" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/7822ba00-f4cc-4702-a689-0c8683f74e4e" />
 
 By pressing enter the rest of the remaining space is taken by the OS to create the 2nd partiton, The press w and enter to save the changes on the disk (from the help m command, w is given to save the changes)
 
-<img width="1043" height="740" alt="image" src="https://github.com/user-attachments/assets/f6e2e44b-ec1a-4972-9c55-4c268396d4b2" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f6e2e44b-ec1a-4972-9c55-4c268396d4b2" />
 
 See the sdb got divided into 2 parts sdb1, sdb2.
 
-<img width="1107" height="706" alt="image" src="https://github.com/user-attachments/assets/7c60019d-5d0f-4b5d-9475-12d8ccf5da65" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/7c60019d-5d0f-4b5d-9475-12d8ccf5da65" />
 
 ## Step 7: Now we have to create disk group. Use the command oracleasm createdisk DATA /dev/sdb1
 
-<img width="726" height="105" alt="image" src="https://github.com/user-attachments/assets/321505ce-873f-4fa5-a163-17582c92ccfa" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/321505ce-873f-4fa5-a163-17582c92ccfa" />
 
 DATA will be the name of the disk created on the first partition sdb1, this is the naming convention but we can give other names as per requirement, this will hold the data files, control files, redo log files, etc, that why the name.
 
-<img width="527" height="86" alt="image" src="https://github.com/user-attachments/assets/79aa8f2d-7e94-4e00-a3af-d2c5c1c72eb5" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/79aa8f2d-7e94-4e00-a3af-d2c5c1c72eb5" />
 
 With this command **oracleasm listdisks** will give the currently created disks.
 
-<img width="710" height="97" alt="image" src="https://github.com/user-attachments/assets/23daad12-9a73-4dea-9bdd-74b3f894c4d7" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/23daad12-9a73-4dea-9bdd-74b3f894c4d7" />
 
 We created a second disk group FRA on the 2nd partition sdb2, by the name we understood that we will keep the backups, archive log files, second control files inside this disk.
 
