@@ -32,3 +32,4 @@ The database instance SGA, Background process all will run by the OS, but the ac
 
 ASM is in simple words a File system, a separate file system inside normal Linux Filesystem like ext4, xfs or brtfs, this File system is managed separately by Oracle not the Linux OS, so that OS error, storage error on OS etc will not affect the data. 
 
+And remember that Filesystem is not the OS itself, but filesystem is actually an application just like a browser or a game, it is separate from OS, but OS is the big boss which gives it access to the physical hardware and tell it work here. Oracle ASM also like ext4, xfs, brtfs is like that.
