@@ -451,4 +451,12 @@ They said to run this script as root user, so do this.
 
 ***
 
-<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ed8a8699-3a1d-4f71-89a0-ea782e3b8ed2" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3935a3d3-c8c0-47aa-9765-eb08a6b3689b" />
+
+***
+
+And click on Ok.
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/9536412c-f40c-47d4-915b-36e8aff1dd59" />
