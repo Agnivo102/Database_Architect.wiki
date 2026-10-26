@@ -143,5 +143,80 @@ See /dev/sdb/ sdb(or storage device b) is our newly added disk.
 
 <img width="872" height="802" alt="image" src="https://github.com/user-attachments/assets/e8f8a07e-3212-4873-b545-cab5651b91b2" />
 
+Now n is for creating new partition so write n.
+
+<img width="615" height="152" alt="image" src="https://github.com/user-attachments/assets/33472b86-eaaa-4ad0-a3b6-cc4a3644c17c" />
+
+From there do that is everything default.
+
+.......................................................................................................................................................
+
+### Note: Imagine your hard drive (/dev/sdb) as a massive, continuous highway of billions of tiny storage blocks called sectors (each typically 512 bytes), lined up one after another from sector 0 to the end of the disk. 
+
+The Physical Hardware Level (Sector 0)
+The very first sector on the hard drive (Sector 0) is called the Master Boot Record (MBR). Buried inside it is a tiny 64-byte table divided into exactly 4 slots. A slot is, like this:
+
+ slot 1 : sector 1 - sector 654, slot 2 : sector 655 - sector 879, slot 3 : sector 890 - sector 1654 , Slot 4 : sector 1655 - sector 2654
+
+Now, sector 0 slots is not modern table what we see on excel or on a relational database, but its not, its actually some kind of physical hardware hardcode, where a piece of silicon, is divided into 4 parts and a very specific maths circuit is drawn on it, this stores the default data that slot 1 room walls will be from here to here etc, this piece of silicon is placed on the hard drive itself on the computer. This is absolute basic thing of a computer and cannot be changed. 
+
+Every OS whether its the hyper efficient and versatile Linux or corporate specific OS like windows, this logic is actually fitted in all their building block itself, that always search for this specific silicon when you start working (this is written on the motherboard that look for this sector 0 when OS start working), this logic is completely if else level where 0 means not work and 1 means work, so if someone tries to change sector 0 then the entire OS will find 0 and not work, as if the building block collapses all of the building will collapse, anyone wants to change this fundamental thing or even create a copy of sector 0 hardware in a machine they literally have to create an OS from scratch to do this.
+
+This the primary partition p, the default option, the other extended option e, is this:
+
+The Extended Partition Workaround (e): If you need 5 or more partitions, you sacrifice one of your 4 slots for an "extended partition." The last slot will be a linked list which will point to the next partition one by one.
+
+.......................................................................................................................................................
+
+<img width="637" height="181" alt="image" src="https://github.com/user-attachments/assets/eba0fb1b-6ade-4863-b5a9-6a8ef54ad76c" />
+
+Again give the default 1. 
+
+<img width="690" height="197" alt="image" src="https://github.com/user-attachments/assets/1fb01ee1-2a8a-4048-ac6c-edf055fa2e3e" />
+
+Now see, it is saying to give the size of the 1st sector, just enter here and it will take the default value
+
+<img width="1064" height="257" alt="image" src="https://github.com/user-attachments/assets/e885b3d6-9666-4f9f-bccf-9ad0fd59b41c" />
+
+This 2048 is actually a gap between sector 0 and sector 1, this 2048 is exactly 1 MB gap, The "Guard Zone" (Sectors 0 to 2047)
+That 2048-sector gap equals exactly 1 megabyte of storage. Modern operating systems and partitioning tools automatically leave this space empty for very important reasons:
+
+Sector 0 is Preserved: Sector 0 sits right at the very beginning, holding the MBR map (Master Boot Record). By starting your partition at 2048, fdisk guarantees you never accidentally overwrite the master map.
+
+Now it says to give the size of the actual first partition:
+
+<img width="1062" height="437" alt="image" src="https://github.com/user-attachments/assets/a90b31f5-d5d9-4e49-b680-733371751c05" />
+
+We give it 10 GB, and see the 1st partition is created, see second time its showing partition 2,
+
+<img width="1036" height="578" alt="image" src="https://github.com/user-attachments/assets/7822ba00-f4cc-4702-a689-0c8683f74e4e" />
+
+By pressing enter the rest of the remaining space is taken by the OS to create the 2nd partiton, The press w and enter to save the changes on the disk (from the help m command, w is given to save the changes)
+
+<img width="1043" height="740" alt="image" src="https://github.com/user-attachments/assets/f6e2e44b-ec1a-4972-9c55-4c268396d4b2" />
+
+See the sdb got divided into 2 parts sdb1, sdb2.
+
+<img width="1107" height="706" alt="image" src="https://github.com/user-attachments/assets/7c60019d-5d0f-4b5d-9475-12d8ccf5da65" />
+
+## Step 7: Now we have to create disk group. Use the command oracleasm createdisk DATA /dev/sdb1
+
+<img width="726" height="105" alt="image" src="https://github.com/user-attachments/assets/321505ce-873f-4fa5-a163-17582c92ccfa" />
+
+DATA will be the name of the disk created on the first partition sdb1, this is the naming convention but we can give other names as per requirement, this will hold the data files, control files, redo log files, etc, that why the name.
+
+<img width="527" height="86" alt="image" src="https://github.com/user-attachments/assets/79aa8f2d-7e94-4e00-a3af-d2c5c1c72eb5" />
+
+With this command **oracleasm listdisks** will give the currently created disks.
+
+<img width="710" height="97" alt="image" src="https://github.com/user-attachments/assets/23daad12-9a73-4dea-9bdd-74b3f894c4d7" />
+
+We created a second disk group FRA on the 2nd partition sdb2, by the name we understood that we will keep the backups, archive log files, second control files inside this disk.
+
+We can't create 2 disk group on the same physical partiton, so to create this 2 disk groups, we needed to create 2 partitions. 
+
+Disk group is a logical entity, the phyisical disk /dev/sdb, and its partitions are physical entities where the data will be present. 
+
+
 
 
