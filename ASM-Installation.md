@@ -29,6 +29,8 @@
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/91b77b51-b9f1-4569-90d8-eb9184a669d9" />
 
+***
+
 Run yum install -y kmod-oracleasm*: This is just a package to manage and monitor the storage devices, when we add a file in ASM, it will help manage and monitor the things. 
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e29a60e7-1989-499a-ab1e-5321cccf4208" />
@@ -53,17 +55,23 @@ groupadd -g 54329 asmadmin
 
 These numbers are all specific permission for this groups. We need them like this. Also remember that downloading a pre-requisite package install all the user and user groups required automatically, but their permission will be different, so need to this manual step.
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/cd3527de-06a6-4910-bce6-e6824a743717" />
 
 ### 1.4: Add asmdba as a secondary group to oracle user.
 
 usermod -a -G asmdba oracle
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/93db0cf8-c48e-462e-a034-6d2b0ec19fc8" />
 
 ### 1.5: Add a grid user. Just like oracle user is the OS super user for oracle database, grid user is the super user for oracle ASM. Activities for database prompt use oracle user, for activities in oracle ASM use grid user
 
 useradd -u 54331 -g oinstall -G dba, asmdba, asmoper, asmadmin, racdba, grid 
+
+***
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/85ccd1ae-4742-4ca1-8fbb-0cb24a447783" />
 
@@ -84,6 +92,8 @@ chown -R oracle:oinstall /u01
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/47bd192c-0948-4189-88d1-3d27868d44e9" />
 
+***
+
 For ASM: For ASM and grid we also have to make them separate from without ASM
 <pre>
 mkdir -p /u01/app/grid/product/19/grid
@@ -96,17 +106,31 @@ chmod -R 755 /u01      //Inside u01 directory whose owner is oracle user, the gr
 ## Step 2: Configure Oracle ASM. Run: oracleasm configure -i
 This configure the Oracle ASM, or set up the Filesystem like mkfs.xfs which configures a Logical Volume to work with XFS Filesystem, this will make the storage 
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f047f3e4-fa72-43aa-ad50-3b66b37d69ba" />
+
+***
 
 There will be certain questions here which will detarmine this things: Default user to own the driver interface this means which user will manage the ASM Filesystem. The answer will be grid user. 
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/5408e567-d2b1-453f-8005-db755b77d3bb" />
+
+***
 
 Default group to own the driver interface this means which user group will manage the ASM Filesystem. The answer will be oinstall user group as it makes sense, both oracle user and grid user falls under oinstall user group. 
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/04d45a56-acef-443e-934d-fda9cdc08956" />
 
+***
+
 Start Oracle ASM library driver on boot (y/n) [n] means
+
+***
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/2445933d-620b-48ec-946a-d786156e8d86" />
 
@@ -119,7 +143,11 @@ shutdown -r now
 </pre>
 This oracleasm init means it will do the changes in the OS Kernel Layer. Then you need to restart the OS like to make some changes reflect in the database we need to restart the database we need to reatart the OS too here, to reflect the changes made on the OS. Either run the 1st command or the bottom 2 commands. The 2nd option will restart the VM entirely and will take a large time. So run oracleasm init, will do this without restarting the entire VM.  
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/50593d9b-bc9e-4c82-b565-173b9fcb7c88" />
+
+***
 
 After this shutdown the VM using init 0.
 
@@ -137,17 +165,27 @@ Follow the same step we did before. Then start the VM again.
 
 Now see the available disks to our OS using fdisk -l
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/6647a004-1238-46cd-baf6-c3ba8d12cbb6" />
  
+***
+
 See /dev/sdb/ sdb(or storage device b) is our newly added disk. 
 
 ## Step 6: Now I want to divide this 20 GB disk into 2 parts of 10 GB each, into sdb1 and sdb2. Use fdisk /dev/sdb
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e8f8a07e-3212-4873-b545-cab5651b91b2" />
 
+***
+
 Now n is for creating new partition so write n.
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/33472b86-eaaa-4ad0-a3b6-cc4a3644c17c" />
+
+***
 
 From there do that is everything default.
 
@@ -172,13 +210,23 @@ The Extended Partition Workaround (e): If you need 5 or more partitions, you sac
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/eba0fb1b-6ade-4863-b5a9-6a8ef54ad76c" />
 
+***
+
 Again give the default 1. 
+
+***
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/1fb01ee1-2a8a-4048-ac6c-edf055fa2e3e" />
 
+***
+
 Now see, it is saying to give the size of the 1st sector, just enter here and it will take the default value
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e885b3d6-9666-4f9f-bccf-9ad0fd59b41c" />
+
+***
 
 This 2048 is actually a gap between sector 0 and sector 1, this 2048 is exactly 1 MB gap, The "Guard Zone" (Sectors 0 to 2047)
 That 2048-sector gap equals exactly 1 megabyte of storage. Modern operating systems and partitioning tools automatically leave this space empty for very important reasons:
@@ -187,17 +235,31 @@ Sector 0 is Preserved: Sector 0 sits right at the very beginning, holding the MB
 
 Now it says to give the size of the actual first partition:
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/a90b31f5-d5d9-4e49-b680-733371751c05" />
+
+***
 
 We give it 10 GB, and see the 1st partition is created, see second time its showing partition 2,
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/7822ba00-f4cc-4702-a689-0c8683f74e4e" />
+
+***
 
 By pressing enter the rest of the remaining space is taken by the OS to create the 2nd partiton, The press w and enter to save the changes on the disk (from the help m command, w is given to save the changes)
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f6e2e44b-ec1a-4972-9c55-4c268396d4b2" />
 
+***
+
 See the sdb got divided into 2 parts sdb1, sdb2.
+
+***
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/7c60019d-5d0f-4b5d-9475-12d8ccf5da65" />
 
@@ -205,13 +267,23 @@ See the sdb got divided into 2 parts sdb1, sdb2.
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/321505ce-873f-4fa5-a163-17582c92ccfa" />
 
+***
+
 DATA will be the name of the disk created on the first partition sdb1, this is the naming convention but we can give other names as per requirement, this will hold the data files, control files, redo log files, etc, that why the name.
+
+***
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/79aa8f2d-7e94-4e00-a3af-d2c5c1c72eb5" />
 
+***
+
 With this command **oracleasm listdisks** will give the currently created disks.
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/23daad12-9a73-4dea-9bdd-74b3f894c4d7" />
+
+***
 
 We created a second disk group FRA on the 2nd partition sdb2, by the name we understood that we will keep the backups, archive log files, second control files inside this disk.
 
@@ -221,21 +293,29 @@ Disk group is a logical entity, the phyisical disk /dev/sdb, and its partitions 
 
 ## Step 8: Install the ASM or GRID Software. Unzip the grid software inside /u01/app/grid/product/19/grip/
 
-<img width="1685" height="162" alt="image" src="https://github.com/user-attachments/assets/f2b85e20-751a-4e4f-a407-a920b94d905c" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f2b85e20-751a-4e4f-a407-a920b94d905c" />
+
+***
 
 Now we need to make the owner of this software to grid user from root user. 
 
-<img width="1050" height="347" alt="image" src="https://github.com/user-attachments/assets/2c2c9438-c255-4574-b472-f040e6a3f589" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/2c2c9438-c255-4574-b472-f040e6a3f589" />
 
 ### Step 9: Now login as grid user and go inside /u01/app/grid/product/19/grip/ and run ./gridSetup.sh
 
-<img width="1607" height="877" alt="image" src="https://github.com/user-attachments/assets/79fc325d-5c3c-417c-8316-5cb7f311997c" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/79fc325d-5c3c-417c-8316-5cb7f311997c" />
+
+***
 
 A graphical window will appear.
 
 ## Step 10: Now follow the steps.
 
-<img width="802" height="615" alt="image" src="https://github.com/user-attachments/assets/8e59f5d3-3df0-44cf-89ca-34bb5fbcebf3" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8e59f5d3-3df0-44cf-89ca-34bb5fbcebf3" />
+
+***
 
 The first option is for setting up Oracle Real Application Cluster(RAC, the one with multiple instances for a single database), 3rd option is for upgaradation like from 12c to 19c, last option is only for setting up the software only. We will choose the second option, this will configure oracle grid infrastructure for a standalone server:
 
@@ -243,69 +323,132 @@ The core difference between these two options comes down to decoupling installat
 
 ### 10.1: If the disk group name, different from what you have given change it,
 
-<img width="807" height="612" alt="image" src="https://github.com/user-attachments/assets/c8f3167c-cfa9-4793-b7ae-294b781bf63f" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/c8f3167c-cfa9-4793-b7ae-294b781bf63f" />
+
+***
 
 Now the second option, types of reducdancy, select extrnal. 
 
-<img width="817" height="607" alt="image" src="https://github.com/user-attachments/assets/96ede228-eb47-4310-b1b4-3a12e7fdc854" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/96ede228-eb47-4310-b1b4-3a12e7fdc854" />
+
+***
 
 Now see we can't see the physical disk /dev/sdb1 which we uses to create the disk group DATA is not showing anywhere. Because the location has been different. Click on change discovery path.
 
-<img width="817" height="607" alt="image" src="https://github.com/user-attachments/assets/3cb667bf-06e5-4a31-a44d-74083f4cc971" />
+***
 
-<img width="811" height="617" alt="image" src="https://github.com/user-attachments/assets/8fb7d6ba-e3e7-4a9e-a35a-c710f1553b69" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3cb667bf-06e5-4a31-a44d-74083f4cc971" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8fb7d6ba-e3e7-4a9e-a35a-c710f1553b69" />
+
+***
 
 Change it to this path: /dev/oracleasm/disks/
 
-<img width="802" height="626" alt="image" src="https://github.com/user-attachments/assets/e0c77f37-7418-42e4-b16f-359d647a4844" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e0c77f37-7418-42e4-b16f-359d647a4844" />
+
+***
 
 Click on ok, see the disks are showing up now:
 
-<img width="800" height="607" alt="image" src="https://github.com/user-attachments/assets/bff90c73-3590-4fe6-ae32-57673d3d05cf" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/bff90c73-3590-4fe6-ae32-57673d3d05cf" />
+
+***
 
 Now select on DATA disk. Click on Next.
 
-<img width="806" height="617" alt="image" src="https://github.com/user-attachments/assets/2602943d-321f-4bc5-8ce9-50d1da56dc02" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/2602943d-321f-4bc5-8ce9-50d1da56dc02" />
 
 ### 10.3: Now as before give the passwords for sys. Then click on next.
 
-<img width="802" height="612" alt="image" src="https://github.com/user-attachments/assets/4373d86e-b4a2-4bdd-8ac1-053aab4f15ff" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/4373d86e-b4a2-4bdd-8ac1-053aab4f15ff" />
 
 ### 10.4: Now again skip the option like we used to do before for oracle enterprise manager and dont select this and click on next.
 
-<img width="806" height="622" alt="image" src="https://github.com/user-attachments/assets/5871ff39-b06a-476e-bced-0b4e37390ff5" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/5871ff39-b06a-476e-bced-0b4e37390ff5" />
 
 ### 10.5: See this were the user groups were created during pre-requisite package download. Click on next.
 
-<img width="810" height="615" alt="image" src="https://github.com/user-attachments/assets/14196231-59ce-4a90-af19-653dcc953317" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/14196231-59ce-4a90-af19-653dcc953317" />
 
 ### 10.6: This is the grid base location just like Oracle Base. Click on next.
 
-<img width="805" height="610" alt="image" src="https://github.com/user-attachments/assets/e2f70545-fb0d-4e0b-86ed-318142b5f5fc" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e2f70545-fb0d-4e0b-86ed-318142b5f5fc" />
 
 ### 10.7: Skip this step or if you want you can select it, click on next.
 
-<img width="807" height="620" alt="image" src="https://github.com/user-attachments/assets/3ca9d385-25b6-45b9-a1df-043a95f2adb7" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3ca9d385-25b6-45b9-a1df-043a95f2adb7" />
 
 ### 10.8: Then a pre-requisite check is done. This warning is come, one is about physical memory and is showing not fixable, the another is about a package and it is flixable, as it is written under the fixable. Click on the fixable second option and click on fix and check again. 
 
-<img width="812" height="617" alt="image" src="https://github.com/user-attachments/assets/e4bc8d6e-82e3-4c7a-9322-52915776220a" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e4bc8d6e-82e3-4c7a-9322-52915776220a" />
+
+***
 
 It is saying to run this script as a privileged user or root user on another terminal. Do it and click on ok. Click on ok. 
 
-<img width="802" height="612" alt="image" src="https://github.com/user-attachments/assets/23754798-ac2e-4ff6-b576-84450620005e" />
+***
 
-<img width="926" height="127" alt="image" src="https://github.com/user-attachments/assets/bf1e41d9-31a1-4c94-9c0d-314171ec178a" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/23754798-ac2e-4ff6-b576-84450620005e" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/bf1e41d9-31a1-4c94-9c0d-314171ec178a" />
+
+***
 
 See now that warning is gone. Now for the unfixable one, click on ignore all. And click on next. Again click on ok for the new window. 
 
-<img width="806" height="612" alt="image" src="https://github.com/user-attachments/assets/aed0164a-7444-4d0c-ab65-a130d587ba7a" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/aed0164a-7444-4d0c-ab65-a130d587ba7a" />
+
+***
 
 Click on Install. 
 
-<img width="815" height="621" alt="image" src="https://github.com/user-attachments/assets/ec6a550a-6553-4b26-8545-9ea927bf5668" />
+***
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ec6a550a-6553-4b26-8545-9ea927bf5668" />
 
+### 10.9: Now that this error come.
 
-<img width="807" height="622" alt="image" src="https://github.com/user-attachments/assets/9b19fd05-9c09-4c36-81a1-1e7ee46a8be2" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/92645088-ae63-4e07-a986-c2196d1994b7" />
 
+***
+
+It says no such file or directory, this means this directory is not there. So just create the directory.
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ac8ecd8e-fa4c-4de2-814f-17af5c0b5a7a" />
+
+***
+
+Here we tried to create the oraInventory directory under /u01/app, it showed permission denied for grid user, so we login to oracle user create the directory and give all users of oinstall group (grid user also belongs to oinstall group) the permission set of read, write and execute so that grid user can access this one for installation.
+
+As the error comes the GUI will exist itself. Again follow the earlier steps and it will be successful. See the installation is in progress. 
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3d76da33-dbb8-4a26-80a7-3b5682b8e4ef" />
+
+***
+
+They said to run this script as root user, so do this.
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/67365ac3-af2e-4eb2-9189-e33b3dc9f9c4" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ed8a8699-3a1d-4f71-89a0-ea782e3b8ed2" />
