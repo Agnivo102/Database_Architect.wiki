@@ -17,6 +17,10 @@ So when the database has a problem that will also our be our step to correct it.
 
 The most popular report, when there is a problem with the database any performance issue, we will generate this report. This stands for Automatic workload repository.
 
+### How to generate AWR Report:
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e4a31e60-0170-4e48-bc6c-7d01ce7c9ded" />
+
 2. ASH
 3. ADDM
 4. SQL TUNING ADVISORY
