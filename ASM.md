@@ -32,6 +32,10 @@ See all this details about prod database like its home location, instance name, 
 
 srvctl stop database -d prod
 
+For some reason the prod database showed this error. Lets try it with this database.
+
+
+<img width="830" height="535" alt="image" src="https://github.com/user-attachments/assets/410b52f9-41e4-4e1e-b5ae-bdb148e5d212" />
 
 
 Imagine somewhat made a mistake and forget to add + sign before the disk group name, this is a human error and this can happen. This would let to a data file being created inside the OS Filesystem, and this can drain the space needs for the OS to run. So if that happens we need to move this data file as it is as there can be important data inside, to the ASM Disk. 
