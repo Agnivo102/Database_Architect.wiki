@@ -22,20 +22,41 @@ Now to stop a database configured on top of ASM to shutdown never use shutdown o
 
 srvctl config database (//We can see the currently present databases in current server)
 
-<img width="573" height="83" alt="image" src="https://github.com/user-attachments/assets/569a85e4-8201-438b-8464-82043bc281bf" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/569a85e4-8201-438b-8464-82043bc281bf" />
+
+***
 
 srvctl config database -d prod (//We can see the details of the database name we give)
 
-<img width="678" height="455" alt="image" src="https://github.com/user-attachments/assets/5731e1de-d419-4c95-a082-9c762fb8c26e" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/5731e1de-d419-4c95-a082-9c762fb8c26e" />
+
+***
 
 See all this details about prod database like its home location, instance name, parameters, location of spfile, role of the databases, disk groups it is taking. 
 
 srvctl stop database -d prod
 
-For some reason the prod database showed this error. Lets try it with this database.
+For some reason the prod database showed this error. 
 
+***
 
-<img width="830" height="535" alt="image" src="https://github.com/user-attachments/assets/410b52f9-41e4-4e1e-b5ae-bdb148e5d212" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/bba6cf41-7b36-48bd-aec1-5d90b669d728" />
+
+***
+
+Lets try it with this database.
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/12e55da0-0a59-4495-b7e4-69a4d5f35cee" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/410b52f9-41e4-4e1e-b5ae-bdb148e5d212" />
 
 
 Imagine somewhat made a mistake and forget to add + sign before the disk group name, this is a human error and this can happen. This would let to a data file being created inside the OS Filesystem, and this can drain the space needs for the OS to run. So if that happens we need to move this data file as it is as there can be important data inside, to the ASM Disk. 
