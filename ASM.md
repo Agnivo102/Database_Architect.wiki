@@ -305,3 +305,8 @@ It got started properly and also in alert log showed it mounted by ASMD. And aga
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/316792b6-4d55-4a8f-8678-6f43c06b6996" />
 
+# ASM Monitoring:
+
+SELECT NAME, STATE, TYPE, ROUND(TOTAL_MB / 1024, 2) "SIZE_GB", ROUND(FREE_MB / 1024, 2) "AVAILABLE_GB", ROUND((total_mb - free_mb) / total_mb * 100, 2) AS "USED%" FROM v$asm diskgroup;
+
+
