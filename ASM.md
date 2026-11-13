@@ -70,11 +70,23 @@ With normal shutdown some of the processes wont shutdown, and they will up an ru
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/91408188-d34d-4ef5-a60e-f9b57d6b109a" />
 
+These srvctl and crsctl are all part of the Oracle High Availability service, this OHAS's purpose is if the server is shutdown or restarts all the services for ASM will bed started automatically on boot. 
+
 Now if srvctl is taking too much time to shutdown use shutdown immediate to shutdown the database, and if it is taking too much time then use shutdown abort to shutdown the database, yes shutdown abort which will not even fire the Force Checkpoint during shutdown, if there is no other way like if resources is occupied with some other transactions or there is some lock, then shutdown immediate may take time and it may increase to 1 hour or 2 hour. Don't wait for that long, maximum we can wait upto 20 minute. Then try shutdown abort. We can do that. But one important thing, if we did shutdown abort then use startup command to manually start the database instead of srvctl. 
 
 ### Important Note about shutdown abort:
 
-Lets clear one misconception about shutdown abort. 
+Lets clear one misconception about shutdown abort. We know this shutdown doesnt fire the force checkpoint which causes the control file, data file and log files to be not in sync during shutdown, but this doesn't break the database. During the next startup SMON will automatically recover the instance, because the thing that force checkpoint does i,e checkpoint information (Checkpoint SCN, checkpoint time, Redo log thread information, Redo log sequence information, Control-file checkpoint record, Datafile-header checkpoint record) all these information are alredy in the redo logs and archived log files. SMON sees the archived logs and will do the instance recovery (this process is mostly same as recover database we do during RMAN Backup where they check the archived logs and apply those changes in the datafiles and control files) automatically. So shutdown abort can be used if necessary as this will not break the database. 
+
+If shutdown abort also taking a lot of time due to some reason (like imagine the RAM is blocked and no empty space is remaining, in that scenario we need to forcefully shutdown right?, this is the same in database) then we need to kill the database process from OS Level. Like use ps -ef
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/9a310df3-74f4-4b81-8064-876fdbf8ed0c" />
+
+Then kill -9 PID, we need to kill the database processes from OS Level. 
+
+### When to use abort or OS Level process kill:
+
+See like in said before doing any production database shutdown always take permission from customer, but in scenarios where you are doing any patching activities, there is a total of 3 hours downtime, but we are seeing shutdown immediate is taking 1 hour of time, and for our patching we need a minimum of 3 hours, so if we wait for 1 hour then database downtime will increase to 1 more hour time from what they gave permission. In that scenario we have to use any way like first shutdown abort and if it doesnt work then from the OS Level to shutdown the database, DBA have the authority to do that. 
 
 Imagine somewhat made a mistake and forget to add + sign before the disk group name, this is a human error and this can happen. This would let to a data file being created inside the OS Filesystem, and this can drain the space needs for the OS to run. So if that happens we need to move this data file as it is as there can be important data inside, to the ASM Disk. 
 
@@ -86,5 +98,44 @@ Imagine somewhat made a mistake and forget to add + sign before the disk group n
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/88967dce-4a46-48c8-8166-3a9483945c06" />
 
+# Views to be used in ASM Instance:
 
+### v$asm_disks:
 
+select name, path, header_status, mode_status, state, total_mb, free_mb from v$asm_disk;
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3eb82566-b814-44da-b232-5d9084b21986" />
+
+The header status tells that whether the disk is a member of a disk group or not, it means whether it already configured by ASM Filesystem and is added under a disk group or not, if we had a disk which has currently the label for ASM but is still not configured by the ASM Filesystem and is not attached to any disk group then it would have showed provisioned. 
+
+# To Disable and Enable Oracle High Availability Services:
+
+As we said OHAS's purpose is if the server is shutdown or restarts all the services for ASM will bed started automatically on boot. If we want to disable this, and make it so that it will only start when we say then run crsctl disable has
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8e4deef9-575d-462a-856e-470e0bcad91e" />
+
+***
+
+Now if the server restarts the High avaiability services and ASM will not start automatically. We can manually start and stop it, 
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ad951582-f266-463f-8e4a-53f0a7ed06b8" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8948fc0b-6fa1-4472-b382-1fd550eb5caf" />
+
+***
+
+But to re-enable the autostart use crsctl enable has
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/de5f36cc-476d-45ee-b899-a83fd68a97f5" />
+
+***
+
+Now the autostart is enabled again. 
