@@ -192,4 +192,6 @@ See all these details are similar to how OS Filesystem recognize and organize fi
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3530f39c-64be-4995-ae0e-3d0f6eb6bc0a" />
 
+***
+
 Now what if we unmount this DATA Disk group while the database is running. Remember the database is actively using this disk group. So we can do that, but the the running tranaction data will have no where to go causing error. SO only unmount disk group which is used by a database only after shutting down the database and firing the force checkpoint and save our data in the physical disk properly. 
