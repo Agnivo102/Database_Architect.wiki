@@ -309,4 +309,13 @@ It got started properly and also in alert log showed it mounted by ASMD. And aga
 
 SELECT NAME, STATE, TYPE, ROUND(TOTAL_MB / 1024, 2) "SIZE_GB", ROUND(FREE_MB / 1024, 2) "AVAILABLE_GB", ROUND((total_mb - free_mb) / total_mb * 100, 2) AS "USED%" FROM v$asm diskgroup;
 
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8b10b7e8-558a-467d-a06b-2bd2a4fd1bef" />
+
+***
+
+See the Disk groups name, whether it is mounted or not, what is its redundancy type, what is its total size, how much is used and used %. In companies, there are processes in place, if this used% reached 80% DBA will get a email alert, if its 85% DBA will have to look into it immediately. if its 90% then DBA will have to take care of it. Then we need to follow those steps like we did before, like compress backup archivelogs, clean bavcked up archive logs, clean the audit trail logs which has passed its retention period, delete the trace and trm files according to the client policy all these thimgs and everything as much as client allows. Now if there is nothing to clean here then DBA need to ask the storage team for a new disk. 
+
+Now by seeing the image, do you know how much GB will be the size of the new disk will be? Its 10 GB bevcause these disks are also 10 GB. 
 
