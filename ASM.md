@@ -154,9 +154,7 @@ Now the autostart is enabled again.
 
 Imagine somewhat made a mistake and forget to add + sign before the disk group name, this is a human error and this can happen. This would let to a data file being created inside the OS Filesystem, and this can drain the space needs for the OS to run. So if that happens we need to move this data file as it is as there can be important data inside, to the ASM Disk. 
 
-### Command when that datafile's tablespace doesn't exist inside ASM:
-
-alter database move datafile '/u01/app/oracle/product/19/dbhome_1/dbs/DATA' as '+DATA';
+alter database move datafile '/u01/app/oracle/product/19/dbhome_1/dbs/DATA' to '+DATA';
 
 ***
 
@@ -166,6 +164,6 @@ alter database move datafile '/u01/app/oracle/product/19/dbhome_1/dbs/DATA' as '
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/88967dce-4a46-48c8-8166-3a9483945c06" />
 
-### Command when that datafile's tablespace exist inside ASM:
+***
 
-
+See it got moved to the ASM Disk from OS Filesystem. We never need to or should rm to delete a datafile, as see when we create a datafile, that info got stored in control file, so if we delete datafile with rm then it will not even mount the DB as it will expect the dbs location to have a file, and its not present here. In that situation we have corrupted our database and we need to restore the datafile from backup to open the database. Using move, that location change is also updated on the control file.
