@@ -169,3 +169,27 @@ alter database move datafile '/u01/app/oracle/product/19/dbhome_1/dbs/DATA' to '
 See it got moved to the ASM Disk from OS Filesystem. We never need to or should rm to delete a datafile, as see when we create a datafile, that info got stored in control file, so if we delete datafile with rm then it will not even mount the DB as it will expect the dbs location to have a file, and its not present here. In that situation we have corrupted our database and we need to restore the datafile from backup to open the database. Using move, that location change is also updated on the control file.
 
 Also see in the OS level where we created the DATA file in dbs location, the owner is showing oracle asmadmin instead of oracle oinstall. This is due t fact that the tablespace is in the ASM, and we created a file belonging to it in the filesystem, to manage this has to be integrated with ASM, for that integration oracle user's secondary user group asmadmin, this asmadmin user groups manages the integration of the database with ASM, so that oracle engine can integrate that the tablespace is in ASM disk and one of its files is here on OS Filesystem dbs location, so that later we can move to the ASM, this integration is required, for that asmadmin user group is used instead of oinstall group. 
+
+# ASM Disk group details:
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/387849c1-435a-4725-88a0-f388bc574cab" />
+
+***
+
+We can recognise lsdg. But we can also recognize cd DATA/ and ls -l right. These are standard Linux commands we know. ASCMD has these basic Linux commands to use, we we can use cd to to inside a disk group and see its contents. A disk group is a logical entity, similar to a directory, its contents are physical disks and files, also disk are also files to Linux. 
+
+Inside ASM sub-directory it has ASM Details, inside DEV it has dev Database files, and the last is a password file for ASM.
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/de70b0dc-938a-4b6d-b317-4ac05a792526" />
+
+***
+
+See all these details are similar to how OS Filesystem recognize and organize files.
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3530f39c-64be-4995-ae0e-3d0f6eb6bc0a" />
+
+Now what if we unmount this DATA Disk group while the database is running. Remember the database is actively using this disk group. So we can do that, but the the running tranaction data will have no where to go causing error. SO only unmount disk group which is used by a database only after shutting down the database and firing the force checkpoint and save our data in the physical disk properly. 
