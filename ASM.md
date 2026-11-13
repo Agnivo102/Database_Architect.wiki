@@ -18,7 +18,7 @@ Local resources has information related to many things. First and Second one is 
 
 Inside cluster resources the last one is my database, my server currently has only one database, so one is showing, if multiple Database were configured over ASM, we could have seen all from here, The status of the DB is showing online that means it is running, the name of the server host1, state is open and it is also showing the home location. We can see all this information from this single command, by the way this is only available for ASM and databases configiured over ASM. The entries in the down like cssd, diskmon, evmd we have seen this here:
 
-<img width="1900" height="285" alt="image" src="https://github.com/user-attachments/assets/6773551f-75e6-4466-b9e5-8d408659c34f" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/6773551f-75e6-4466-b9e5-8d408659c34f" />
 
 See we can see cssd and evmd here, all these are daemon process, all these processes belong to High Availability Services and is for Oracle Real Application Cluster(RAC). 
 
@@ -88,16 +88,6 @@ Then kill -9 PID, we need to kill the database processes from OS Level.
 
 See like in said before doing any production database shutdown always take permission from customer, but in scenarios where you are doing any patching activities, there is a total of 3 hours downtime, but we are seeing shutdown immediate is taking 1 hour of time, and for our patching we need a minimum of 3 hours, so if we wait for 1 hour then database downtime will increase to 1 more hour time from what they gave permission. In that scenario we have to use any way like first shutdown abort and if it doesnt work then from the OS Level to shutdown the database, DBA have the authority to do that. 
 
-Imagine somewhat made a mistake and forget to add + sign before the disk group name, this is a human error and this can happen. This would let to a data file being created inside the OS Filesystem, and this can drain the space needs for the OS to run. So if that happens we need to move this data file as it is as there can be important data inside, to the ASM Disk. 
-
-***
-
-<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/80956edf-767e-4656-a9db-53902a47db06" />
-
-***
-
-<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/88967dce-4a46-48c8-8166-3a9483945c06" />
-
 # Views to be used in ASM Instance:
 
 ### v$asm_disks:
@@ -139,3 +129,15 @@ But to re-enable the autostart use crsctl enable has
 ***
 
 Now the autostart is enabled again. 
+
+# Move Datafile from Filsystem to ASM:
+
+Imagine somewhat made a mistake and forget to add + sign before the disk group name, this is a human error and this can happen. This would let to a data file being created inside the OS Filesystem, and this can drain the space needs for the OS to run. So if that happens we need to move this data file as it is as there can be important data inside, to the ASM Disk. 
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/80956edf-767e-4656-a9db-53902a47db06" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/88967dce-4a46-48c8-8166-3a9483945c06" />
