@@ -156,7 +156,8 @@ Imagine somewhat made a mistake and forget to add + sign before the disk group n
 
 ### Command when that datafile's tablespace doesn't exist inside ASM:
 
-alter 
+alter database move datafile '/u01/app/oracle/product/19/dbhome_1/dbs/DATA' as '+DATA';
+
 ***
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/80956edf-767e-4656-a9db-53902a47db06" />
@@ -167,5 +168,4 @@ alter
 
 ### Command when that datafile's tablespace exist inside ASM:
 
-alter database create datafile '/u01/app/oracle/product/19/dbhome_1/dbs/DATA' as '+DATA';
 
