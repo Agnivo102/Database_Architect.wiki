@@ -1,4 +1,8 @@
+# Clusterware resources and Local Resources:
+
 We know that ASM is a clusterware resources, it means there are multiple background process running to initiate the ASM and multiple databases can use a single ASM Instance and Disk Group. To check the services of all the configuration that has happened till date. Use this command:
+
+## Check the status for the resources with ASM:
 
 crsctl stat res -t OR crsctl status resource -t
 
@@ -14,6 +18,8 @@ crsctl stat res -t OR crsctl status resource -t
 
 Now the first one has the local resources and the second one is the cluster resources. 
 
+## Local Resources and Cluster Resources:
+
 Local resources has information related to many things. First and Second one is our Disk groups we have, the status is online it means it is mounted (we can see this disk group details from asmcmd). The second one is Listener and it is also shown online, The third one is the ASM Instance.
 
 Inside cluster resources the last one is my database, my server currently has only one database, so one is showing, if multiple Database were configured over ASM, we could have seen all from here, The status of the DB is showing online that means it is running, the name of the server host1, state is open and it is also showing the home location. We can see all this information from this single command, by the way this is only available for ASM and databases configiured over ASM. The entries in the down like cssd, diskmon, evmd we have seen this here:
@@ -21,6 +27,8 @@ Inside cluster resources the last one is my database, my server currently has on
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/6773551f-75e6-4466-b9e5-8d408659c34f" />
 
 See we can see cssd and evmd here, all these are daemon process, all these processes belong to High Availability Services and is for Oracle Real Application Cluster(RAC). 
+
+## Way to startup and shutdown database configured on top of ASM:
 
 Now to stop a database configured on top of ASM to shutdown never use shutdown or any of its options. Use the command: 
 
@@ -68,9 +76,21 @@ See this worked. Always use srvctl stop database -d DBNAME to stop a database th
 
 With normal shutdown some of the processes wont shutdown, and they will up an running, remember inside the ASM instance if we use the shutdown the High Availability services processes won't stop, and we need to use crsctl stop has to properly stop all of them, this is for the same reason, oracle highly recomends to use srvctl stop database -d DBName and srvctl start database -d DBName for shutdown and starting up Databases configured on top of ASM.
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/91408188-d34d-4ef5-a60e-f9b57d6b109a" />
 
-These srvctl and crsctl are all part of the Oracle High Availability service, this OHAS's purpose is if the server is shutdown or restarts all the services for ASM will bed started automatically on boot. 
+***
+
+These srvctl and crsctl are all part of the Oracle High Availability service, this OHAS's purpose is if the server is shutdown or restarts all the services for ASM will bed started automatically on boot. Database configured on top ASM can start autonmatically with High Availavility services depending on its configuration. Check here on the output of srvctl config database -d dev:
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/9799f6f1-99a0-4da9-9648-3138b29be151" />
+
+***
+
+See if the management policy is automatic it will AutoStart with OHAS and ASM when server restarts. If its manual then it will not autostart and we need to do it manually. 
 
 Now if srvctl is taking too much time to shutdown use shutdown immediate to shutdown the database, and if it is taking too much time then use shutdown abort to shutdown the database, yes shutdown abort which will not even fire the Force Checkpoint during shutdown, if there is no other way like if resources is occupied with some other transactions or there is some lock, then shutdown immediate may take time and it may increase to 1 hour or 2 hour. Don't wait for that long, maximum we can wait upto 20 minute. Then try shutdown abort. We can do that. But one important thing, if we did shutdown abort then use startup command to manually start the database instead of srvctl. 
 
@@ -134,6 +154,9 @@ Now the autostart is enabled again.
 
 Imagine somewhat made a mistake and forget to add + sign before the disk group name, this is a human error and this can happen. This would let to a data file being created inside the OS Filesystem, and this can drain the space needs for the OS to run. So if that happens we need to move this data file as it is as there can be important data inside, to the ASM Disk. 
 
+### Command when that datafile's tablespace doesn't exist inside ASM:
+
+alter 
 ***
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/80956edf-767e-4656-a9db-53902a47db06" />
@@ -141,3 +164,8 @@ Imagine somewhat made a mistake and forget to add + sign before the disk group n
 ***
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/88967dce-4a46-48c8-8166-3a9483945c06" />
+
+### Command when that datafile's tablespace exist inside ASM:
+
+alter database create datafile '/u01/app/oracle/product/19/dbhome_1/dbs/DATA' as '+DATA';
+
