@@ -192,6 +192,116 @@ See all these details are similar to how OS Filesystem recognize and organize fi
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3530f39c-64be-4995-ae0e-3d0f6eb6bc0a" />
 
+# Dismount and mount a ASM Disk:
+
+Now what if we unmount this DATA Disk group while the database is running. Remember the database is actively using this disk group. So we can do that, but the the running tranaction data will have no where to go causing error. SO only unmount disk group which is used by a database only after shutting down the database and firing the force checkpoint and save our data in the physical disk properly.
+
+Lets try to unmount the FRA disk group which is actively used by the Database. The command is alter dismount FRA diusmount; (this will be run from sqlplus)
+
 ***
 
-Now what if we unmount this DATA Disk group while the database is running. Remember the database is actively using this disk group. So we can do that, but the the running tranaction data will have no where to go causing error. SO only unmount disk group which is used by a database only after shutting down the database and firing the force checkpoint and save our data in the physical disk properly. 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/5bb0915a-8654-4500-a57e-ace8f97f4991" />
+
+***
+
+See it stops us with the error. Now there is an option where we can use:
+
+alter diskgroup FRA dismount force;
+
+This will dismount the disk group which is currently actively used by the database. But this would also result in data loss and database isnatnce down. So dont do this. Instead stop the dataase if you need to dismount it.
+
+Lets stop the database then try to dismount it.
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/86880c9d-7143-447d-92fa-2326647a5e87" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/34e7d7cd-bcb9-46f4-be64-15539e1f13f8" />
+
+***
+
+See this got dismounted normally. We cant event see the FRA Disk group from asmcmd lsdg. 
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/2d3455d6-cdd3-4b04-8be1-ee368b4c33df" />
+
+***
+
+To again mount the disk group we need to use 
+alter diskgroup FRA mount;
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/61d3d012-35c4-48ed-8846-95c2a61c09e3" />
+
+***
+
+And see FRA is again visible inside asmcmd lsdg.
+
+Now in real life production database, suppose we used crsctl start has, this started the ASM but sometimes ASM can't be started automatically due ti some disk group issue, like any disk group cant be mounted automatically. In that time we need manually mount the disk group. Then ASM will start then.
+
+# Experiment with disk group mount and database starting up:
+
+I dismounted the FRA diskgroup which is actively used by the database.
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8a6657e1-d263-4ae9-b821-28839328377d" />
+
+***
+
+Then I turned on the database using srvctl start database -d dev. Then I was keeping eye on the alert log. See this specific part.
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/b001bb7f-4d7c-428d-b7b9-2d04e56b025c" />
+
+***
+
+This part specifically showed that ASMD mount disk group 1 DATA and its success. DATA disgroup was already mount. But FRA was not mounted, I manually dismounted FRA. But it also showed ASMD Mounted Disk group 2 FRA and its success. 
+
+Another thig, after database started I checked the recovery file des parameter, and sure, it is showing FRA Disk there.
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e570aef1-0956-4904-8f59-712a8751999b" />
+
+***
+
+I also cheched from the asmcmd and see that FRA is mounted there. See, the 1st command where I dismounted FRA and didn't mount it manually. This showed that database startup using srvctl automatically moumted the disk group FRA.
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/9bdf086d-1804-4cdb-83ca-d3828c7512b9" />
+
+***
+
+Now I again tried this with startup command to see whether it will do the automount as srvctl does?
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/440e0ce3-72a2-4564-b95d-4ac88366e61f" />
+
+***
+
+I again dismount and even see with asmcmd that it is dismounted.
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/de2ad936-b90a-4633-b709-d091e9f09cff" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/53d4abc1-d2eb-4b46-8c03-721d6f20f17f" />
+
+***
+
+It got started properly and also in alert log showed it mounted by ASMD. And again the FRA got auto-mounted.
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/316792b6-4d55-4a8f-8678-6f43c06b6996" />
+
