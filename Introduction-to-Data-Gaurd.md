@@ -31,9 +31,20 @@ Now we can configure more than 2 data centres in our Disaster recovery data guar
 
 ## How will the system knows where to ship:
 
-Like to ship a parcel from one place to another we need to know the destination address, similarly for data shipping we need the address for the destination data center , or we need the Ip address of the destination data center. So the system and we need a place where can see the Ips of diffeent data centers where the data will be shipped. 
+Like to ship a parcel from one place to another we need to know the destination address, similarly for data shipping we need the address for the destination data center, or we need the Ip address of the destination data center. So, the system and we need a place where can see the Ips of different data centers where the data will be shipped. So, for proper replication the data centre servers must know each other's location and their hostname (would you let any stranger enter your house, only if the stranger know your address and knows you then would you let them enter, similarly both servers must know each other's Ip address and location to facilitate bidirectional replication between them. 
 
+### Where can we see the Ip address and hostname multiple servers from each server?
 
-Note: See the cpu hardware details of the machine powering the linux: Use the command lscpu
+Inside the file /etc/hosts
 
-<img width="1901" height="732" alt="image" src="https://github.com/user-attachments/assets/205a5c13-e25b-4d17-b585-94977a35ec64" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/260268db-34a2-4300-b4e1-0c314ad92e42" />
+
+***
+
+These  are just generic ones, as our database is not a production database with data guard, and we have no other connections, but if it was one, then we could have seen many things.
+
+## Note: See the CPU hardware details of the machine powering the Linux: Use the command lscpu
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/205a5c13-e25b-4d17-b585-94977a35ec64" />
