@@ -43,7 +43,7 @@ Inside the file /etc/hosts
 
 ***
 
-These  are just generic ones, as our database is not a production database with data guard, and we have no other connections, but if it was one, then we could have seen many things.
+These  are just generic ones, as our database is not a production database with data guard, and we have no other connections, but if it was one, then we could have seen many things. /etc/hosts shows all the Ip addresses hostnames of the servers who are permitted to connect to our database server. We can see all the application servers (computer which are hosting the application like web application, desktop applications, mobile application connected to the database) which can connect to  the database servers we can see all of these from /etc/hosts. 
 
 ## Note: See the CPU hardware details of the machine powering the Linux: Use the command lscpu
 
