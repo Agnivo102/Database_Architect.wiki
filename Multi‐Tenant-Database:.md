@@ -16,3 +16,28 @@ First one is a multi-tenant database, and it showed output with show pdbs, the s
 
 # Find alert log from database prompt if we don't have access to the /u01:
 
+There is a view v$diag_info, we can view the file from here.
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f8a4d0fd-c0e2-437d-900b-0bf9a9a571c1" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/9bd9effb-12da-4605-bf2f-7792b4803d0e" />
+
+***
+
+See inside here /u01/app/oracle/diag/rdbms/super/super/alert (Diag Alert) inside the view. Here is:
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e3691945-6d82-4cbf-8507-53d757d336b4" />
+
+***
+
+See there is a log.xml file, this file captures all the logs generated in the database, like the trace files, alert log files all the logs are saved in this.This file is used by oracle engineers, like whenever there is an issue and we can't fix this by ourselves we will go to oracle taking the problem as this is their software, their engineers will ask for this file. The have a program which takes this xml file and convert into plain text for humans to read easily. Using these tools and the text and many other internal software which will also give the solution, they fix the problem quickly. 
+
+# Container Ids:
+
+The container and every plug-gable databases has an id. The main container's id
