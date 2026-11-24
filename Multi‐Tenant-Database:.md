@@ -38,6 +38,8 @@ See inside here /u01/app/oracle/diag/rdbms/super/super/alert (Diag Alert) inside
 
 See there is a log.xml file, this file captures all the logs generated in the database, like the trace files, alert log files all the logs are saved in this.This file is used by oracle engineers, like whenever there is an issue and we can't fix this by ourselves we will go to oracle taking the problem as this is their software, their engineers will ask for this file. The have a program which takes this xml file and convert into plain text for humans to read easily. Using these tools and the text and many other internal software which will also give the solution, they fix the problem quickly. 
 
+The alert log we use is present in Diag Trace value. 
+
 # Container Ids:
 
 The container and every plug-gable databases has an id. The main container's id
