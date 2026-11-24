@@ -44,8 +44,44 @@ The alert log we use is present in Diag Trace value.
 
 The container and every plug-gable databases has an id. The main container's id is 1 and its name is cdb$root.
 
-<img width="517" height="278" alt="image" src="https://github.com/user-attachments/assets/d67ac77e-da60-429b-bbaa-9c742353db4a" />
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/d67ac77e-da60-429b-bbaa-9c742353db4a" />
+
+***
 
 The template pdb pdbseed's id is 2. All the pluggable databases's which will be used to contain transactional data and do transactions will have their id start from 3, and these id's will be used by the system to differentiate which sql statements belongs to what plug gable database's user, and what redo log and archive log entry belong to what pluggable as multi-tenant architecture use the same archive and redo log and control file.
 
 We have already explained all this. See this properly. https://github.com/Agnivo102/Database_Architect/wiki/51.-Multi-Tenant-Database
+
+# Another way to start and stop pluggable database:
+
+We know we can use this to stop a pluggable database:
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/00295a42-8720-43a1-b7ab-81af4641932f" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f609e09d-bd13-4bfb-bcb7-96d4026a653d" />
+
+***
+
+Another way is to:
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/862a982c-2776-46ff-adae-c5666118c6f7" />
+
+***
+
+Just go inside the pdb and use normal startup and shutdown. 
+
+# User Management in Multi-tenant:
+
+We already know this, just for rehearsing:
+
+For Local User specific to a pdb:
+
+For details see this : https://github.com/Agnivo102/Database_Architect/wiki/55.-Container-Database,-Pluggable-Database-practicals(show-the-PDBs,-open-PDB,-close-PDB,-CDB-name,-change-session-to-PDB,-restricted-mode,-change-name-of-a-PDB,-unplug-a-PDB,-drrop-a-PDB,-commn-user,-specific-user-of-a-PDB)
