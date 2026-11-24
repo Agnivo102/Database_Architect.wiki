@@ -42,4 +42,10 @@ The alert log we use is present in Diag Trace value.
 
 # Container Ids:
 
-The container and every plug-gable databases has an id. The main container's id
+The container and every plug-gable databases has an id. The main container's id is 1 and its name is cdb$root.
+
+<img width="517" height="278" alt="image" src="https://github.com/user-attachments/assets/d67ac77e-da60-429b-bbaa-9c742353db4a" />
+
+The template pdb pdbseed's id is 2. All the pluggable databases's which will be used to contain transactional data and do transactions will have their id start from 3, and these id's will be used by the system to differentiate which sql statements belongs to what plug gable database's user, and what redo log and archive log entry belong to what pluggable as multi-tenant architecture use the same archive and redo log and control file.
+
+We have already explained all this. See this properly. https://github.com/Agnivo102/Database_Architect/wiki/51.-Multi-Tenant-Database
