@@ -50,7 +50,7 @@ The container and every plug-gable databases has an id. The main container's id 
 
 ***
 
-The template pdb pdbseed's id is 2. All the pluggable databases's which will be used to contain transactional data and do transactions will have their id start from 3, and these id's will be used by the system to differentiate which sql statements belongs to what plug gable database's user, and what redo log and archive log entry belong to what pluggable as multi-tenant architecture use the same archive and redo log and control file.
+The template pdb pdb$seed's id is 2. All the pluggable databases's which will be used to contain transactional data and do transactions will have their id start from 3, and these id's will be used by the system to differentiate which sql statements belongs to what plug gable database's user, and what redo log and archive log entry belong to what pluggable as multi-tenant architecture use the same archive and redo log and control file.
 
 We have already explained all this. See this properly. https://github.com/Agnivo102/Database_Architect/wiki/51.-Multi-Tenant-Database
 
@@ -78,10 +78,47 @@ Another way is to:
 
 Just go inside the pdb and use normal startup and shutdown. 
 
+
+# New Pluggable database creation on a Multi-Tenant database configured over ASM:
+
+We know to create a new pluggable database the command is:
+create pluggable database db_name admin user user_name identified by user_password file_name_convert = ('template_pluggable_database_datafile_locations','new_pluggable_database_datafile_locations');
+
+Or:
+
+create pluggable database marketing admin user market identified by marketpassword file_name_convert = ('/u01/app/oracle/oradata/SUPER/PDB$SEED/','/u01/app/oracle/oradata/SUPER/MARKETING/');
+
+We would have to manually give the whole location to the template plug-gable database and to the new plug-gable database location as we know. But for ASM we know we only have to give the disk group name, and it will be enough. So:
+
+Command:
+create pluggable database marketing admin user market identified by marketpassword file_name_convert = ('+DATA','+DATA');
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/bf0640d8-df1d-46be-945d-c0600ee85bf6" />
+
 # User Management in Multi-tenant:
 
 We already know this, just for rehearsing:
 
-For Local User specific to a pdb:
+For Local User specific to a pdb: The commands we normally uses: create user u1 identified by password;
+
+For common user for all pluggable databases: create user c##u1 identified by password; //Just by giving c## it will be become
 
 For details see this : https://github.com/Agnivo102/Database_Architect/wiki/55.-Container-Database,-Pluggable-Database-practicals(show-the-PDBs,-open-PDB,-close-PDB,-CDB-name,-change-session-to-PDB,-restricted-mode,-change-name-of-a-PDB,-unplug-a-PDB,-drrop-a-PDB,-commn-user,-specific-user-of-a-PDB)
+
+# Container Database specific views:
+
+### cdb_users
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f83e590b-b98f-4010-b87b-2d1ef93fc8e3" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ad476252-88cc-4a78-b398-daf4fdfa8c0f" />
+
+***
+
+We know there is are dba_users, and many dba_ views. Those view exists for cdb_ too like cdb_data_files, cdb_tablespaces, cdb_temp_files and others etc.
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/191e4c4b-c979-49d8-9015-459a7813c85e" />
