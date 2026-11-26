@@ -97,17 +97,45 @@ create pluggable database marketing admin user market identified by marketpasswo
 
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/bf0640d8-df1d-46be-945d-c0600ee85bf6" />
 
+# Container Database specific views:
+
+### cdb_users
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f83e590b-b98f-4010-b87b-2d1ef93fc8e3" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ad476252-88cc-4a78-b398-daf4fdfa8c0f" />
+
+***
+
+We know there is are dba_users, and many dba_ views. Those view exists for cdb_ too like cdb_data_files, cdb_tablespaces, cdb_temp_files, cdb_sys_privs, cdb_tab_privs and others etc.
+
+***
+
+select username, account_status, con_id, common from cdb_users;
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/191e4c4b-c979-49d8-9015-459a7813c85e" />
+
 # User Management in Multi-tenant:
 
 We already know this, just for rehearsing:
 
-For Local User specific to a pdb: The commands we normally uses: create user u1 identified by password;
+### For Local User specific to a pdb: The commands we normally uses: create user u1 identified by password;
 
-For common user for all pluggable databases: create user c##u1 identified by password; //Just by giving c## it will be become a common user
+### For common user for all pluggable databases: create user c##u1 identified by password; //Just by giving c## it will be become a common user, without c## common user will not be created and show error.
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/6f7bb5fc-1a94-4a99-b895-fad86c52660a" />
+
+***
 
 For details see this : https://github.com/Agnivo102/Database_Architect/wiki/55.-Container-Database,-Pluggable-Database-practicals(show-the-PDBs,-open-PDB,-close-PDB,-CDB-name,-change-session-to-PDB,-restricted-mode,-change-name-of-a-PDB,-unplug-a-PDB,-drrop-a-PDB,-commn-user,-specific-user-of-a-PDB)
 
-Instead lets do an experiment.Lets create a common user in cdb when the pdb is not started and see if the user got created in that pdb or not.
+## Instead lets do an experiment.Lets create a common user in cdb when the pdb is not started and see if the user got created in that pdb or not.
 
 ***
 
@@ -143,24 +171,32 @@ This shows the the common user wasn't get replicated in all of them. Lets open a
 
 See this time it added the users in all the con ids. 
 
-# Container Database specific views:
+## Privilege Management in Multi-Tenant Database:
 
-### cdb_users
-
-<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f83e590b-b98f-4010-b87b-2d1ef93fc8e3" />
+See the system and object privileges of a common user in cdb using cdb views.
 
 ***
 
-<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ad476252-88cc-4a78-b398-daf4fdfa8c0f" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ce99d91d-7035-43b5-8459-5eb0bbeb7b5b" />
 
 ***
 
-We know there is are dba_users, and many dba_ views. Those view exists for cdb_ too like cdb_data_files, cdb_tablespaces, cdb_temp_files and others etc.
+Now see one thing, c##tr2 is a common user existing in all the pdbs. But the create session privilege is only showing in container 1 or cdb$root. Because we have granted the create session system privilege in cdb only not on pdbs.
 
 ***
 
-select username, account_status, con_id, common from cdb_users;
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/75fd6ec7-7076-445e-b314-70ec29865b82" />
 
 ***
 
-<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/191e4c4b-c979-49d8-9015-459a7813c85e" />
+Now we go to pdb hr and grant the session, then we use the view cdb_users from the pdb and only see the pdb specific data as only pdb specific data can be viewed from a pdb. Now we go in to the cdb again and this time we see that create sesison privilege for c##tr2 user is present in the main container database and the pluggable database hr as in those databases we have granted the privilege. This privilege is not present in others. We need to grant privileges manually and separately to the pdb's we want.
+
+We can give a privilege to a common user to all the pdbs together by adding container=all. grant create table to c##tr2 container=all;
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/23140d9d-82c0-4356-b515-c80ffdde57e4" />
+
+***
+
+See the create table privileges has come for all the pdbs for the c##tr2 user by running one command.
