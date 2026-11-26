@@ -93,6 +93,8 @@ We would have to manually give the whole location to the template plug-gable dat
 Command:
 create pluggable database marketing admin user market identified by marketpassword file_name_convert = ('+DATA','+DATA');
 
+***
+
 <img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/bf0640d8-df1d-46be-945d-c0600ee85bf6" />
 
 # User Management in Multi-tenant:
@@ -101,9 +103,45 @@ We already know this, just for rehearsing:
 
 For Local User specific to a pdb: The commands we normally uses: create user u1 identified by password;
 
-For common user for all pluggable databases: create user c##u1 identified by password; //Just by giving c## it will be become
+For common user for all pluggable databases: create user c##u1 identified by password; //Just by giving c## it will be become a common user
 
 For details see this : https://github.com/Agnivo102/Database_Architect/wiki/55.-Container-Database,-Pluggable-Database-practicals(show-the-PDBs,-open-PDB,-close-PDB,-CDB-name,-change-session-to-PDB,-restricted-mode,-change-name-of-a-PDB,-unplug-a-PDB,-drrop-a-PDB,-commn-user,-specific-user-of-a-PDB)
+
+Instead lets do an experiment.Lets create a common user in cdb when the pdb is not started and see if the user got created in that pdb or not.
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/c103c697-093e-4106-bc1b-4f0362a2d19f" />
+
+***
+
+See it is showing created. But lets check from cdb_user's view. 
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/9c882807-a0a4-45c2-967e-e44686b6ac8a" />
+
+***
+
+Only 1 is showing. Lets try again:
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/10886adf-1395-4c77-82e5-276614bea50a" />
+
+***
+
+There are 3 PDBS, all closed. I created an user even added container=all (sometimes in certain scenarios, the common user will not be created in all of them by just normally, but if we add container=all of them will be created always)
+
+This shows the the common user wasn't get replicated in all of them. Lets open all of them and do again
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f1c35be0-66df-483d-bb31-45caca9c6724" />
+
+***
+
+See this time it added the users in all the con ids. 
 
 # Container Database specific views:
 
@@ -118,6 +156,10 @@ For details see this : https://github.com/Agnivo102/Database_Architect/wiki/55.-
 ***
 
 We know there is are dba_users, and many dba_ views. Those view exists for cdb_ too like cdb_data_files, cdb_tablespaces, cdb_temp_files and others etc.
+
+***
+
+select username, account_status, con_id, common from cdb_users;
 
 ***
 
