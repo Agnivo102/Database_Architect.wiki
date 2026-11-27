@@ -199,4 +199,4 @@ We can give a privilege to a common user to all the pdbs together by adding cont
 
 ***
 
-See the create table privileges has come for all the pdbs for the c##tr2 user by running one command.
+See the create table privileges has come for all the pdbs for the c##tr2 user by running one command. And see the INH column or Inherited column saying yes 
