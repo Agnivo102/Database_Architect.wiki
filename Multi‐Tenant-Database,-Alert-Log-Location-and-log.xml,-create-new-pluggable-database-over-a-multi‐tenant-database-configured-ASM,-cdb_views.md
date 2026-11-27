@@ -255,10 +255,10 @@ The commands are:
 
 First close the pdb and open in restrict mode:
 
-startup open restrict
+startup open restrict OR alter pluggable database marketing open restricted; //From CDB.
 
-The rename:
+Then rename:
 
 alter pluggable database marketing rename global_name to us_market;
 
-
+It got changed. 
