@@ -125,7 +125,7 @@ We already know this, just for rehearsing:
 
 ### For Local User specific to a pdb: The commands we normally uses: create user u1 identified by password;
 
-### For common user for all pluggable databases: create user c##u1 identified by password; //Just by giving c## it will be become a common user, without c## common user will not be created and show error.
+### For common user for all pluggable databases: create user c##u1 identified by password; //Just by giving c## it will be become a common user, without c## common user will not be created and show error. This common user can only be created in root container or CDB$ROOT.
 
 ***
 
@@ -199,4 +199,66 @@ We can give a privilege to a common user to all the pdbs together by adding cont
 
 ***
 
-See the create table privileges has come for all the pdbs for the c##tr2 user by running one command. And see the INH column or Inherited column saying yes 
+See the create table privileges has come for all the pdbs for the c##tr2 user by running one command. And see the INH column or Inherited column saying yes for 3 of them, container id 3, 4, 5, these are the pdbs, and the container id 1 is saying Inherited no. Thats because we used container=all from CDB, all the other create table privileges in all the PDBs become inherited from the CDB. These container = all grant is called common grant, and the normal grant to only one container is called local grant.
+
+# PLuggable Database data file size and ASM:
+
+This was the original free space in the ASM Disk Group DATA 5036 MB. 
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/b784ff17-9009-45ae-9e28-ef4499509a7f" />
+
+I created a new pluggable database hr2 and the free size of the ASM Disk Group DATA become reduced to 4624 MB
+...................................................................................................................................
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/1e451c5b-0e64-47c2-ae86-617fd2cd0741" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ad10498c-e27a-45a9-8844-1ac7f9856f77" />
+...................................................................................................................................
+After I unplug the pluggable database hr2. But the Free space remains the same in the ASM Disk Group DATA. That means ulplugging it doesn't free the space.
+...................................................................................................................................
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/4ea0ab08-27fd-42e2-b7b7-d05009187a5a" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/ad10498c-e27a-45a9-8844-1ac7f9856f77" />
+...................................................................................................................................
+
+Then I drop the hr2 database. Then free space left in  ASM Disk Group DATA increased to 5036 MB. 
+...................................................................................................................................
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/63f996b9-f0f0-46c4-a58e-3da3e01d70ff" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/f1187407-7b93-4218-9d59-057250aeb0a9" />
+...................................................................................................................................
+
+# Data Files in Multi-Tenant Database:
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/084000e0-2c5f-4664-9a8d-1c6ddc3336da" />
+
+***
+
+We have taken out the data files of the CDB$ROOT and pluggable database prod1 with container id 3. How can we separate them? Are the tablespace in CDB and the PDB is same or different. How can we separate them? Is there any other way?
+
+One way is it too see this: +DATA/SUPER/DATAFILE/users.260.1249844363 for CDB and +DATA/SUPER/60B668F7552D727FE0630100007FB915/DATAFILE/system.272.1249845127 for PDB. For the PDB, inside SUPER there is the pluggable database id of oracle managed file, and then the datafile. And CDB is just inside the SUPER. 
+
+Another way there is:
+
+# Rename a PDB:
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/05945712-9c3f-4bb3-8eee-6cd25596a763" />
+
+***
+
+The commands are:
+
+First close the pdb and open in restrict mode:
+
+startup open restrict
+
+The rename:
+
+alter pluggable database marketing rename global_name to us_market;
+
+
