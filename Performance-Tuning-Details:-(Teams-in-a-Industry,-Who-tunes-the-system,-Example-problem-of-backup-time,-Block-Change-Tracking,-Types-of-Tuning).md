@@ -154,4 +154,14 @@ Now DBA will give the information that what SQL is creating problems and the Dat
 
 We require the OS Team, Storage Team and the Database Team all them, this is all of their joint operation. With all of them we do some tuning on I/O(Input Output), swap memory, OS parameters, throughput all these, we tune them to make the system work smoothly. DBA will give the info about the I/O and throughput to the storage and OS Team, and OS and storage team will work on together with DB Team to tune these things. 
 
-All these tuning is a joint operation with the other teams. 
+All these tuning is a joint operation with the other teams even VM Teams too.
+
+# How to Tune:
+
+Now how we will tune?
+
+## First step is basic diagnostic which is finding out what SQL or what creating the problems:
+
+We can use these tools to do this basic digonistics:
+
+1. Dynamic Views
