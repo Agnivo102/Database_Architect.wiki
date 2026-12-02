@@ -39,7 +39,7 @@ After that 426 Blocks changed.
 
 So how does the database engine will know which blocks changed?
 
-The answer is Full Table Scan. Here's an example:
+The answer is Full Table Scan. Here's an example how will we do it:
 <pre>
 Yesterday BAG: 3 BANANA, 4 ORANGES, 1 APPLE
 Today BAG    : 4 BANANA, 2 ORANGES, 3 APPLE
@@ -49,4 +49,4 @@ See the earlier example, after yesterday the content of the bag changed. How wil
 
 I need to check the bag fully and then compare today's contents with yesterday's contents. 
 
-Similarly the database engine also need to check a table completely or do a Full Table Scan
+Similarly the database engine also need to check a table completely or do a Full Table Scan, then compare the current data blocks with the previous backup's data blocks to know what things are changed. 
