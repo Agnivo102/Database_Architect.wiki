@@ -129,3 +129,8 @@ SELECT status, filename FROM v$block_change_tracking;
 
 We can also increase the parallelism by increasing CPU Channel to increase the speed of backup taking. This is how a performance tuning is done.
 
+# What does a DBA Tune:
+
+## Instance Tuning:
+
+If there is any memory problem like FRA size which we faced
