@@ -76,7 +76,7 @@ Without Block Change Tracking: You flip through all 10,000 pages checking the ba
 
 With Block Change Tracking: There is a small index card in front of the book. Whenever a page is edited, someone jots down just the page number (e.g., Page 42, Page 1,890, Page 7,412) on that index card. Today, you looks at the index card, flips only to those 426 pages, copies them, and finishes fast.
 
-***
+## Block Change Tracking in Database:
 
 This is what happens in the database. Block change tracking uses a small binary file known as the Block Change Tracking File to keep all the modified block addresses. 
 
