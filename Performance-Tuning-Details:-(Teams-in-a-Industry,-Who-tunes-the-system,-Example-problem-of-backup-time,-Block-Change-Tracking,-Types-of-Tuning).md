@@ -133,4 +133,25 @@ We can also increase the parallelism by increasing CPU Channel to increase the s
 
 ## Instance Tuning:
 
-If there is any memory problem like FRA size which we faced
+Instance tuning is the first type of tuning which Database Team does alone without any other team intervention is Instance Tuning. We have done this before. An example is that:
+
+1. If there is any memory problem like FRA size which stops the transaction we increases its size.
+2. If an user can't connect to the Database because the processes parameter's maximum value is reached, so we increase the value of the parameter to allow more connections.
+
+All this changes, like we need to change any configuration of the database or change any parameter, etc all these things fall under Instance Tuning. 
+
+## Application Tuning or SQL Tuning:
+
+This type of tuning is a joint operation between Application Team and Database Team. See when there is any SQL written by a developer which is running for a long time, it is taking an unnecessary amount of resource, maybe the SQL was poorly written which is taking more resources in the database:
+
+An example is using multiple group by in multiple sub-queries instead of using window function or conditional aggregation, the former one will cause multiple Full Table Scan, second one will only scan the table once to give same result, in the case the former one is a poorly written query. 
+
+Application Tuning or SQL Tuning is just checking all these, then changing this if there are cases like this found. 
+
+Now DBA will give the information that what SQL is creating problems and the Database and Application Team will jointly rectify this. AWR Report, ADDM Report all these can be used to find out these SQL.
+
+## OS Tuning:
+
+We require the OS Team, Storage Team and the Database Team all them, this is all of their joint operation. With all of them we do some tuning on I/O(Input Output), swap memory, OS parameters, throughput all these, we tune them to make the system work smoothly. DBA will give the info about the I/O and throughput to the storage and OS Team, and OS and storage team will work on together with DB Team to tune these things. 
+
+All these tuning is a joint operation with the other teams. 
