@@ -49,4 +49,4 @@ See the earlier example, after yesterday the content of the bag changed. How wil
 
 I need to check the bag fully and then compare today's contents with yesterday's contents. 
 
-Similarly the database engine also need to check a table completely or do a Full Table Scan, then compare the current data blocks with the previous backup's data blocks to know what things are changed. 
+Similarly the database engine also need to check a table completely or do a Full Table Scan, then compare the current data blocks with the previous backup's data blocks to know what things are changed. Then those changes are only taken as a backup. 
