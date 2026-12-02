@@ -162,6 +162,12 @@ Now how we will tune?
 
 ## First step is basic diagnostic which is finding out what SQL or what creating the problems:
 
-We can use these tools to do this basic digonistics:
+We can use these tools to do these basic diagnostics:
 
-1. Dynamic Views
+1. Dynamic Performance Views: This is nothing but the v$ views. We use them to see every detail on the database. So this can help in basic digonistics. Example: v$session, v$parameter, v$processes, v$sql etc, all these views, these are the 1st steps we check for this. 
+
+2. Metrices: We know sysaux tablespace stores the snapshots of the database. All these snapshots are stored in front of metrices. These metrices are used to create all the reports like AWR, ADDM, ASH etc. 
+
+3. Oracle Enterprise Manager (OEM) Tool: Remember the OEM Tool, the tool which shows everything every minute details in the database like which SQL is taking what I/O, CPU, RAM, what session is doing what, how many sessions, what each session is doing, what processes are taking what resources all every details are shown by OEM Tool in picture or visualization, the graphical representation of all the issues and happenings in the database, this tool is extremely useful as we humans understand picture much better than text and numbers. But again, Oracle Enterprise Manager is extremely expensive so very few industries has it. There also are similar tool like Grafana, SQL Developer, these tools are partially similar to OEM, these tools are open source and don't need huge cost but they are much limited than Oracle Enterprise Manager, like these tools doesn't every end to end detail like OEM does and their visual are also not great as OEM. But as OEM is very costly and very companies can only afford it, so these open source tools can also be used.
+
+ 
