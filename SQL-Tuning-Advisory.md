@@ -154,3 +154,5 @@ It is showing the 15 most resource expensive SQL currently in the database. Then
 ***
 
 See it give some recommendations.
+
+# Generate the SQL Running details statistics
