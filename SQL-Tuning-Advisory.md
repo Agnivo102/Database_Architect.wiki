@@ -76,7 +76,9 @@ FROM v$session
 WHERE sql_id = 'sql_id'
   AND status = 'ACTIVE';
 
-ALTER SYSTEM KILL SESSION 'sid, serial#' IMMEDIATE; //To kill the entire session
+//To kill the entire session
+ALTER SYSTEM KILL SESSION 'sid, serial#' IMMEDIATE; 
 
-ALTER SYSTEM CANCEL SQL 'sid, serial#, sql_id'; //To kill the SQL
+//To kill the SQL
+ALTER SYSTEM CANCEL SQL 'sid, serial#, sql_id'; 
 ```
