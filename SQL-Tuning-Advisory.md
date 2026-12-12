@@ -16,4 +16,38 @@ SELECT sid, opname, totalwork, sofar, ROUND(sofar/totalwork*100,2) as pct_done, 
 
 In situations where an SQL query which was which originally took something like 18 seconds to run now it's taking one minute two minutes to run in those situation we can use SQL tuning advisory we can also we can find those SQL from from performance views dynamic performance views like v$sql, and v$session_longops and from AWS report to find those SQL then we need to see those SQL from SQL tuning on advisory to find out what's the issue and tune them in that way.
 
+Another important SQL is:
 
+```sql
+SELECT
+    l.sid,
+    l.serial# AS serial,
+    s.username,
+    l.sql_id,
+    NVL(c.command_name, 'UNKNOWN') AS sql_type,
+    l.opname,
+    l.target,
+    l.totalwork,
+    l.sofar,
+    ROUND((l.sofar / NULLIF(l.totalwork, 0)) * 100, 2) AS pct_done,
+    ROUND(l.elapsed_seconds / 60, 2) AS elapsed_min,
+    ROUND(l.time_remaining / 60, 2) AS remaining_min,
+    TO_CHAR(l.start_time, 'DD-MON-YYYY HH24:MI:SS') AS start_time,
+    s.event AS wait_event,
+    SUBSTR(q.sql_text, 1, 100) AS sql_text
+FROM v$session_longops l
+LEFT JOIN v$session s
+    ON l.sid = s.sid
+   AND l.serial# = s.serial#
+   AND l.con_id = s.con_id
+LEFT JOIN v$sql q
+    ON l.sql_id = q.sql_id
+   AND s.sql_child_number = q.child_number
+   AND s.con_id = q.con_id
+LEFT JOIN v$sqlcommand c
+    ON q.command_type = c.command_type
+WHERE l.time_remaining > 0
+  AND l.totalwork > 0
+  AND l.sofar < l.totalwork
+ORDER BY l.elapsed_seconds DESC;
+```
