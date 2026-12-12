@@ -9,9 +9,10 @@ Now, AWR and ASH Reports are really lengthy reports as we have seen, we would ne
 This is specially to look into the execution of an SQL Query. We can find those SQL Queries which is looking huge amount of time to execute
 
 ### Query to see Long Running Queries (LRTs or Long Running Transactions):
+
 ```sql
 SELECT sid, opnane, totalwork, sofar, ROUND( sofar/totalwork*100,2) pct_done, time_renaining, ROUND( t ime_remaining/60,2) min_remaining FROM v$session_longops WHERE time_renaining > 0 ORDER BY start_time DESC;
-'''
+'''sql
 
 In situations where an SQL query which was which originally took something like 18 seconds to run now it's taking one minute two minutes to run in those situation we can use SQL tuning advisory we can also we can find those SQL from from performance views dynamic performance views like v$sql, and v$session_longops and from AWS report to find those SQL then we need to see those SQL from SQL tuning on advisory to find out what's the issue and tune them in that way.
 
