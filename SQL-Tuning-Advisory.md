@@ -10,7 +10,7 @@ This is specially to look into the execution of an SQL Query. We can find those 
 
 In situations where an SQL query which was which originally took something like 18 seconds to run now it's taking one minute two minutes to run in those situation we can use SQL tuning advisory we can also we can find those SQL from from performance views dynamic performance views like v$sql, and v$session_longops and from AWS report to find those SQL then we need to see those SQL from SQL tuning on advisory to find out what's the issue and tune them in that way.
 
-### Important queries to see Long Running Queries (LRTs or Long Running Transactions):
+### Important queries to see Long Running Queries (LRTs or Long Running Transactions) and the SQLs run by different users:
 
 ```sql
 SELECT sid, opname, totalwork, sofar, ROUND(sofar/totalwork*100,2) as pct_done, time_remaining, ROUND(time_remaining/60,2) as min_remaining FROM v$session_longops WHERE time_remaining > 0 ORDER BY start_time DESC;
@@ -22,6 +22,8 @@ SELECT sid, opname, totalwork, sofar, ROUND(sofar/totalwork*100,2) as pct_done, 
 
 This is an example, we currently dont have any currently runnning query so we removed the where clause to bring this. 
 This query below gives a live progress report of active, long-running Oracle database operations—sorted so the longest-running ones appear at the top.
+
+### All currently running Active LRT details:
 
 ```sql
 SELECT
@@ -56,6 +58,36 @@ WHERE l.time_remaining > 0
   AND l.sofar < l.totalwork
 ORDER BY l.elapsed_seconds DESC;
 ```
+
+### Historical run queries from an user:
+
+```sql
+SELECT 
+    s.username,
+    s.sql_id,
+    s.last_seen,
+    t.sql_text
+FROM (
+    SELECT 
+        u.username,
+        h.sql_id,
+        MAX(h.sample_time) AS last_seen
+    FROM 
+        dba_hist_active_sess_history h
+    JOIN 
+        dba_users u ON h.user_id = u.user_id
+    WHERE 
+        u.username = 'USERNAME'
+    GROUP BY 
+        u.username, 
+        h.sql_id
+) s
+JOIN 
+    dba_hist_sqltext t ON s.sql_id = t.sql_id
+ORDER BY 
+    s.last_seen DESC;
+```
+
 
 ## First step to do after finding such SQL:
 
