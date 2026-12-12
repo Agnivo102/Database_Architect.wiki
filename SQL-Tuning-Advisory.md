@@ -16,6 +16,11 @@ In situations where an SQL query which was which originally took something like 
 SELECT sid, opname, totalwork, sofar, ROUND(sofar/totalwork*100,2) as pct_done, time_remaining, ROUND(time_remaining/60,2) as min_remaining FROM v$session_longops WHERE time_remaining > 0 ORDER BY start_time DESC;
 ```
 
+<img width="1590" height="258" alt="image" src="https://github.com/user-attachments/assets/82662548-9be8-451c-85ee-25374442107e" />
+
+***
+
+This is an example, we currently dont have any currently runnning query so we removed the where clause to bring this. 
 This query below gives a live progress report of active, long-running Oracle database operations—sorted so the longest-running ones appear at the top.
 
 ```sql
@@ -50,4 +55,28 @@ WHERE l.time_remaining > 0
   AND l.totalwork > 0
   AND l.sofar < l.totalwork
 ORDER BY l.elapsed_seconds DESC;
+```
+
+## What to do after finding such SQL:
+
+With these queries we can get those query Ids which are taking huge time and resources and impacting the database performance. We can take the sql id and find the sql text from it:
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/c8d458ee-5bd1-4105-8dac-903c1b5b3d63" />
+
+***
+
+Then we need to give the sql to the application team and tell that this sql is taking huge time and resources and impacting the database performance and should we kill this query. This is the first step, If they said yes we will kill the query like we know how:
+
+```sql
+//To get the sid and serial# id
+SELECT sid, serial#, username, status, last_call_et
+FROM v$session
+WHERE sql_id = 'sql_id'
+  AND status = 'ACTIVE';
+
+ALTER SYSTEM KILL SESSION 'sid, serial#' IMMEDIATE; //To kill the entire session
+
+ALTER SYSTEM CANCEL SQL 'sid, serial#, sql_id'; //To kill the SQL
 ```
