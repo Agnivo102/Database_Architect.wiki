@@ -16,7 +16,7 @@ In situations where an SQL query which was which originally took something like 
 SELECT sid, opname, totalwork, sofar, ROUND(sofar/totalwork*100,2) as pct_done, time_remaining, ROUND(time_remaining/60,2) as min_remaining FROM v$session_longops WHERE time_remaining > 0 ORDER BY start_time DESC;
 ```
 
-<img width="1590" height="258" alt="image" src="https://github.com/user-attachments/assets/82662548-9be8-451c-85ee-25374442107e" />
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/82662548-9be8-451c-85ee-25374442107e" />
 
 ***
 
