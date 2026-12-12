@@ -57,7 +57,7 @@ WHERE l.time_remaining > 0
 ORDER BY l.elapsed_seconds DESC;
 ```
 
-## What to do after finding such SQL:
+## First step to do after finding such SQL:
 
 With these queries we can get those query Ids which are taking huge time and resources and impacting the database performance. We can take the sql id and find the sql text from it:
 
@@ -82,3 +82,43 @@ ALTER SYSTEM KILL SESSION 'sid, serial#' IMMEDIATE;
 //To kill the SQL
 ALTER SYSTEM CANCEL SQL 'sid, serial#, sql_id'; 
 ```
+
+## If this type of issue persists:
+
+If this issue persists and comes many times we nned to tune them then. Use SQL Tuning Advisory then.
+
+# Generate SQL Tuning Advisory Report:
+
+Go to this location and run this like others:
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/e5bd228d-e64b-401b-a2b1-59ba8f52b414" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/fea44790-8932-40b0-8efa-56d5f8a3a762" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/1ef0aabb-6b3b-443f-8f48-1d64169b803d" />
+
+***
+
+It is showing the 15 most resource expensive SQL currently in the database. Then we will have to give the sql id of the3 one we want to see.
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/3d4481b7-0e88-41c2-a60a-9cdb02fd94bf" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/8ebbdae1-b653-4b62-afb7-b4585b2855cf" />
+
+***
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/56156b80-e08e-4d04-96e8-f98bdbf4397d" />
+
+***
+
+See it give some recommendations.
